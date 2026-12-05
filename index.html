@@ -211,7 +211,7 @@ footer .company{margin:10px 0}
       <h1>Bibelquiz</h1>
       <p class="sub">Små kort. Store spørsmål.</p>
       <p class="lead">Et spørrespill om tro, kunnskap og undring – i en eske som passer i lomma.</p>
-      <p class="lead">Med bibelreferanser på alle svar vekker denne quizen en nysgjerrighet og undring som inviterer til å slå opp, lese mer i Bibelen og bygge kunnskap. Ta det med på tur, i smågruppa eller rundt middagsbordet – perfekt for gode samtaler, læring og fellesskap.</p>
+      <p class="lead">Med bibelreferanser på alle svar vekker denne quizen nysgjerrighet og refleksjon som inviterer til å slå opp, lese mer i Bibelen og bygge kunnskap.</p>
       <p class="specs">70 kort · 280 spørsmål · lommeformat</p>
       <div class="price"><strong data-price>249 kr</strong><span>per stk + frakt</span></div>
 <p class="ship">📦 Levering i starten av februar 2027</p>
@@ -230,7 +230,7 @@ footer .company{margin:10px 0}
   <div class="rad">
     <div><b>70</b><span>kort</span></div>
     <div><b>280</b><span>spørsmål</span></div>
-    <div><b>4</b><span>nivåer</span></div>
+    <div><b>4</b><span>spørsmål per kort</span></div>
     <div><b>100 %</b><span>med bibelreferanse</span></div>
   </div>
 </div>
@@ -259,7 +259,7 @@ footer .company{margin:10px 0}
   </div>
 </section>
 
-<section class="quiz" id="test"><div class="wrap"><h2 class="section-title">Test deg selv</h2><p class="section-intro">Prøv deg på fire spørsmål fra spillet – ett fra hvert nivå, fra lett til vanskelig. Her får du svaralternativer, men i spillet må du svare selv.</p>
+<section class="quiz" id="test"><div class="wrap"><h2 class="section-title">Test deg selv</h2><p class="section-intro">Prøv deg på fire spørsmål fra spillet. På hvert kort er det første spørsmålet det enkleste – de tre andre er godt blandet. Her får du svaralternativer, men i spillet må du svare selv.</p>
 <div class="qz"><div class="qz-paper" id="qzBox"></div></div></div></section>
 
 <!-- Prisvalg -->
@@ -539,17 +539,17 @@ document.addEventListener('DOMContentLoaded', function () {
 <script>
 (function(){
 const Q=[
- {l:"Lett",q:"Hvem ble kastet i løvehulen – men overlevde?",a:["Daniel","Josef","Jona","Elia"],f:"Gud sendte sin engel og lukket løvenes gap (Dan 6)."},
- {l:"Medium",q:"Hvilken elv ble Jesus døpt i?",a:["Jordan","Nilen","Eufrat","Tigris"],f:"Jesus kom fra Nasaret og ble døpt av Johannes i Jordan (Mark 1,9)."},
- {l:"Litt vanskelig",q:"Hvilket nytt navn fikk Jakob etter kampen ved Jabbok?",a:["Israel","Abraham","Benjamin","Juda"],f:"«Du skal ikke lenger hete Jakob, men Israel» (1 Mos 32,28)."},
- {l:"Vanskelig",q:"Hva het Moses' svigerfar?",a:["Jetro","Laban","Boas","Eli"],f:"Moses gjette småfeet til Jetro, svigerfaren sin, presten i Midjan (2 Mos 3,1)."}
+ {q:"Hvem ble kastet i løvehulen – men overlevde?",a:["Daniel","Josef","Jona","Elia"],f:"Gud sendte sin engel og lukket løvenes gap (Dan 6)."},
+ {q:"Hvilken elv ble Jesus døpt i?",a:["Jordan","Nilen","Eufrat","Tigris"],f:"Jesus kom fra Nasaret og ble døpt av Johannes i Jordan (Mark 1,9)."},
+ {q:"Hvilket nytt navn fikk Jakob etter kampen ved Jabbok?",a:["Israel","Abraham","Benjamin","Juda"],f:"«Du skal ikke lenger hete Jakob, men Israel» (1 Mos 32,28)."},
+ {q:"Hva het Moses' svigerfar?",a:["Jetro","Laban","Boas","Eli"],f:"Moses gjette småfeet til Jetro, svigerfaren sin, presten i Midjan (2 Mos 3,1)."}
 ];
 const box=document.getElementById('qzBox');let i=0,score=0,res=[];
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 function dots(){return '<div class="qz-dots">'+Q.map((_,k)=>'<i class="'+(k<res.length?(res[k]?'ok':'on'):(k===i?'on':''))+'"></i>').join('')+'</div>'}
 function show(){
   const it=Q[i];
-  box.innerHTML='<div class="qz-top"><span>'+(i+1)+' av '+Q.length+' · '+it.l+'</span>'+dots()+'</div>'+
+  box.innerHTML='<div class="qz-top"><span>Spørsmål '+(i+1)+' av '+Q.length+'</span>'+dots()+'</div>'+
    '<div class="qz-q"><div class="qz-num">'+(i+1)+'</div><p>'+it.q+'</p></div>'+
    '<div class="qz-opts">'+shuf(it.a).map(o=>'<button type="button">'+o+'</button>').join('')+'</div>'+
    '<p class="qz-fact"></p><button class="qz-next btn small" type="button">'+(i<Q.length-1?'Neste spørsmål →':'Se resultatet →')+'</button>';
@@ -565,7 +565,7 @@ function end(){
   const t=score===4?'Imponerende!':score===3?'Godt jobbet!':score===2?'Ikke verst!':'Her er det mye å oppdage!';
   box.innerHTML='<div class="qz-end"><div class="qz-top" style="justify-content:center">'+dots()+'</div>'+
    '<div class="qz-score">'+score+'/'+Q.length+'</div><h3>'+t+'</h3>'+
-   '<p>Hele spillet har 280 spørsmål i fire vanskelighetsgrader.</p>'+
+   '<p>Hele spillet har 280 spørsmål på 70 kort. Det første spørsmålet på hvert kort er det enkleste – de tre andre er godt blandet.</p>'+
    '<a class="btn" href="#bestill">Forhåndsbestill – 249 kr</a>'+
    '<button class="qz-again" type="button">Prøv igjen</button></div>';
   box.querySelector('.qz-again').onclick=()=>{i=0;score=0;res=[];show()};
