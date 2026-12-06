@@ -544,7 +544,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const body = "Forhåndsbestilling Bibelquiz\n\nNavn: " + d.navn + "\nE-post: " + d.email + "\nTelefon: " + (d.telefon||"") +
         "\nAntall: " + d.antall + "\nAdresse: " + d.adresse + ", " + d.postnr + " " + d.sted + "\nMelding: " + (d.melding||"");
       window.location.href = "mailto:" + KONTAKT_EPOST + "?subject=" + encodeURIComponent("Forhåndsbestilling Bibelquiz – " + d.navn) + "&body=" + encodeURIComponent(body);
-      form.style.display = "none"; const t = document.getElementById("thanks"); t.style.display = "block";
+      form.style.display = "none"; const t = document.getElementById("thanks"); t.style.display = "block"; const iv2 = document.getElementById("interesse"); if (iv2) iv2.style.display = "none";
       t.querySelector("p").textContent = "E-postprogrammet ditt åpnes med bestillingen ferdig utfylt – trykk Send for å fullføre. Fungerer det ikke, send bestillingen til " + KONTAKT_EPOST + ".";
       return;
     }
@@ -555,7 +555,7 @@ document.addEventListener('DOMContentLoaded', function () {
         body: new FormData(form)
       });
       if (!r.ok) throw new Error();
-      form.style.display = "none"; document.getElementById("thanks").style.display = "block";
+      form.style.display = "none"; document.getElementById("thanks").style.display = "block"; const iv = document.getElementById("interesse"); if (iv) iv.style.display = "none"; document.getElementById("thanks").scrollIntoView({ block: "center" });
     } catch (e) {
       btn.disabled = false; btn.textContent = "Forhåndsbestill";
       err.textContent = "Noe gikk galt. Prøv igjen, eller send bestillingen til " + KONTAKT_EPOST + ".";
