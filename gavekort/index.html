@@ -82,5 +82,8 @@
       <div class="url">bibelspillet.no</div>
     </div>
   </div>
+<script>
+  try { var fra = sessionStorage.getItem('gave_fra'); var felt = document.querySelector('input[aria-label="Fra"]'); if (fra && felt && !felt.value) felt.value = fra; } catch (e) {}
+</script>
 </body>
 </html>
