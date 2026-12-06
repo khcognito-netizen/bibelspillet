@@ -323,7 +323,7 @@ footer .company{margin:10px 0}
 <h2 class="section-title">🎁 Gi Bibelquiz i julegave</h2>
 <p>Spillet kommer i februar, men gaven kan du gi allerede til jul. Når bestillingen er sendt, får du et gavekort med plass til navn og hilsen som du kan skrive ut og legge under treet.</p>
 <ol class="gavesteg"><li><b>Bestill</b> spillet som vanlig</li><li><b>Skriv ut</b> gavekortet du får etter bestillingen</li><li><b>Spillet kommer</b> i posten i starten av februar</li></ol>
-<a class="btn small" href="#bestill" onclick="var m=document.getElementById('melding'); if(m && !m.value) m.value='Dette er en julegave.';">Bestill som gave</a>
+<a class="btn small" href="#bestill" onclick="var g=document.getElementById('gave'); if(g) g.checked=true;">Bestill som gave</a>
 </div></div></section>
 
 <!-- Prisvalg -->
@@ -452,6 +452,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <textarea id="melding" name="melding" placeholder="F.eks. om bestillingen er en gave"></textarea>
 
       
+<div class="check"><input type="checkbox" id="gave" name="gave" value="Ja"><label for="gave" style="font-weight:400;margin:0">🎁 Dette er en gave – jeg vil skrive ut et gavekort etter bestillingen</label></div>
 <div class="check">
         <input type="checkbox" id="vilkar" name="vilkar">
         <label for="vilkar" style="font-weight:400;margin:0">Jeg har lest og godtar <a href="#salgsbetingelser">salgsbetingelsene</a>, inkludert <a href="#angrerett">angrerett</a>, og <a href="#personvern">personvernerklæringen</a>.</label>
@@ -579,6 +580,7 @@ document.addEventListener('DOMContentLoaded', function () {
         body: new FormData(form)
       });
       if (!r.ok) throw new Error();
+      if (d.gave) { try { sessionStorage.setItem("gave_fra", d.navn || ""); } catch (x) {} window.location.href = "/gavekort/"; return; }
       form.style.display = "none"; document.getElementById("thanks").style.display = "block"; const iv = document.getElementById("interesse"); if (iv) iv.style.display = "none"; document.getElementById("thanks").scrollIntoView({ block: "center" });
     } catch (e) {
       btn.disabled = false; btn.textContent = "Forhåndsbestill";
