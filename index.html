@@ -203,6 +203,16 @@ footer .company{margin:10px 0}
   .modes { list-style: none; padding: 0; margin: 0 0 22px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
   .modes li { background: var(--parchment); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; font-size: 15px; font-weight: 600; color: var(--green); }
   .appbox .btn-outline { background: transparent; color: var(--green); border: 2px solid var(--green); }
+
+  /* --- Teller og kundetype --- */
+  .teller { margin-top: 10px; font-size: 15px; }
+  .teller-bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 6px; }
+  .teller-fyll { height: 100%; width: 0; background: var(--gold); border-radius: 999px; transition: width .6s; }
+  .kundetype { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 16px; }
+  .kundetype label { display: flex; align-items: center; gap: 6px; font-weight: 400; margin: 0; }
+  .kundetype input { width: auto; margin: 0; }
+  #orgfelt { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 0; margin: 0 0 16px; }
+  #orgfelt .check { margin: 0 0 14px; }
 </style>
 </head>
 <body>
@@ -224,7 +234,7 @@ footer .company{margin:10px 0}
       <div class="price"><strong data-price>249 kr</strong><span>per stk + frakt</span></div>
 <p class="ship">📦 Levering i starten av februar 2027</p>
       <a class="btn" href="#bestill">Forhåndsbestill nå</a>
-      <div class="offer"><b>De 100 første bestillingene får gratis frakt.</b> Du betaler ingenting nå – fakturaen ligger i esken.</div>
+      <div class="offer"><b>De 100 første bestillingene får gratis frakt.</b> Du betaler ingenting nå – fakturaen ligger i esken.<div class="teller" id="teller" hidden><div class="teller-bar"><div class="teller-fyll"></div></div><span class="teller-tekst"></span></div></div>
       <p style="margin-top:14px;font-size:15px"><a href="#interesse" style="color:var(--green);font-weight:600">Ikke klar til å bestille? Meld interesse helt uforpliktende →</a></p>
     </div>
     <div class="hero-img">
@@ -376,6 +386,23 @@ document.addEventListener('DOMContentLoaded', function () {
       <div id="sum" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:16px"></div>
       <input type="hidden" name="stykkpris" id="stykkpris">
       <input type="hidden" name="totalpris" id="totalpris">
+      <label>Hvem bestiller?</label>
+      <div class="kundetype">
+        <label><input type="radio" name="kundetype" value="Privatperson" checked> Privatperson</label>
+        <label><input type="radio" name="kundetype" value="Menighet"> Menighet</label>
+        <label><input type="radio" name="kundetype" value="Firma/organisasjon"> Firma/organisasjon</label>
+      </div>
+      <div id="orgfelt" hidden>
+        <div class="row">
+          <div><label for="organisasjon" id="org-label">Navn på menighet</label><input id="organisasjon" name="organisasjon" autocomplete="organization"></div>
+          <div><label for="orgnr">Organisasjonsnummer</label><input id="orgnr" name="orgnr" inputmode="numeric" maxlength="11" placeholder="9 siffer"></div>
+        </div>
+        <div class="row">
+          <div><label for="fakturaref">Fakturareferanse <span class="opt">(valgfritt)</span></label><input id="fakturaref" name="fakturareferanse" placeholder="F.eks. navn eller prosjekt"></div>
+          <div><label for="fakturaepost">E-post for faktura <span class="opt">(valgfritt)</span></label><input id="fakturaepost" name="faktura_epost" type="email"></div>
+        </div>
+        <div class="check"><input type="checkbox" id="ehf" name="ehf" value="Ja"><label for="ehf" style="font-weight:400;margin:0">Vi ønsker faktura som EHF når det er mulig</label></div>
+      </div>
       <label for="adresse">Leveringsadresse</label>
       <input id="adresse" name="adresse" autocomplete="street-address" required>
       <div class="row three">
@@ -385,7 +412,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <label for="melding">Melding <span class="opt">(valgfritt)</span></label>
       <textarea id="melding" name="melding" placeholder="F.eks. om bestillingen er en gave"></textarea>
 
-      <div class="sum"><b>Pris:</b> 249 kr + frakt 79 kr. De 100 første bestillingene får gratis frakt.</div>
+      
 <div class="check">
         <input type="checkbox" id="vilkar" name="vilkar">
         <label for="vilkar" style="font-weight:400;margin:0">Jeg har lest og godtar <a href="#salgsbetingelser">salgsbetingelsene</a>, inkludert <a href="#angrerett">angrerett</a>, og <a href="#personvern">personvernerklæringen</a>.</label>
@@ -483,6 +510,13 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!/^\d{4}$/.test(d.postnr.trim())) missing.push("postnummer (4 siffer)");
     if (!d.sted.trim()) missing.push("sted");
     if (missing.length) { err.textContent = "Fyll inn " + missing.join(", ") + "."; err.style.display = "block"; return; }
+    const kt = (form.querySelector('input[name=kundetype]:checked') || {}).value || "Privatperson";
+    if (kt !== "Privatperson") {
+      const on = (d.organisasjon || "").trim(), nr = (d.orgnr || "").replace(/\s/g, ""), m2 = [];
+      if (!on) m2.push(kt === "Menighet" ? "navn på menighet" : "navn på firma/organisasjon");
+      if (!gyldigOrgnr(nr)) m2.push("gyldig organisasjonsnummer (9 siffer)");
+      if (m2.length) { err.textContent = "Fyll inn " + m2.join(" og ") + "."; err.style.display = "block"; return; }
+    }
     if (!document.getElementById("vilkar").checked) { err.textContent = "Kryss av for at du har lest vilkårene."; err.style.display = "block"; return; }
 
     if (!FORMSPREE_ID) {
@@ -513,6 +547,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const a = document.getElementById("antall");
     const s = document.getElementById("sum");
     const kr = n => n.toLocaleString("nb-NO") + " kr";
+    function fraktLinje(tot){
+      const t = window.__teller;
+      if (!t) return "<br><span style='font-size:14px;color:var(--muted)'>Frakt 79 kr – gratis for de 100 første bestillingene.</span>";
+      const gratis = t.bestillinger < t.grense, f = gratis ? 0 : 79;
+      return "<br><span style='font-size:14px'>Frakt: " + (gratis ? "<b>gratis</b>" : "79 kr") + " · Totalt <b>" + kr(tot + f) + "</b></span>";
+    }
     function pris(n){ return n >= 10 ? 199 : n >= 3 ? 225 : 249; }
     function oppdater(){
       const n = Math.max(1, parseInt(a.value, 10) || 1);
@@ -521,9 +561,9 @@ document.addEventListener('DOMContentLoaded', function () {
       document.getElementById("totalpris").value = tot;
       s.innerHTML = "<b>" + n + " stk × " + kr(p) + " = " + kr(tot) + "</b>" +
         (spar > 0 ? " <span style='color:var(--green)'>– du sparer " + kr(spar) + "</span>" : "") +
-        "<br><span style='font-size:14px;color:var(--muted)'>" + (n < 3 ? "Kjøp 3 eller flere for 225 kr/stk, eller 10+ for 199 kr/stk." : n < 10 ? "Kjøp 10 eller flere for 199 kr/stk." : "Du har fått beste pris.") + "</span>";
+        "<br><span style='font-size:14px;color:var(--muted)'>" + (n < 3 ? "Kjøp 3 eller flere for 225 kr/stk, eller 10+ for 199 kr/stk." : n < 10 ? "Kjøp 10 eller flere for 199 kr/stk." : "Du har fått beste pris.") + "</span>" + fraktLinje(tot);
     }
-    a.addEventListener("input", oppdater); a.addEventListener("change", oppdater); oppdater();
+    a.addEventListener("input", oppdater); a.addEventListener("change", oppdater); window.__oppdaterSum = oppdater; oppdater();
   })();
 </script>
 <script>
@@ -586,6 +626,26 @@ function end(){
   box.querySelector('.qz-again').onclick=()=>{i=0;score=0;res=[];show()};
 }
 show();
+})();
+</script>
+<script>
+function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6,5,4,3,2]; let s=0; for(let i=0;i<8;i++) s+= +nr[i]*w[i]; let k=11-(s%11); if(k===11) k=0; return k!==10 && k=== +nr[8]; }
+(function(){
+  const box=document.getElementById('orgfelt'); if(!box) return;
+  function vis(){ const v=(document.querySelector('input[name=kundetype]:checked')||{}).value; const org=v && v!=='Privatperson';
+    box.hidden=!org; box.querySelectorAll('input').forEach(i=>i.disabled=!org);
+    const l=document.getElementById('org-label'); if(l) l.textContent = v==='Menighet' ? 'Navn på menighet' : 'Navn på firma/organisasjon'; }
+  document.querySelectorAll('input[name=kundetype]').forEach(r=>r.addEventListener('change',vis)); vis();
+})();
+(function(){
+  fetch('teller.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(t=>{
+    if(typeof t.bestillinger!=='number') return; t.grense=t.grense||100; window.__teller=t;
+    const el=document.getElementById('teller'); const igjen=Math.max(0,t.grense-t.bestillinger);
+    if(el){ el.hidden=false;
+      el.querySelector('.teller-tekst').innerHTML = igjen>0 ? '<b>'+t.bestillinger+' av '+t.grense+'</b> bestillinger med gratis frakt er tatt – '+igjen+' igjen.' : 'Alle '+t.grense+' bestillingene med gratis frakt er tatt.';
+      el.querySelector('.teller-fyll').style.width = Math.min(100, t.bestillinger/t.grense*100)+'%'; }
+    if(window.__oppdaterSum) window.__oppdaterSum();
+  }).catch(function(){});
 })();
 </script>
 <script src="postnr.js" defer></script>
