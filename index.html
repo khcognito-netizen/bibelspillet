@@ -225,6 +225,12 @@ footer .company{margin:10px 0}
     .mobil-cta.skjul { opacity: 0; pointer-events: none; }
     body { padding-bottom: 80px; }
   }
+
+  /* --- Julegave --- */
+  .gavesteg { list-style: none; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: left; counter-reset: g; }
+  .gavesteg li { counter-increment: g; background: var(--parchment); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+  .gavesteg li::before { content: counter(g); display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700; font-size: 13px; margin-right: 8px; }
+  @media (max-width: 640px) { .gavesteg { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -250,7 +256,6 @@ footer .company{margin:10px 0}
       <a class="btn" href="#bestill">Forhåndsbestill nå</a>
       <div class="offer"><b>De 100 første bestillingene får gratis frakt.</b> Du betaler ingenting nå – fakturaen ligger i esken.<div class="teller" id="teller" hidden><div class="teller-bar"><div class="teller-fyll"></div></div><span class="teller-tekst"></span></div></div>
       <p style="margin-top:14px;font-size:15px"><a href="#interesse" style="color:var(--green);font-weight:600">Ikke klar til å bestille? Meld interesse helt uforpliktende →</a></p>
-      <p style="margin-top:6px;font-size:15px"><a href="#bestill" style="color:var(--green);font-weight:600">🎁 Skal det gis i julegave? Bestill, så får du et gavekort å skrive ut →</a></p>
     </div>
     <div class="hero-img">
       <img src="eske.webp" alt="Bibelquiz – esken, 10 × 7,5 × 3 cm" width="440" height="608"><span class="dim">10 × 7,5 × 3 cm</span>
@@ -301,6 +306,13 @@ footer .company{margin:10px 0}
 
 <section class="quiz" id="test"><div class="wrap"><h2 class="section-title">Test deg selv</h2><p class="section-intro">Prøv deg på fire spørsmål fra spillet. På hvert kort er det første spørsmålet det enkleste – de tre andre er godt blandet. Her får du svaralternativer, men i spillet må du svare selv.</p>
 <div class="qz"><div class="qz-paper" id="qzBox"></div></div></div></section>
+
+<section class="app-sec" id="gave"><div class="wrap"><div class="appbox">
+<h2 class="section-title">🎁 Gi Bibelquiz i julegave</h2>
+<p>Spillet kommer i februar, men gaven kan du gi allerede til jul. Når bestillingen er sendt, får du et gavekort med plass til navn og hilsen som du kan skrive ut og legge under treet.</p>
+<ol class="gavesteg"><li><b>Bestill</b> spillet som vanlig</li><li><b>Skriv ut</b> gavekortet du får etter bestillingen</li><li><b>Spillet kommer</b> i posten i starten av februar</li></ol>
+<a class="btn small" href="#bestill" onclick="var m=document.getElementById('melding'); if(m && !m.value) m.value='Dette er en julegave.';">Bestill som gave</a>
+</div></div></section>
 
 <!-- Prisvalg -->
 <section class="pris" id="priser">
