@@ -1076,5 +1076,24 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
   if (location.hash === '#interesse') { aapne(); setTimeout(function () { iv.scrollIntoView(); }, 50); }
 })();
 </script>
+<!-- Farger (des. 2026) -->
+<style>
+  body > div.wrap:first-of-type { background: #F5E9CF; box-shadow: 0 0 0 100vmax #F5E9CF; clip-path: inset(0 -100vmax); }
+  h2.section-title::after { content: ""; display: block; width: 56px; height: 3px; margin: 14px auto 0; border-radius: 2px; background: var(--gold); }
+  .card .ico { background: var(--gold); color: #fff; }
+  .pris .tier.featured { box-shadow: 0 0 0 3px var(--gold); }
+  #gave { background: #9E1C25; color: #FBEFD8; }
+  #gave .appbox { background: transparent; border: 0; }
+  #gave .section-title { color: #FBEFD8; }
+  #gave .appbox p { color: #F3DCC0; }
+  #gave .gavesteg li { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); color: #FBEFD8; }
+  #gave .gavesteg li::before { background: var(--gold); color: var(--ink); }
+  #gave .btn { background: var(--gold); color: var(--ink); }
+  #gave .btn:hover { background: #D9B256; }
+  footer { background: #173A23; color: #CFC3A6; padding: 48px 0; }
+  footer .brand { color: #E8D8B0; }
+  footer a { color: #E8D8B0; }
+  @media (max-width: 820px) { body { padding-bottom: 0; } footer { padding-bottom: 110px; } }
+</style>
 </body>
 </html>
