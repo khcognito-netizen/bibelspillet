@@ -278,16 +278,6 @@ footer .company{margin:10px 0}
   </div>
 </div>
 
-<!-- Tallrad -->
-<div class="tallrad">
-  <div class="rad">
-    <div><b>70</b><span>kort</span></div>
-    <div><b>280</b><span>spørsmål</span></div>
-    <div><b>4</b><span>spørsmål per kort</span></div>
-    <div><b>100 %</b><span>med bibelreferanse</span></div>
-  </div>
-</div>
-
 <section class="alt">
   <div class="wrap">
     <h2 class="section-title">Et allsidig spill</h2>
@@ -326,7 +316,7 @@ footer .company{margin:10px 0}
 <h2 class="section-title">🎁 Gi Bibelquiz i julegave</h2>
 <p>Spillet kommer i februar, men gaven kan du gi allerede til jul. Når bestillingen er sendt, får du et gavekort med plass til navn og hilsen som du kan skrive ut og legge under treet.</p>
 <ol class="gavesteg"><li><b>Bestill</b> spillet som vanlig</li><li><b>Skriv ut</b> gavekortet du får etter bestillingen</li><li><b>Spillet kommer</b> i posten i starten av februar</li></ol>
-<a class="btn small" href="#bestill" onclick="var g=document.querySelector('input[name=gave]'); if(g) g.checked=true;">Bestill som gave</a>
+<a class="btn small" href="#bestill" onclick="var g=document.querySelector('input[name=gave]'); if(g){ g.checked=true; g.dispatchEvent(new Event('change')); }">Bestill som gave</a>
 </div></div></section>
 
 <!-- Prisvalg -->
@@ -459,10 +449,11 @@ document.addEventListener('DOMContentLoaded', function () {
         <div><label for="sted">Sted</label><input id="sted" name="sted" autocomplete="address-level2" required></div>
       </div>
       <label for="melding">Melding <span class="opt">(valgfritt)</span></label>
-      <textarea id="melding" name="melding" placeholder="F.eks. om bestillingen er en gave"></textarea>
+      <textarea id="melding" name="melding" placeholder="F.eks. ønsker om levering"></textarea>
 
       
 <div class="check"><input type="checkbox" id="gave" name="gave" value="Ja"><label for="gave" style="font-weight:400;margin:0">🎁 Dette er en gave – jeg vil skrive ut et gavekort etter bestillingen</label></div>
+<div id="gavefelt" hidden><label for="gave_til">Hvem er gaven til? <span class="opt">(valgfritt – navnet kommer på gavekortet)</span></label><input id="gave_til" name="gave_til" autocomplete="off" placeholder="F.eks. Mormor eller familien Hansen"></div>
 <div class="check">
         <input type="checkbox" id="vilkar" name="vilkar">
         <label for="vilkar" style="font-weight:400;margin:0">Jeg har lest og godtar <a href="#salgsbetingelser">salgsbetingelsene</a>, inkludert <a href="#angrerett">angrerett</a>, og <a href="#personvern">personvernerklæringen</a>.</label>
@@ -470,7 +461,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <div class="error" id="err"></div>
 
       <button class="btn" type="submit" style="width:100%">Forhåndsbestill</button>
-      <p class="note">Du betaler ingenting nå. Fakturaen kommer i esken.</p>
+      <p class="note">Du betaler ingenting nå. Fakturaen kommer i esken.<br>Spørsmål? Skriv til <a href="mailto:post@bibelspillet.no">post@bibelspillet.no</a></p>
     </form>
 
     <div class="thanks" id="thanks">
@@ -528,7 +519,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <details><summary>Kan jeg avbestille?</summary><p>Ja. Du kan avbestille kostnadsfritt ved å sende oss en e-post før spillet er sendt. Når du har mottatt varen, har du 14 dagers angrerett etter angrerettloven.</p></details>
     <details><summary>Får jeg rabatt hvis jeg kjøper flere?</summary><p>Ja. Kjøper du 3–9 spill, koster de 225 kr per stk. Kjøper du 10 eller flere, koster de 199 kr per stk. Rabatten regnes ut automatisk i bestillingsskjemaet.</p></details>
     <details><summary>Kan menigheter og firmaer få faktura med org.nr.?</summary><p>Ja. Velg «Menighet» eller «Firma/organisasjon» i bestillingsskjemaet, og fyll inn organisasjonsnummer og eventuell fakturareferanse. Ønsker dere EHF-faktura, kan dere krysse av for det, så sender vi EHF når vi har mulighet til det.</p></details>
-    <details><summary>Kan jeg gi Bibelquiz i julegave?</summary><p>Ja. Bestill spillet som vanlig, gjerne med en kommentar i meldingsfeltet om at det er en gave. Når bestillingen er sendt, får du en lenke til et gavekort du kan skrive ut og gi bort til jul. Spillet kommer i posten i starten av februar.</p></details>
+    <details><summary>Kan jeg gi Bibelquiz i julegave?</summary><p>Ja. Bestill spillet som vanlig og kryss av for «Dette er en gave» i skjemaet. Når bestillingen er sendt, får du en lenke til et gavekort du kan skrive ut og gi bort til jul. Spillet kommer i posten i starten av februar.</p></details>
     <details><summary>Hvordan kontakter jeg dere?</summary><p>Send en e-post til <a href="mailto:post@bibelspillet.no" data-email>post@bibelspillet.no</a>.</p></details>
 <details id="salgsbetingelser"><summary>Salgsbetingelser</summary><p>Selger er Kunnskapshuset Cognito AS (org.nr. 937 493 096), Simonstad 102, 4868 Selåsvatn, post@bibelspillet.no. Bibelquiz koster 249 kr per stk, 225 kr ved 3–9 stk og 199 kr ved 10 stk eller flere. Frakt er 79 kr per forsendelse, gratis for de 100 første. Du får faktura i esken med 14 dagers betalingsfrist. Vi regner med å sende i starten av februar 2027. Blir det forsinket, gir vi beskjed, og du kan avbestille gratis når som helst før spillet er sendt.</p></details>
 <details id="angrerett"><summary>Angrerett og reklamasjon</summary><p>Du har 14 dagers angrerett fra du mottar spillet. Gi beskjed på post@bibelspillet.no, gjerne med angreskjemaet under, og send spillet tilbake innen 14 dager. Returfrakten betaler du selv. Er det feil på spillet, kan du reklamere i inntil to år.</p><p><b>Angreskjema:</b> Til Kunnskapshuset Cognito AS, Simonstad 102, 4868 Selåsvatn, post@bibelspillet.no. Jeg ønsker å gå fra avtalen om kjøp av: ____. Bestilt/mottatt dato: ____. Navn og adresse: ____. Dato og underskrift (hvis på papir): ____.</p></details>
@@ -583,14 +574,14 @@ document.addEventListener('DOMContentLoaded', function () {
       t.querySelector("p").textContent = "E-postprogrammet ditt åpnes med bestillingen ferdig utfylt – trykk Send for å fullføre. Fungerer det ikke, send bestillingen til " + KONTAKT_EPOST + ".";
       return;
     }
-    const btn = form.querySelector("button"); btn.disabled = true; btn.textContent = "Sender …";
+    const btn = form.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Sender …";
     try {
       const r = await fetch("https://formspree.io/f/" + FORMSPREE_ID, {
         method: "POST", headers: { "Accept": "application/json" },
         body: new FormData(form)
       });
       if (!r.ok) throw new Error();
-      if (d.gave) { try { sessionStorage.setItem("gave_fra", d.navn || ""); } catch (x) {} window.location.href = "/gavekort/"; return; }
+      if (d.gave) { try { sessionStorage.setItem("gave_fra", d.navn || ""); sessionStorage.setItem("gave_til", d.gave_til || ""); } catch (x) {} window.location.href = "/gavekort/"; return; }
       form.style.display = "none"; document.getElementById("thanks").style.display = "block"; const iv = document.getElementById("interesse"); if (iv) iv.style.display = "none"; document.getElementById("thanks").scrollIntoView({ block: "center" });
     } catch (e) {
       btn.disabled = false; btn.textContent = "Forhåndsbestill";
@@ -635,7 +626,7 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!d.navn.trim()) missing.push("navn");
       if (!/^\S+@\S+\.\S+$/.test(d.email.trim())) missing.push("gyldig e-post");
       if (missing.length) { e.textContent = "Fyll inn " + missing.join(", ") + "."; e.style.display = "block"; return; }
-      const b = f.querySelector("button"); b.disabled = true; b.textContent = "Sender …";
+      const b = f.querySelector("button[type=submit]"); b.disabled = true; b.textContent = "Sender …";
       try {
         const r = await fetch("https://formspree.io/f/" + FORMSPREE_ID, { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(f) });
         if (!r.ok) throw new Error();
@@ -670,7 +661,7 @@ function show(){
     box.querySelectorAll('.qz-opts button').forEach(x=>{x.disabled=true;if(x.textContent===it.a[0])x.classList.add('right')});
     if(!ok)b.classList.add('wrong');
     box.querySelector('.qz-fact').textContent=(ok?'Riktig! ':'Riktig svar: '+it.a[0]+'. ')+it.f;
-    const n=box.querySelector('.qz-next');n.style.visibility='visible';n.onclick=()=>{i++;i<Q.length?show():end()};
+    const n=box.querySelector('.qz-next');n.style.visibility='visible';n.style.display='inline-block';n.onclick=()=>{i++;i<Q.length?show():end()};
   });
 }
 function end(){
@@ -910,6 +901,111 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
       h.hidden = false;
     });
   });
+})();
+</script>
+<!-- Brukervennlighet (des. 2026) -->
+<style>
+  .modes { gap: 6px 8px; }
+  .modes li { background: none; border: 0; padding: 0; border-radius: 0; }
+  .modes li + li::before { content: "·"; margin-right: 8px; color: var(--muted); font-weight: 400; }
+  .qz-paper { min-height: 0 !important; }
+  .qz-fact:empty { display: none; }
+  .qz-next { display: none; }
+  @media (max-width: 820px) { .hero p.lead + p.lead { display: none; } }
+  .antall-styr { display: flex; gap: 8px; margin-bottom: 16px; }
+  .antall-styr input { margin: 0; text-align: center; -moz-appearance: textfield; }
+  .antall-styr input::-webkit-inner-spin-button, .antall-styr input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .antall-styr button { flex: none; width: 50px; border: 1px solid #D6C8A8; border-radius: 10px; background: #fff; font: inherit; font-size: 24px; line-height: 1; color: var(--green); cursor: pointer; }
+  .antall-styr button:hover { border-color: var(--green); }
+  .antall-styr button:disabled { opacity: .4; cursor: default; }
+  #gavefelt { margin: -8px 0 16px 28px; }
+  input.ugyldig { border-color: var(--red) !important; background: #FFF7F6; }
+  .felt-feil { color: var(--red); font-size: 14px; margin: -10px 0 14px; }
+  .check + .felt-feil { margin: -12px 0 16px; }
+</style>
+<script>
+(function () {
+  var form = document.getElementById('order');
+  if (!form) return;
+
+  /* Antall med + og − */
+  var a = document.getElementById('antall');
+  if (a) {
+    var boks = document.createElement('div');
+    boks.className = 'antall-styr';
+    a.parentNode.insertBefore(boks, a);
+    function knapp(tegn, navn, d) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = tegn; b.setAttribute('aria-label', navn);
+      b.addEventListener('click', function () {
+        a.value = Math.min(999, Math.max(1, (parseInt(a.value, 10) || 1) + d));
+        a.dispatchEvent(new Event('input', { bubbles: true }));
+        a.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      return b;
+    }
+    var minus = knapp('−', 'Færre', -1), pluss = knapp('+', 'Flere', 1);
+    boks.appendChild(minus); boks.appendChild(a); boks.appendChild(pluss);
+    function sjekk() { minus.disabled = (parseInt(a.value, 10) || 1) <= 1; }
+    a.addEventListener('input', sjekk); a.addEventListener('change', sjekk); sjekk();
+  }
+
+  /* Gave: felt for mottaker */
+  var gave = document.getElementById('gave'), gf = document.getElementById('gavefelt');
+  if (gave && gf) {
+    function visGave() { gf.hidden = !gave.checked; }
+    gave.addEventListener('change', visGave); visGave();
+  }
+
+  /* Feilmelding ved hvert felt */
+  var regler = {
+    navn: [function (v) { return v.trim(); }, 'Skriv inn navnet ditt.'],
+    epost: [function (v) { return /^\S+@\S+\.\S+$/.test(v.trim()); }, 'Skriv inn en gyldig e-postadresse.'],
+    adresse: [function (v) { return v.trim(); }, 'Skriv inn leveringsadressen.'],
+    postnr: [function (v) { return /^\d{4}$/.test(v.trim()); }, 'Postnummeret må ha 4 siffer.'],
+    sted: [function (v) { return v.trim(); }, 'Skriv inn sted.'],
+    organisasjon: [function (v) { return v.trim(); }, 'Skriv inn navnet på menigheten eller organisasjonen.'],
+    orgnr: [function (v) { return typeof gyldigOrgnr !== 'function' || gyldigOrgnr(v.replace(/\s/g, '')); }, 'Sjekk organisasjonsnummeret (9 siffer).'],
+    vilkar: [function (v, el) { return el.checked; }, 'Kryss av for å godta vilkårene.']
+  };
+  function meldingFor(el) {
+    var id = 'feil-' + el.id, m = document.getElementById(id);
+    if (!m) {
+      m = document.createElement('p');
+      m.id = id; m.className = 'felt-feil'; m.hidden = true;
+      (el.type === 'checkbox' ? el.closest('.check') : el).insertAdjacentElement('afterend', m);
+      el.setAttribute('aria-describedby', id);
+    }
+    return m;
+  }
+  function valider(el) {
+    var r = regler[el.id];
+    if (!r || el.disabled) return true;
+    var ok = !!r[0](el.value, el), m = meldingFor(el);
+    m.textContent = ok ? '' : r[1];
+    m.hidden = ok;
+    el.classList.toggle('ugyldig', !ok);
+    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    return ok;
+  }
+  Object.keys(regler).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('input', function () { el.dataset.rort = '1'; });
+    el.addEventListener('change', function () { if (el.type === 'checkbox') valider(el); });
+    el.addEventListener('blur', function () { if (el.dataset.rort) setTimeout(function () { valider(el); }, 200); });
+  });
+  function sjekkMerkede() { setTimeout(function () { [].forEach.call(form.querySelectorAll('.ugyldig'), valider); }, 300); }
+  form.addEventListener('input', sjekkMerkede);
+  form.addEventListener('click', sjekkMerkede);
+  form.addEventListener('submit', function () {
+    var forste = null;
+    Object.keys(regler).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && !valider(el) && !forste) forste = el;
+    });
+    if (forste) { forste.focus({ preventScroll: true }); forste.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  }, true);
 })();
 </script>
 </body>
