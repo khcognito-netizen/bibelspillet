@@ -13,6 +13,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Bibelquiz fra KHC Nordic Pocketserie. Spørrespill i lommeformat der alle svar har bibelreferanser. Forhåndsbestill nå – levering i starten av februar 2027.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='4' width='52' height='56' rx='10' fill='%23B3202A'/%3E%3Crect x='12' y='10' width='40' height='44' rx='6' fill='%23FAF7F0'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='32' fill='%231E4A2D'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -213,9 +214,21 @@ footer .company{margin:10px 0}
   .kundetype input { width: auto; margin: 0; }
   #orgfelt { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 0; margin: 0 0 16px; }
   #orgfelt .check { margin: 0 0 14px; }
+
+  /* --- Menighetspris, mobilknapp --- */
+  .menighetspris { margin: -14px 0 18px; font-size: 16px; color: var(--ink); }
+  .menighetspris b { color: var(--green); }
+  .mobil-cta { display: none; }
+  @media (max-width: 820px) {
+    .mobil-cta { display: block; position: fixed; left: 16px; right: 16px; bottom: 14px; z-index: 50; background: var(--red); color: #fff; text-align: center;
+                 font-weight: 700; font-size: 17px; padding: 14px; border-radius: 999px; text-decoration: none; box-shadow: 0 8px 24px rgba(0,0,0,.25); transition: opacity .2s; }
+    .mobil-cta.skjul { opacity: 0; pointer-events: none; }
+    body { padding-bottom: 80px; }
+  }
 </style>
 </head>
 <body>
+<a class="mobil-cta" href="#bestill">Forhåndsbestill</a>
 
 <div class="wrap">
   <header class="top">
@@ -232,10 +245,12 @@ footer .company{margin:10px 0}
       <p class="lead">Med bibelreferanser på alle svar vekker denne quizen nysgjerrighet og refleksjon som inviterer til å slå opp, lese mer i Bibelen og bygge kunnskap.</p>
       <p class="specs">70 kort · 280 spørsmål · fra hele Bibelen</p>
       <div class="price"><strong data-price>249 kr</strong><span>per stk + frakt</span></div>
+      <p class="menighetspris">Menigheter og leirer: <b>199 kr per stk</b> ved 10 eller flere</p>
 <p class="ship">📦 Levering i starten av februar 2027</p>
       <a class="btn" href="#bestill">Forhåndsbestill nå</a>
       <div class="offer"><b>De 100 første bestillingene får gratis frakt.</b> Du betaler ingenting nå – fakturaen ligger i esken.<div class="teller" id="teller" hidden><div class="teller-bar"><div class="teller-fyll"></div></div><span class="teller-tekst"></span></div></div>
       <p style="margin-top:14px;font-size:15px"><a href="#interesse" style="color:var(--green);font-weight:600">Ikke klar til å bestille? Meld interesse helt uforpliktende →</a></p>
+      <p style="margin-top:6px;font-size:15px"><a href="/gavekort/" style="color:var(--green);font-weight:600">🎁 Skal det gis i julegave? Skriv ut et gavekort →</a></p>
     </div>
     <div class="hero-img">
       <img src="eske.webp" alt="Bibelquiz – esken, 10 × 7,5 × 3 cm" width="440" height="608"><span class="dim">10 × 7,5 × 3 cm</span>
@@ -264,9 +279,9 @@ footer .company{margin:10px 0}
         <p>280 spørsmål på 70 kort, og hvert svar viser til hvor i Bibelen det står. Spillet blir en vei inn i teksten.</p>
       </div>
       <div class="card">
-        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg></div>
-        <h3>Lommeformat</h3>
-        <p>Den lille esken er lett å ta med seg overalt – i sekken, i hanskerommet eller på hytta.</p>
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg></div>
+        <h3>For små og store</h3>
+        <p>Det første spørsmålet på hvert kort er alltid det enkleste, så barn og voksne kan spille sammen.</p>
       </div>
       <div class="card">
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.9L22 9.3l-5.5 4.8L18.2 22 12 18.3 5.8 22l1.7-7.9L2 9.3l7.1-.4z"/></svg></div>
@@ -369,7 +384,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <section class="alt" id="bestill">
   <div class="wrap">
     <h2 class="section-title">Forhåndsbestill Bibelquiz</h2>
-    <p class="section-intro">Vi sender deg en bekreftelse på e-post når vi har mottatt bestillingen.</p>
+    <p class="section-intro">Fyll ut skjemaet, så bekrefter vi bestillingen på e-post så snart vi har sett den.</p>
 
     <form id="order" novalidate>
       <input type="hidden" name="_subject" value="Ny forhåndsbestilling – Bibelquiz">
@@ -425,7 +440,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <div class="thanks" id="thanks">
       <h3>Takk for bestillingen!</h3>
-      <p>Vi har registrert forhåndsbestillingen din og sender spillet så snart det kommer i salg i starten av februar 2027.</p>
+      <p>Vi har mottatt forhåndsbestillingen din og bekrefter den på e-post så snart vi har sett den. Spillet sendes i starten av februar 2027, og fakturaen ligger i esken. Skal det gis i gave? <a href="/gavekort/">Skriv ut et gavekort her</a>.</p>
     </div>
   </div>
 </section>
@@ -446,7 +461,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div><label for="i-org">Menighet / organisasjon <span class="opt">(valgfritt)</span></label><input id="i-org" name="organisasjon" placeholder="F.eks. menighet, leir eller skole"></div>
         <div><label for="i-antall">Omtrent hvor mange?</label>
           <select id="i-antall" name="antall">
-            <option>1</option><option>2–5</option><option>6–10</option><option>11–25</option><option>Mer enn 25</option>
+            <option>1–2</option><option>3–9</option><option>10–25</option><option>Mer enn 25</option>
           </select>
         </div>
       </div>
@@ -469,10 +484,16 @@ document.addEventListener('DOMContentLoaded', function () {
     <h2 class="section-title">Spørsmål og vilkår</h2>
     <p class="section-intro">&nbsp;</p>
     <details open><summary>Når kommer spillet?</summary><p>Bibelquiz kommer i salg i starten av februar 2027. Vi sender ut bestillingene i den rekkefølgen de kom inn, og gir beskjed på e-post når pakken er på vei.</p></details>
+    <details><summary>Hvor mange kan spille?</summary><p>Så mange dere vil. Spill alene eller alle sammen mot esken i samarbeidsmodus, mot hverandre i klassisk spill, eller i 2–6 lag på leir, i menigheten eller i konfirmantgruppa.</p></details>
+    <details><summary>Passer det for barn?</summary><p>Ja. Det første spørsmålet på hvert kort er alltid det enkleste. Appen har også egne moduser for familie og nybegynnere, der barn kan få ekstra tid eller bare får det letteste spørsmålet.</p></details>
+    <details><summary>Hvordan spiller man?</summary><p>Den som har tur, svarer på så mange av kortets fire spørsmål som mulig før tiden er ute. Spilleren til venstre leser opp spørsmålene, og svarene står på baksiden av kortet. Fullstendige regler ligger i esken og i appen.</p></details>
+    <details><summary>Hva er appen i lokket?</summary><p>En gratis nettapp med digital poengtavle som holder styr på tid og poeng, så dere slipper penn og papir. Den har ulike spillmoduser og kan vises på storskjerm. <a href="/spill/">Se appen</a>.</p></details>
     <details><summary>Hvordan betaler jeg?</summary><p>Du betaler ingenting når du forhåndsbestiller. Fakturaen ligger i esken når du får spillet.</p></details>
     <details><summary>Hva koster frakten?</summary><p>Frakt koster 79 kr per forsendelse, uansett hvor mange spill du bestiller. De 100 første bestillingene får gratis frakt.</p></details>
     <details><summary>Kan jeg avbestille?</summary><p>Ja. Du kan avbestille kostnadsfritt ved å sende oss en e-post før spillet er sendt. Når du har mottatt varen, har du 14 dagers angrerett etter angrerettloven.</p></details>
     <details><summary>Får jeg rabatt hvis jeg kjøper flere?</summary><p>Ja. Kjøper du 3–9 spill, koster de 225 kr per stk. Kjøper du 10 eller flere, koster de 199 kr per stk. Rabatten regnes ut automatisk i bestillingsskjemaet.</p></details>
+    <details><summary>Kan menigheter og firmaer få faktura med org.nr.?</summary><p>Ja. Velg «Menighet» eller «Firma/organisasjon» i bestillingsskjemaet, og fyll inn organisasjonsnummer og eventuell fakturareferanse. Ønsker dere EHF-faktura, kan dere krysse av for det, så sender vi EHF når vi har mulighet til det.</p></details>
+    <details><summary>Kan jeg gi Bibelquiz i julegave?</summary><p>Ja. Bestill spillet, og skriv ut et <a href="/gavekort/">gavekort</a> du kan gi bort til jul. Spillet kommer i posten i starten av februar.</p></details>
     <details><summary>Hvordan kontakter jeg dere?</summary><p>Send en e-post til <a href="mailto:post@bibelspillet.no" data-email>post@bibelspillet.no</a>.</p></details>
 <details id="salgsbetingelser"><summary>Salgsbetingelser</summary><p>Selger er Kunnskapshuset Cognito AS (org.nr. 937 493 096), Simonstad 102, 4868 Selåsvatn, post@bibelspillet.no. Bibelquiz koster 249 kr per stk, 225 kr ved 3–9 stk og 199 kr ved 10 stk eller flere. Frakt er 79 kr per forsendelse, gratis for de 100 første. Du får faktura i esken med 14 dagers betalingsfrist. Vi regner med å sende i starten av februar 2027. Blir det forsinket, gir vi beskjed, og du kan avbestille gratis når som helst før spillet er sendt.</p></details>
 <details id="angrerett"><summary>Angrerett og reklamasjon</summary><p>Du har 14 dagers angrerett fra du mottar spillet. Gi beskjed på post@bibelspillet.no, gjerne med angreskjemaet under, og send spillet tilbake innen 14 dager. Returfrakten betaler du selv. Er det feil på spillet, kan du reklamere i inntil to år.</p><p><b>Angreskjema:</b> Til Kunnskapshuset Cognito AS, Simonstad 102, 4868 Selåsvatn, post@bibelspillet.no. Jeg ønsker å gå fra avtalen om kjøp av: ____. Bestilt/mottatt dato: ____. Navn og adresse: ____. Dato og underskrift (hvis på papir): ____.</p></details>
@@ -646,6 +667,17 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
       el.querySelector('.teller-fyll').style.width = Math.min(100, t.bestillinger/t.grense*100)+'%'; }
     if(window.__oppdaterSum) window.__oppdaterSum();
   }).catch(function(){});
+})();
+</script>
+<script>
+(function(){
+  function aapne(h){ if(!h||h.length<2) return; const el=document.getElementById(h.slice(1)); if(el && el.tagName==='DETAILS') el.open=true; }
+  document.addEventListener('click', function(e){ const a=e.target.closest('a[href^="#"]'); if(a) aapne(a.getAttribute('href')); });
+  aapne(location.hash);
+  const knapp=document.querySelector('.mobil-cta'); if(!knapp || !('IntersectionObserver' in window)) return;
+  const synlige=new Set();
+  const obs=new IntersectionObserver(function(es){ es.forEach(function(x){ x.isIntersecting ? synlige.add(x.target) : synlige.delete(x.target); }); knapp.classList.toggle('skjul', synlige.size>0); });
+  ['bestill','interesse'].forEach(function(id){ const el=document.getElementById(id); if(el) obs.observe(el); });
 })();
 </script>
 <script src="postnr.js" defer></script>
