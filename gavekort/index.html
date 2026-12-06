@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gavekort – Bibelquiz</title>
+<meta name="description" content="Gi Bibelquiz i gave. Fyll inn navn og hilsen, og skriv ut gavekortet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='4' width='52' height='56' rx='10' fill='%23B3202A'/%3E%3Crect x='12' y='10' width='40' height='44' rx='6' fill='%23FAF7F0'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='32' fill='%231E4A2D'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#1E4A2D; --red:#B3202A; --gold:#C49A3A; --ink:#2A2520; --muted:#6B6258; --line:#ECE5D6; --bg:#FAF7F0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Source Sans 3", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+  .guide { max-width: 760px; margin: 0 auto; padding: 28px 20px 8px; text-align: center; }
+  .guide h1 { font-family: "Fraunces", Georgia, serif; color: var(--green); font-size: 34px; margin: 0 0 6px; letter-spacing: -.02em; }
+  .guide p { color: var(--muted); margin: 0 0 16px; }
+  .btn { display: inline-block; background: var(--red); color: #fff; border: 0; border-radius: 999px; padding: 12px 24px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+  .btn.ghost { background: transparent; color: var(--green); border: 2px solid var(--green); margin-left: 8px; }
+
+  .card { width: 210mm; height: 148mm; margin: 20px auto 40px; background: #fff; border-radius: 6mm; box-shadow: 0 20px 50px rgba(42,37,32,.15);
+          position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 70mm; }
+  .card::before { content: ""; position: absolute; inset: 6mm; border: 0.6mm solid var(--gold); border-radius: 3mm; pointer-events: none; }
+  .left { padding: 14mm 6mm 12mm 16mm; display: flex; flex-direction: column; }
+  .kicker { font-size: 9pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--red); }
+  .title { font-family: "Fraunces", Georgia, serif; font-weight: 700; color: var(--green); font-size: 40pt; line-height: 1; margin: 2mm 0 1mm; letter-spacing: -.02em; }
+  .sub { font-weight: 600; font-size: 13pt; margin: 0 0 6mm; }
+  .field { display: flex; align-items: baseline; gap: 3mm; margin-bottom: 4mm; font-size: 11pt; }
+  .field span { width: 14mm; font-weight: 700; color: var(--green); }
+  .field input, .field textarea { flex: 1; border: 0; border-bottom: 0.3mm dashed #BFB3A0; font: inherit; font-size: 12pt; padding: 1mm 0; background: transparent; color: var(--ink); outline: none; resize: none; }
+  .field textarea { height: 16mm; line-height: 1.4; }
+  .info { margin-top: auto; font-size: 10pt; color: var(--muted); line-height: 1.45; }
+  .info b { color: var(--ink); }
+  .right { background: var(--green); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12mm 11mm; color: #fff; text-align: center; }
+  .right img { width: 44mm; height: auto; filter: drop-shadow(0 4mm 5mm rgba(0,0,0,.35)); }
+  .right .levering { margin-top: 6mm; font-size: 10pt; font-weight: 600; line-height: 1.35; }
+  .right .url { margin-top: 3mm; font-size: 9pt; opacity: .8; letter-spacing: .04em; }
+
+  @media (max-width: 860px) { .card { transform: scale(.5); transform-origin: top center; margin-bottom: -70mm; } }
+  @page { size: A5 landscape; margin: 0; }
+  @media print {
+    body { background: #fff; }
+    .guide { display: none; }
+    .card { margin: 0; box-shadow: none; border-radius: 0; transform: none; }
+    .field input, .field textarea { border-bottom-color: #ccc; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+  <div class="guide">
+    <h1>Gavekort</h1>
+    <p>Skal Bibelquiz gis i gave? Fyll inn navn og en hilsen rett på kortet, og trykk «Skriv ut». Velg «Lagre som PDF» hvis du heller vil sende det på e-post.</p>
+    <button class="btn" type="button" onclick="window.print()">Skriv ut gavekortet</button>
+    <a class="btn ghost" href="/#bestill">Bestill spillet</a>
+  </div>
+
+  <div class="card">
+    <div class="left">
+      <div class="kicker">Gavekort</div>
+      <div class="title">Bibelquiz</div>
+      <p class="sub">Små kort. Store spørsmål.</p>
+      <label class="field"><span>Til</span><input type="text" aria-label="Til"></label>
+      <label class="field"><span>Fra</span><input type="text" aria-label="Fra"></label>
+      <label class="field"><span>Hilsen</span><textarea aria-label="Hilsen"></textarea></label>
+      <p class="info">Du har fått <b>Bibelquiz</b> – 70 kort med 280 spørsmål fra hele Bibelen, i en eske som passer i lomma. I lokket finner du en gratis app med digital poengtavle og ulike spillmoduser.</p>
+    </div>
+    <div class="right">
+      <img src="../eske.webp" alt="Bibelquiz-esken">
+      <div class="levering">Spillet er bestilt og kommer i posten i starten av februar 2027</div>
+      <div class="url">bibelspillet.no</div>
+    </div>
+  </div>
+</body>
+</html>
