@@ -37,7 +37,16 @@
   .right .levering { margin-top: 6mm; font-size: 10pt; font-weight: 600; line-height: 1.35; }
   .right .url { margin-top: 3mm; font-size: 9pt; opacity: .8; letter-spacing: .04em; }
 
-  @media (max-width: 860px) { .card { transform: scale(.5); transform-origin: top center; margin-bottom: -70mm; } }
+  @media screen and (max-width: 860px) {
+    .card { width: auto; height: auto; margin: 16px; grid-template-columns: 1fr; border-radius: 16px; }
+    .card::before { inset: 8px; }
+    .left { padding: 28px 24px 20px; }
+    .title { font-size: 32pt; }
+    .field input, .field textarea { font-size: 16px; }
+    .right { padding: 24px 24px 30px; }
+    .right img { width: 120px; }
+    .btn.ghost { margin: 10px 0 0; }
+  }
   @page { size: A5 landscape; margin: 0; }
   @media print {
     body { background: #fff; }
