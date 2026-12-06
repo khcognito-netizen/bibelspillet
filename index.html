@@ -428,7 +428,12 @@ document.addEventListener('DOMContentLoaded', function () {
           <div><label for="fakturaref">Fakturareferanse <span class="opt">(valgfritt)</span></label><input id="fakturaref" name="fakturareferanse" placeholder="F.eks. navn eller prosjekt"></div>
           <div><label for="fakturaepost">E-post for faktura <span class="opt">(valgfritt)</span></label><input id="fakturaepost" name="faktura_epost" type="email"></div>
         </div>
-        <div class="check"><input type="checkbox" id="ehf" name="ehf" value="Ja"><label for="ehf" style="font-weight:400;margin:0">Vi ønsker faktura som EHF når det er mulig</label></div>
+        <label>Hvordan vil dere ha fakturaen?</label>
+        <div class="kundetype">
+          <label><input type="radio" name="fakturavalg" value="I esken" checked> I esken</label>
+          <label><input type="radio" name="fakturavalg" value="EHF"> EHF</label>
+          <label><input type="radio" name="fakturavalg" value="E-post"> På e-post</label>
+        </div>
       </div>
       <label for="adresse">Leveringsadresse</label>
       <input id="adresse" name="adresse" autocomplete="street-address" required>
@@ -523,7 +528,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <details><summary>Hva koster frakten?</summary><p>Frakt koster 79 kr per forsendelse, uansett hvor mange spill du bestiller. De 100 første bestillingene får gratis frakt.</p></details>
     <details><summary>Kan jeg avbestille?</summary><p>Ja. Du kan avbestille kostnadsfritt ved å sende oss en e-post før spillet er sendt. Når du har mottatt varen, har du 14 dagers angrerett etter angrerettloven.</p></details>
     <details><summary>Får jeg rabatt hvis jeg kjøper flere?</summary><p>Ja. Kjøper du 3–9 spill, koster de 225 kr per stk. Kjøper du 10 eller flere, koster de 199 kr per stk. Rabatten regnes ut automatisk i bestillingsskjemaet.</p></details>
-    <details><summary>Kan menigheter og firmaer få faktura med org.nr.?</summary><p>Ja. Velg «Menighet» eller «Firma/organisasjon» i bestillingsskjemaet, og fyll inn organisasjonsnummer og eventuell fakturareferanse. Ønsker dere EHF-faktura, kan dere krysse av for det, så sender vi EHF når vi har mulighet til det.</p></details>
+    <details><summary>Kan menigheter og firmaer få faktura med org.nr.?</summary><p>Ja. Velg «Menighet» eller «Firma/organisasjon» i bestillingsskjemaet, og fyll inn organisasjonsnummer og eventuell fakturareferanse. Dere velger selv om fakturaen skal ligge i esken, sendes som EHF eller på e-post.</p></details>
     <details><summary>Kan jeg gi Bibelquiz i julegave?</summary><p>Ja. Bestill spillet som vanlig og kryss av for «Dette er en gave» i skjemaet. Du kan velge om spillet skal sendes til deg, eller om vi skal pakke det inn og sende det rett til mottakeren. Når bestillingen er sendt, får du en lenke til et gavekort du kan skrive ut og gi bort til jul. Spillet kommer i posten i starten av februar.</p></details>
     <details><summary>Hvordan kontakter jeg dere?</summary><p>Send en e-post til <a href="mailto:post@bibelspillet.no" data-email>post@bibelspillet.no</a>.</p></details>
 <details id="salgsbetingelser"><summary>Salgsbetingelser</summary><p>Selger er Kunnskapshuset Cognito AS (org.nr. 937 493 096), Simonstad 102, 4868 Selåsvatn, post@bibelspillet.no. Bibelquiz koster 249 kr per stk, 225 kr ved 3–9 stk og 199 kr ved 10 stk eller flere. Frakt er 79 kr per forsendelse, gratis for de 100 første. Du får faktura i esken med 14 dagers betalingsfrist. Sendes spillet som gave rett til mottakeren, får du fakturaen separat. Vi regner med å sende i starten av februar 2027. Blir det forsinket, gir vi beskjed, og du kan avbestille gratis når som helst før spillet er sendt.</p></details>
