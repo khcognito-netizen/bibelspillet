@@ -764,25 +764,9 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
   if (!form) return;
   var adr = form.elements.adresse, pnr = form.elements.postnr, sted = form.elements.sted;
 
-  /* 1. Postnummer gir sted */
+  /* 1. Postnummer gir sted: håndteres av postnr.js */
   var stedAuto = '';
-  function fyllSted() {
-    var v = (pnr.value || '').replace(/\D/g, '');
-    var h = hjelp(pnr, 'utf-pnr');
-    if (v.length !== 4) { settHjelp(h, ''); return; }
-    hent('https://api.bring.com/shippingguide/api/postalCode.json?clientUrl=bibelspillet.no&pnr=' + v)
-      .then(function (d) {
-        if (pnr.value.replace(/\D/g, '') !== v) return;
-        if (d.valid && d.result) {
-          if (!sted.value || sted.value === stedAuto) { stedAuto = pent(d.result); sted.value = stedAuto; }
-          settHjelp(h, '');
-        } else {
-          settHjelp(h, 'Finner ikke dette postnummeret – sjekk at det stemmer.', true);
-        }
-      })
-      .catch(function () { settHjelp(h, ''); });
-  }
-  if (pnr && sted) { pnr.addEventListener('input', fyllSted); pnr.addEventListener('change', fyllSted); }
+  function oppdaterSted() { pnr.dispatchEvent(new Event('input', { bubbles: true })); }
 
   /* 2. Adresseforslag (Kartverket) */
   if (adr && pnr && sted) {
@@ -811,7 +795,7 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
       pnr.value = a.postnummer;
       stedAuto = pent(a.poststed);
       sted.value = stedAuto;
-      settHjelp(hjelp(pnr, 'utf-pnr'), '');
+      oppdaterSted();
       lukk();
     }
     function vis() {
@@ -881,6 +865,7 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
               pnr.value = fa.postnummer;
               stedAuto = pent(fa.poststed);
               sted.value = stedAuto;
+              oppdaterSted();
               b.remove();
             });
             h.appendChild(document.createTextNode(' '));
