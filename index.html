@@ -314,7 +314,7 @@ footer .company{margin:10px 0}
 
 <section class="app-sec" id="gave"><div class="wrap"><div class="appbox">
 <h2 class="section-title">🎁 Gi Bibelquiz i julegave</h2>
-<p>Spillet kommer i februar, men gaven kan du gi allerede til jul. Når bestillingen er sendt, får du et gavekort med plass til navn og hilsen som du kan skrive ut og legge under treet.</p>
+<p>Spillet kommer i februar, men gaven kan du gi allerede til jul. Når bestillingen er sendt, får du et gavekort med plass til navn og hilsen som du kan skrive ut og legge under treet. Vil du heller at vi pakker inn spillet og sender det rett til mottakeren, kan du velge det i bestillingsskjemaet.</p>
 <ol class="gavesteg"><li><b>Bestill</b> spillet som vanlig</li><li><b>Skriv ut</b> gavekortet du får etter bestillingen</li><li><b>Spillet kommer</b> i posten i starten av februar</li></ol>
 <a class="btn small" href="#bestill" onclick="var g=document.querySelector('input[name=gave]'); if(g){ g.checked=true; g.dispatchEvent(new Event('change')); }">Bestill som gave</a>
 </div></div></section>
@@ -441,7 +441,24 @@ document.addEventListener('DOMContentLoaded', function () {
 
       
 <div class="check"><input type="checkbox" id="gave-valg" name="gave" value="Ja"><label for="gave-valg" style="font-weight:400;margin:0">🎁 Dette er en gave – jeg vil skrive ut et gavekort etter bestillingen</label></div>
-<div id="gavefelt" hidden><label for="gave_til">Hvem er gaven til? <span class="opt">(valgfritt – navnet kommer på gavekortet)</span></label><input id="gave_til" name="gave_til" autocomplete="off" placeholder="F.eks. Mormor eller familien Hansen"></div>
+<div id="gavefelt" hidden>
+  <label for="gave_til" id="gave-til-label">Hvem er gaven til? <span class="opt">(valgfritt – navnet kommer på gavekortet)</span></label>
+  <input id="gave_til" name="gave_til" autocomplete="off" placeholder="F.eks. Mormor eller familien Hansen">
+  <label>Hvor skal spillet sendes?</label>
+  <div class="kundetype gavelevering">
+    <label><input type="radio" name="gave_levering" value="Til kjøper" checked> Til meg – jeg gir det bort selv</label>
+    <label><input type="radio" name="gave_levering" value="Rett til mottaker – gaveinnpakket, faktura til kjøper (ikke i esken)"> Rett til mottakeren, pakket inn som gave</label>
+  </div>
+  <div id="mottakerfelt" hidden>
+    <p class="gave-info">Vi pakker spillet inn i gavepapir og sender det til mottakeren i starten av februar. Fakturaen sendes til deg, ikke med pakken.</p>
+    <label for="mottaker_adresse">Mottakerens adresse</label>
+    <input id="mottaker_adresse" name="mottaker_adresse" autocomplete="off">
+    <div class="row three">
+      <div><label for="mottaker_postnr">Postnr.</label><input id="mottaker_postnr" name="mottaker_postnr" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+      <div><label for="mottaker_sted">Sted</label><input id="mottaker_sted" name="mottaker_sted" autocomplete="off"></div>
+    </div>
+  </div>
+</div>
 <div class="check">
         <input type="checkbox" id="vilkar" name="vilkar">
         <label for="vilkar" style="font-weight:400;margin:0">Jeg har lest og godtar <a href="#salgsbetingelser">salgsbetingelsene</a>, inkludert <a href="#angrerett">angrerett</a>, og <a href="#personvern">personvernerklæringen</a>.</label>
@@ -507,9 +524,9 @@ document.addEventListener('DOMContentLoaded', function () {
     <details><summary>Kan jeg avbestille?</summary><p>Ja. Du kan avbestille kostnadsfritt ved å sende oss en e-post før spillet er sendt. Når du har mottatt varen, har du 14 dagers angrerett etter angrerettloven.</p></details>
     <details><summary>Får jeg rabatt hvis jeg kjøper flere?</summary><p>Ja. Kjøper du 3–9 spill, koster de 225 kr per stk. Kjøper du 10 eller flere, koster de 199 kr per stk. Rabatten regnes ut automatisk i bestillingsskjemaet.</p></details>
     <details><summary>Kan menigheter og firmaer få faktura med org.nr.?</summary><p>Ja. Velg «Menighet» eller «Firma/organisasjon» i bestillingsskjemaet, og fyll inn organisasjonsnummer og eventuell fakturareferanse. Ønsker dere EHF-faktura, kan dere krysse av for det, så sender vi EHF når vi har mulighet til det.</p></details>
-    <details><summary>Kan jeg gi Bibelquiz i julegave?</summary><p>Ja. Bestill spillet som vanlig og kryss av for «Dette er en gave» i skjemaet. Når bestillingen er sendt, får du en lenke til et gavekort du kan skrive ut og gi bort til jul. Spillet kommer i posten i starten av februar.</p></details>
+    <details><summary>Kan jeg gi Bibelquiz i julegave?</summary><p>Ja. Bestill spillet som vanlig og kryss av for «Dette er en gave» i skjemaet. Du kan velge om spillet skal sendes til deg, eller om vi skal pakke det inn og sende det rett til mottakeren. Når bestillingen er sendt, får du en lenke til et gavekort du kan skrive ut og gi bort til jul. Spillet kommer i posten i starten av februar.</p></details>
     <details><summary>Hvordan kontakter jeg dere?</summary><p>Send en e-post til <a href="mailto:post@bibelspillet.no" data-email>post@bibelspillet.no</a>.</p></details>
-<details id="salgsbetingelser"><summary>Salgsbetingelser</summary><p>Selger er Kunnskapshuset Cognito AS (org.nr. 937 493 096), Simonstad 102, 4868 Selåsvatn, post@bibelspillet.no. Bibelquiz koster 249 kr per stk, 225 kr ved 3–9 stk og 199 kr ved 10 stk eller flere. Frakt er 79 kr per forsendelse, gratis for de 100 første. Du får faktura i esken med 14 dagers betalingsfrist. Vi regner med å sende i starten av februar 2027. Blir det forsinket, gir vi beskjed, og du kan avbestille gratis når som helst før spillet er sendt.</p></details>
+<details id="salgsbetingelser"><summary>Salgsbetingelser</summary><p>Selger er Kunnskapshuset Cognito AS (org.nr. 937 493 096), Simonstad 102, 4868 Selåsvatn, post@bibelspillet.no. Bibelquiz koster 249 kr per stk, 225 kr ved 3–9 stk og 199 kr ved 10 stk eller flere. Frakt er 79 kr per forsendelse, gratis for de 100 første. Du får faktura i esken med 14 dagers betalingsfrist. Sendes spillet som gave rett til mottakeren, får du fakturaen separat. Vi regner med å sende i starten av februar 2027. Blir det forsinket, gir vi beskjed, og du kan avbestille gratis når som helst før spillet er sendt.</p></details>
 <details id="angrerett"><summary>Angrerett og reklamasjon</summary><p>Du har 14 dagers angrerett fra du mottar spillet. Gi beskjed på post@bibelspillet.no, gjerne med angreskjemaet under, og send spillet tilbake innen 14 dager. Returfrakten betaler du selv. Er det feil på spillet, kan du reklamere i inntil to år.</p><p><b>Angreskjema:</b> Til Kunnskapshuset Cognito AS, Simonstad 102, 4868 Selåsvatn, post@bibelspillet.no. Jeg ønsker å gå fra avtalen om kjøp av: ____. Bestilt/mottatt dato: ____. Navn og adresse: ____. Dato og underskrift (hvis på papir): ____.</p></details>
 <details id="personvern"><summary>Personvern</summary><p>Vi bruker navn, e-post og adresse bare til å behandle bestillingen eller gi deg beskjed om Bibelquiz. Skjemaene sendes via en ekstern skjematjeneste som behandler opplysningene på våre vegne. Adressen deles med fraktselskapet (PostNord eller Posten/Bring), og vi selger aldri opplysningene dine. Du kan når som helst be om innsyn eller sletting på post@bibelspillet.no, og du kan klage til Datatilsynet.</p></details>
 
@@ -941,7 +958,26 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
   /* Gave: felt for mottaker */
   var gave = form.elements.gave, gf = document.getElementById('gavefelt');
   if (gave && gf) {
-    function visGave() { gf.hidden = !gave.checked; }
+    function direkte() { var r = form.querySelector('input[name=gave_levering]:checked'); return gave.checked && !!r && r.value.indexOf('Rett') === 0; }
+    window.__gaveDirekte = direkte;
+    var mf = document.getElementById('mottakerfelt'), adrLabel = form.querySelector('label[for=adresse]'), tilLabel = document.getElementById('gave-til-label');
+    function visGave() {
+      gf.hidden = !gave.checked;
+      var d = direkte();
+      if (mf) { mf.hidden = !d; [].forEach.call(mf.querySelectorAll('input'), function (i) { i.disabled = !d; }); }
+      if (adrLabel) adrLabel.textContent = d ? 'Din adresse (fakturaadresse)' : 'Leveringsadresse';
+      if (tilLabel) tilLabel.innerHTML = d ? 'Mottakerens navn' : 'Hvem er gaven til? <span class="opt">(valgfritt – navnet kommer på gavekortet)</span>';
+    }
+    [].forEach.call(form.querySelectorAll('input[name=gave_levering]'), function (r) { r.addEventListener('change', visGave); });
+    var mp = document.getElementById('mottaker_postnr'), ms = document.getElementById('mottaker_sted'), msAuto = false;
+    if (mp && ms) {
+      ms.addEventListener('input', function () { msAuto = false; });
+      mp.addEventListener('input', function () {
+        mp.value = mp.value.replace(/\D/g, '').slice(0, 4);
+        var n = mp.value.length === 4 && window.poststed ? window.poststed(mp.value) : null;
+        if (n && (!ms.value || msAuto)) { ms.value = n; msAuto = true; }
+      });
+    }
     gave.addEventListener('change', visGave); visGave();
   }
 
@@ -954,6 +990,10 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
     sted: [function (v) { return v.trim(); }, 'Skriv inn sted.'],
     organisasjon: [function (v) { return v.trim(); }, 'Skriv inn navnet på menigheten eller organisasjonen.'],
     orgnr: [function (v) { return typeof gyldigOrgnr !== 'function' || gyldigOrgnr(v.replace(/\s/g, '')); }, 'Sjekk organisasjonsnummeret (9 siffer).'],
+    gave_til: [function (v) { return v.trim() || !(window.__gaveDirekte && window.__gaveDirekte()); }, 'Skriv inn navnet på mottakeren.'],
+    mottaker_adresse: [function (v) { return v.trim(); }, 'Skriv inn mottakerens adresse.'],
+    mottaker_postnr: [function (v) { return /^\d{4}$/.test(v.trim()); }, 'Postnummeret må ha 4 siffer.'],
+    mottaker_sted: [function (v) { return v.trim(); }, 'Skriv inn sted.'],
     vilkar: [function (v, el) { return el.checked; }, 'Kryss av for å godta vilkårene.']
   };
   function meldingFor(el) {
@@ -986,18 +1026,20 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
   function sjekkMerkede() { setTimeout(function () { [].forEach.call(form.querySelectorAll('.ugyldig'), valider); }, 300); }
   form.addEventListener('input', sjekkMerkede);
   form.addEventListener('click', sjekkMerkede);
-  form.addEventListener('submit', function () {
+  form.addEventListener('submit', function (ev) {
     var forste = null;
     Object.keys(regler).forEach(function (id) {
       var el = document.getElementById(id);
       if (el && !valider(el) && !forste) forste = el;
     });
-    if (forste) { forste.focus({ preventScroll: true }); forste.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    if (forste) { ev.preventDefault(); ev.stopImmediatePropagation(); forste.focus({ preventScroll: true }); forste.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   }, true);
 })();
 </script>
 <!-- Forenkling (des. 2026) -->
 <style>
+  .gave-info { font-size: 15px; color: var(--muted); margin: 0 0 12px; }
+  .gavelevering label { flex: 1 1 100%; }
   #interesse.lukket { display: none; }
   #order:has(.felt-feil:not([hidden])) #err { display: none !important; }
   #salgsbetingelser:not([open]), #angrerett:not([open]), #personvern:not([open]) { display: none; }
