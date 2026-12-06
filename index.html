@@ -384,6 +384,13 @@ document.addEventListener('DOMContentLoaded', function () {
       antall.dispatchEvent(new Event('input', { bubbles: true }));         // oppdaterer prisutregningen i skjemaet
       antall.dispatchEvent(new Event('change', { bubbles: true }));
       markActive();
+      if (min === 10) {                                                      // Menighet & leir: vis felt for org.nr.
+        const valgt = document.querySelector('input[name=kundetype]:checked');
+        if (!valgt || valgt.value === 'Privatperson') {
+          const mr = document.querySelector('input[name=kundetype][value="Menighet"]');
+          if (mr) { mr.checked = true; mr.dispatchEvent(new Event('change', { bubbles: true })); }
+        }
+      }
       document.getElementById('bestill').scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(function () { var navn = document.getElementById('navn'); if (navn) navn.focus({ preventScroll: true }); }, 600);
     });
