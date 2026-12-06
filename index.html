@@ -1005,7 +1005,7 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
     .hero { grid-template-columns: 110px 1fr; gap: 0 16px; text-align: left; }
     .hero > div:first-child { display: contents; }
     .hero > div:first-child > * { grid-column: 1 / -1; text-align: center; }
-    .hero .badge, .hero h1, .hero p.sub { grid-column: 2; text-align: left; justify-self: start; }
+    .hero > div:first-child > .badge, .hero > div:first-child > h1, .hero > div:first-child > p.sub { grid-column: 2; text-align: left; justify-self: start; }
     .hero .badge { margin: 4px 0 8px; }
     .hero h1 { font-size: 46px !important; margin: 0; }
     .hero p.sub { font-size: 19px !important; margin: 6px 0 0 !important; }
