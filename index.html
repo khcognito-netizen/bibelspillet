@@ -718,5 +718,214 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
 })();
 </script>
 <script src="postnr.js" defer></script>
+<!-- Utfylling: postnummer, adresseforslag, org.nr. og e-post -->
+<style>
+  .utf-list { position: absolute; left: 0; right: 0; top: 100%; z-index: 60; margin: 4px 0 0; padding: 4px; list-style: none; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.12); max-height: 280px; overflow-y: auto; }
+  .utf-list li { padding: 10px 12px; border-radius: 8px; cursor: pointer; line-height: 1.3; }
+  .utf-list li small { display: block; color: var(--muted); font-size: 14px; }
+  .utf-list li[aria-selected="true"], .utf-list li:hover { background: #EEF4EE; }
+  .utf-hjelp { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+  .utf-hjelp.feil { color: var(--red); }
+  .utf-hjelp button { background: none; border: 0; padding: 0; font: inherit; color: var(--green); text-decoration: underline; cursor: pointer; }
+</style>
+<script>
+(function () {
+  var SMAA = ['i', 'på', 'og', 'ved', 'under', 'over', 'av'];
+  var FORM_UPPER = ['AS', 'ASA', 'SA', 'DA', 'ANS', 'BA', 'NUF', 'SF', 'KF', 'IKS'];
+  function pent(t) {
+    if (!t) return '';
+    return t.toLowerCase().split(' ').map(function (w, i) {
+      if (FORM_UPPER.indexOf(w.toUpperCase()) >= 0 && i > 0) return w.toUpperCase();
+      if (i > 0 && SMAA.indexOf(w) >= 0) return w;
+      return w.split('-').map(function (d) { return d.charAt(0).toUpperCase() + d.slice(1); }).join('-');
+    }).join(' ');
+  }
+  function hjelp(input, id) {
+    var el = document.getElementById(id);
+    if (!el) {
+      el = document.createElement('p');
+      el.id = id;
+      el.className = 'utf-hjelp';
+      el.setAttribute('aria-live', 'polite');
+      input.insertAdjacentElement('afterend', el);
+    }
+    return el;
+  }
+  function settHjelp(el, tekst, feil) {
+    el.textContent = tekst || '';
+    el.classList.toggle('feil', !!feil);
+    el.hidden = !tekst;
+  }
+  function hent(url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+
+  var form = document.forms.order;
+  if (!form) return;
+  var adr = form.elements.adresse, pnr = form.elements.postnr, sted = form.elements.sted;
+
+  /* 1. Postnummer gir sted */
+  var stedAuto = '';
+  function fyllSted() {
+    var v = (pnr.value || '').replace(/\D/g, '');
+    var h = hjelp(pnr, 'utf-pnr');
+    if (v.length !== 4) { settHjelp(h, ''); return; }
+    hent('https://api.bring.com/shippingguide/api/postalCode.json?clientUrl=bibelspillet.no&pnr=' + v)
+      .then(function (d) {
+        if (pnr.value.replace(/\D/g, '') !== v) return;
+        if (d.valid && d.result) {
+          if (!sted.value || sted.value === stedAuto) { stedAuto = pent(d.result); sted.value = stedAuto; }
+          settHjelp(h, '');
+        } else {
+          settHjelp(h, 'Finner ikke dette postnummeret – sjekk at det stemmer.', true);
+        }
+      })
+      .catch(function () { settHjelp(h, ''); });
+  }
+  if (pnr && sted) { pnr.addEventListener('input', fyllSted); pnr.addEventListener('change', fyllSted); }
+
+  /* 2. Adresseforslag (Kartverket) */
+  if (adr && pnr && sted) {
+    adr.parentNode.style.position = 'relative';
+    adr.setAttribute('role', 'combobox');
+    adr.setAttribute('aria-autocomplete', 'list');
+    adr.setAttribute('aria-expanded', 'false');
+    adr.setAttribute('aria-controls', 'utf-adr-liste');
+    var liste = document.createElement('ul');
+    liste.id = 'utf-adr-liste';
+    liste.className = 'utf-list';
+    liste.setAttribute('role', 'listbox');
+    liste.hidden = true;
+    adr.insertAdjacentElement('afterend', liste);
+    var treff = [], valgt = -1, tid = null, nr = 0;
+
+    function lukk() { liste.hidden = true; adr.setAttribute('aria-expanded', 'false'); valgt = -1; }
+    function marker(i) {
+      valgt = i;
+      [].forEach.call(liste.children, function (li, j) { li.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+    }
+    function velg(i) {
+      var a = treff[i];
+      if (!a) return;
+      adr.value = a.adressetekst;
+      pnr.value = a.postnummer;
+      stedAuto = pent(a.poststed);
+      sted.value = stedAuto;
+      settHjelp(hjelp(pnr, 'utf-pnr'), '');
+      lukk();
+    }
+    function vis() {
+      liste.innerHTML = '';
+      treff.forEach(function (a, i) {
+        var li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        li.textContent = a.adressetekst;
+        var s = document.createElement('small');
+        s.textContent = a.postnummer + ' ' + pent(a.poststed);
+        li.appendChild(s);
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); velg(i); });
+        liste.appendChild(li);
+      });
+      liste.hidden = !treff.length;
+      adr.setAttribute('aria-expanded', treff.length ? 'true' : 'false');
+      valgt = -1;
+    }
+    adr.addEventListener('input', function () {
+      clearTimeout(tid);
+      var q = adr.value.trim();
+      if (q.length < 3) { treff = []; lukk(); return; }
+      tid = setTimeout(function () {
+        var mitt = ++nr;
+        hent('https://ws.geonorge.no/adresser/v1/sok?sok=' + encodeURIComponent(q + '*') + '&treffPerSide=6')
+          .then(function (d) {
+            if (mitt !== nr) return;
+            treff = (d.adresser || []).filter(function (a) { return a.adressetekst && a.postnummer; });
+            vis();
+          })
+          .catch(function () { treff = []; lukk(); });
+      }, 250);
+    });
+    adr.addEventListener('keydown', function (e) {
+      if (liste.hidden) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); marker(Math.min(valgt + 1, treff.length - 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); marker(Math.max(valgt - 1, 0)); }
+      else if (e.key === 'Enter' && valgt >= 0) { e.preventDefault(); velg(valgt); }
+      else if (e.key === 'Escape') { lukk(); }
+    });
+    adr.addEventListener('blur', function () { setTimeout(lukk, 150); });
+  }
+
+  /* 3. Org.nr. gir navn fra Brønnøysundregistrene */
+  var org = form.elements.orgnr, orgNavn = form.elements.organisasjon;
+  if (org && orgNavn) {
+    var navnAuto = '';
+    org.addEventListener('input', function () {
+      var v = org.value.replace(/\D/g, '');
+      var h = hjelp(org, 'utf-org');
+      if (v.length !== 9) { settHjelp(h, ''); return; }
+      hent('https://data.brreg.no/enhetsregisteret/api/enheter/' + v)
+        .then(function (d) {
+          if (org.value.replace(/\D/g, '') !== v) return;
+          var navn = pent(d.navn);
+          if (!orgNavn.value || orgNavn.value === navnAuto) { navnAuto = navn; orgNavn.value = navn; }
+          h.textContent = 'Fant ' + navn + ' i Enhetsregisteret.';
+          h.classList.remove('feil');
+          h.hidden = false;
+          var fa = d.forretningsadresse || d.postadresse;
+          if (fa && fa.adresse && fa.adresse.length && fa.postnummer && !adr.value) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = 'Bruk ' + fa.adresse.join(', ') + ', ' + fa.postnummer + ' ' + pent(fa.poststed) + ' som leveringsadresse';
+            b.addEventListener('click', function () {
+              adr.value = fa.adresse.join(', ');
+              pnr.value = fa.postnummer;
+              stedAuto = pent(fa.poststed);
+              sted.value = stedAuto;
+              b.remove();
+            });
+            h.appendChild(document.createTextNode(' '));
+            h.appendChild(b);
+          }
+        })
+        .catch(function () {
+          if (org.value.replace(/\D/g, '') === v) settHjelp(h, 'Fant ikke dette organisasjonsnummeret i Enhetsregisteret.', true);
+        });
+    });
+  }
+
+  /* 4. Forslag ved skrivefeil i e-post */
+  var DOMENER = ['gmail.com', 'hotmail.com', 'outlook.com', 'live.no', 'hotmail.no', 'yahoo.no', 'yahoo.com', 'online.no', 'icloud.com', 'me.com', 'msn.com', 'live.com', 'kirken.no', 'frisurf.no', 'altibox.no', 'getmail.no', 'start.no', 'mail.com', 'telia.no', 'lyse.net', 'c2i.net', 'broadpark.no', 'bluezone.no'];
+  function avstand(a, b) {
+    var m = [], i, j;
+    for (i = 0; i <= a.length; i++) { m[i] = [i]; }
+    for (j = 0; j <= b.length; j++) { m[0][j] = j; }
+    for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++)
+      m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return m[a.length][b.length];
+  }
+  [].forEach.call(document.querySelectorAll('input[type="email"]'), function (inp, n) {
+    inp.addEventListener('blur', function () {
+      var h = hjelp(inp, 'utf-epost-' + n);
+      var v = inp.value.trim(), at = v.lastIndexOf('@');
+      settHjelp(h, '');
+      if (at < 1) return;
+      var dom = v.slice(at + 1).toLowerCase();
+      if (!dom || DOMENER.indexOf(dom) >= 0) return;
+      var best = null, bd = 3;
+      DOMENER.forEach(function (d) { var x = avstand(dom, d); if (x < bd) { bd = x; best = d; } });
+      if (!best) return;
+      var forslag = v.slice(0, at + 1) + best;
+      h.appendChild(document.createTextNode('Mente du '));
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = forslag;
+      b.addEventListener('click', function () { inp.value = forslag; settHjelp(h, ''); });
+      h.appendChild(b);
+      h.appendChild(document.createTextNode('?'));
+      h.hidden = false;
+    });
+  });
+})();
+</script>
 </body>
 </html>
