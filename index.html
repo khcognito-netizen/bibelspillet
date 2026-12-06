@@ -6,6 +6,7 @@
 <title>Bibelquiz – KHC Nordic Pocketserie | Forhåndsbestill</title>
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bibelspillet.no/">
+  <link rel="canonical" href="https://bibelspillet.no/">
   <meta property="og:title" content="Bibelquiz – Små kort. Store spørsmål.">
   <meta property="og:description" content="280 bibelspørsmål i lommeformat. Forhåndsbestill nå – levering i starten av februar 2027.">
   <meta property="og:image" content="https://bibelspillet.no/og-image.jpg">
@@ -209,9 +210,11 @@ footer .company{margin:10px 0}
   .teller { margin-top: 10px; font-size: 15px; }
   .teller-bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 6px; }
   .teller-fyll { height: 100%; width: 0; background: var(--gold); border-radius: 999px; transition: width .6s; }
-  .kundetype { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 16px; }
-  .kundetype label { display: flex; align-items: center; gap: 6px; font-weight: 400; margin: 0; }
-  .kundetype input { width: auto; margin: 0; }
+  .kundetype { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .kundetype label { display: flex; align-items: center; gap: 10px; font-weight: 400; margin: 0; padding: 10px 14px; min-height: 46px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); cursor: pointer; }
+  .kundetype label:has(input:checked) { border-color: var(--green); background: #EEF4EE; font-weight: 600; }
+  .kundetype input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--green); cursor: pointer; }
+  @media (max-width: 600px) { .kundetype label { flex: 1 1 100%; } }
   #orgfelt { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 0; margin: 0 0 16px; }
   #orgfelt .check { margin: 0 0 14px; }
 
