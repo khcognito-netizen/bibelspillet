@@ -352,7 +352,7 @@ footer .company{margin:10px 0}
       </div>
     </div>
 
-    <p class="pris-note">Du betaler ingenting nå – fakturaen ligger i esken, med 14 dagers betalingsfrist.</p>
+    <p class="pris-note"><b>Slik fungerer det:</b> Bestill nå → vi sender i starten av februar 2027 → fakturaen ligger i esken, med 14 dagers betalingsfrist.</p>
   </div>
 </section>
 
@@ -392,18 +392,6 @@ document.addEventListener('DOMContentLoaded', function () {
   antall.addEventListener('input', markActive);
 });
 </script>
-
-<section>
-  <div class="wrap">
-    <h2 class="section-title">Slik fungerer forhåndssalget</h2>
-    <p class="section-intro">Fra bestilling til spillet ligger i postkassen.</p>
-    <div class="steps">
-      <div class="step"><b>Bestill nå</b><p>Fyll ut skjemaet under. Du betaler ingenting når du bestiller.</p></div>
-      <div class="step"><b>Vi sender i februar 2027</b><p>Spillet kommer i salg i starten av februar 2027 og sendes rett hjem til deg.</p></div>
-      <div class="step"><b>Betal med faktura</b><p>Fakturaen ligger i esken. De 100 første får gratis frakt.</p></div>
-    </div>
-  </div>
-</section>
 
 <section class="alt" id="bestill">
   <div class="wrap">
@@ -461,7 +449,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <div class="error" id="err"></div>
 
       <button class="btn" type="submit" style="width:100%">Forhåndsbestill</button>
-      <p class="note">Du betaler ingenting nå. Fakturaen kommer i esken.<br>Spørsmål? Skriv til <a href="mailto:post@bibelspillet.no">post@bibelspillet.no</a></p>
+      <p class="note">Du betaler ingenting nå. Fakturaen kommer i esken.<br>Spørsmål? Skriv til <a href="mailto:post@bibelspillet.no">post@bibelspillet.no</a><br><a href="#interesse">Ikke klar ennå? Få beskjed når spillet kommer</a></p>
     </form>
 
     <div class="thanks" id="thanks">
@@ -471,7 +459,7 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
 </section>
 
-<section id="interesse">
+<section id="interesse" class="lukket">
   <div class="wrap">
     <h2 class="section-title">Meld interesse – helt uforpliktende</h2>
     <p class="section-intro">Ikke klar til å bestille ennå? Legg igjen navn og e-post, så får du beskjed først når Bibelquiz er klar. Passer også for menigheter, leirer og grupper som vil reservere flere spill.</p>
@@ -507,7 +495,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <section id="vilkar-tekst">
   <div class="wrap">
-    <h2 class="section-title">Spørsmål og vilkår</h2>
+    <h2 class="section-title">Spørsmål og svar</h2>
     <p class="section-intro">&nbsp;</p>
     <details open><summary>Når kommer spillet?</summary><p>Bibelquiz kommer i salg i starten av februar 2027. Vi sender ut bestillingene i den rekkefølgen de kom inn, og gir beskjed på e-post når pakken er på vei.</p></details>
     <details><summary>Hvor mange kan spille?</summary><p>Så mange dere vil. Spill alene eller alle sammen mot esken i samarbeidsmodus, mot hverandre i klassisk spill, eller i 2–6 lag på leir, i menigheten eller i konfirmantgruppa.</p></details>
@@ -1006,6 +994,44 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
     });
     if (forste) { forste.focus({ preventScroll: true }); forste.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   }, true);
+})();
+</script>
+<!-- Forenkling (des. 2026) -->
+<style>
+  #interesse.lukket { display: none; }
+  #order:has(.felt-feil:not([hidden])) #err { display: none !important; }
+  #salgsbetingelser:not([open]), #angrerett:not([open]), #personvern:not([open]) { display: none; }
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 110px 1fr; gap: 0 16px; text-align: left; }
+    .hero > div:first-child { display: contents; }
+    .hero > div:first-child > * { grid-column: 1 / -1; text-align: center; }
+    .hero .badge, .hero h1, .hero p.sub { grid-column: 2; text-align: left; justify-self: start; }
+    .hero .badge { margin: 4px 0 8px; }
+    .hero h1 { font-size: 46px !important; margin: 0; }
+    .hero p.sub { font-size: 19px !important; margin: 6px 0 0 !important; }
+    .hero-img { grid-column: 1; grid-row: 1 / 4; order: 0; align-self: center; }
+    .hero-img img { max-width: 110px; }
+    .hero p.lead { margin-top: 18px; }
+    .hero .btn { justify-self: center; }
+    .pris .tiers { gap: 16px; margin-top: 28px; }
+    .pris .tier { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "h p" "q b"; align-items: center; gap: 6px 14px; padding: 16px 18px; }
+    .pris .tier.featured { order: 0; padding-top: 22px; }
+    .pris .tier:hover { transform: none; }
+    .pris .tier h3 { grid-area: h; margin: 0; }
+    .pris .tier .price { grid-area: p; font-size: 34px; flex-direction: column; align-items: flex-end; gap: 0; margin: 0; }
+    .pris .tier .price small { margin: 2px 0 0; font-size: 13px; }
+    .pris .tier .qty { grid-area: q; margin: 0; font-weight: 400; font-size: 15px; }
+    .pris .tier .save { display: none; }
+    .pris .tier .btn { grid-area: b; margin: 0; width: auto; padding: 8px 22px; font-size: 15px; }
+  }
+</style>
+<script>
+(function () {
+  var iv = document.getElementById('interesse');
+  if (!iv) return;
+  function aapne() { iv.classList.remove('lukket'); }
+  document.addEventListener('click', function (e) { if (e.target.closest('a[href="#interesse"]')) aapne(); }, true);
+  if (location.hash === '#interesse') { aapne(); setTimeout(function () { iv.scrollIntoView(); }, 50); }
 })();
 </script>
 </body>
