@@ -452,7 +452,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <textarea id="melding" name="melding" placeholder="F.eks. ønsker om levering"></textarea>
 
       
-<div class="check"><input type="checkbox" id="gave" name="gave" value="Ja"><label for="gave" style="font-weight:400;margin:0">🎁 Dette er en gave – jeg vil skrive ut et gavekort etter bestillingen</label></div>
+<div class="check"><input type="checkbox" id="gave-valg" name="gave" value="Ja"><label for="gave-valg" style="font-weight:400;margin:0">🎁 Dette er en gave – jeg vil skrive ut et gavekort etter bestillingen</label></div>
 <div id="gavefelt" hidden><label for="gave_til">Hvem er gaven til? <span class="opt">(valgfritt – navnet kommer på gavekortet)</span></label><input id="gave_til" name="gave_til" autocomplete="off" placeholder="F.eks. Mormor eller familien Hansen"></div>
 <div class="check">
         <input type="checkbox" id="vilkar" name="vilkar">
@@ -951,7 +951,7 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
   }
 
   /* Gave: felt for mottaker */
-  var gave = document.getElementById('gave'), gf = document.getElementById('gavefelt');
+  var gave = form.elements.gave, gf = document.getElementById('gavefelt');
   if (gave && gf) {
     function visGave() { gf.hidden = !gave.checked; }
     gave.addEventListener('change', visGave); visGave();
