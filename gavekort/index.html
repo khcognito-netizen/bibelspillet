@@ -83,7 +83,7 @@
     </div>
   </div>
 <script>
-  try { var fra = sessionStorage.getItem('gave_fra'); var felt = document.querySelector('input[aria-label="Fra"]'); if (fra && felt && !felt.value) felt.value = fra; } catch (e) {}
+  try { var fra = sessionStorage.getItem('gave_fra'); var felt = document.querySelector('input[aria-label="Fra"]'); if (fra && felt && !felt.value) felt.value = fra; var til = sessionStorage.getItem('gave_til'); var tf = document.querySelector('input[aria-label="Til"]'); if (til && tf && !tf.value) tf.value = til; } catch (e) {}
 </script>
 </body>
 </html>
