@@ -604,7 +604,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const t = window.__teller;
       if (!t) return "<br><span style='font-size:14px;color:var(--muted)'>Frakt 79 kr – gratis for de 100 første bestillingene.</span>";
       const gratis = t.bestillinger < t.grense, f = gratis ? 0 : 79;
-      return "<br><span style='font-size:14px'>Frakt: " + (gratis ? "<b>gratis</b>" : "79 kr") + " · Totalt <b>" + kr(tot + f) + "</b></span>";
+      return "<br><span style='font-size:14px'>" + (gratis ? "Frakten er <b>gratis</b>" : "Frakt 79 kr") + " – du betaler <b>" + kr(tot + f) + "</b> i alt.</span>";
     }
     function pris(n){ return n >= 10 ? 199 : n >= 3 ? 225 : 249; }
     function oppdater(){
@@ -612,9 +612,9 @@ document.addEventListener('DOMContentLoaded', function () {
       const p = pris(n), tot = n * p, spar = n * 249 - tot;
       document.getElementById("stykkpris").value = p;
       document.getElementById("totalpris").value = tot;
-      s.innerHTML = "<b>" + n + " stk = " + kr(tot) + "</b>" + (n > 1 ? " <span style='color:var(--muted)'>(" + kr(p) + " per stk)</span>" : "") +
-        (spar > 0 ? " <span style='color:var(--green)'>– du sparer " + kr(spar) + "</span>" : "") +
-        "<br><span style='font-size:14px;color:var(--muted)'>" + (n < 3 ? "Kjøp 3 eller flere for 225 kr/stk, eller 10+ for 199 kr/stk." : n < 10 ? "Kjøp 10 eller flere for 199 kr/stk." : "Du har fått beste pris.") + "</span>" + fraktLinje(tot);
+      s.innerHTML = "<b>" + n + " spill – " + kr(tot) + (n > 1 ? " til sammen" : "") + "</b>" +
+        (n > 1 ? "<br><span style='font-size:14px;color:var(--muted)'>" + kr(p) + " per spill" + (spar > 0 ? " · <span style='color:var(--green)'>du sparer " + kr(spar) + "</span>" : "") + "</span>" : "") +
+        "<br><span style='font-size:14px;color:var(--muted)'>" + (n < 3 ? "Kjøper du 3 eller flere, koster hvert spill 225 kr – fra 10 spill bare 199 kr." : n < 10 ? "Fra 10 spill koster hvert bare 199 kr." : "Du har fått beste pris.") + "</span>" + fraktLinje(tot);
     }
     a.addEventListener("input", oppdater); a.addEventListener("change", oppdater); window.__oppdaterSum = oppdater; oppdater();
   })();
