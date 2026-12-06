@@ -612,7 +612,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const p = pris(n), tot = n * p, spar = n * 249 - tot;
       document.getElementById("stykkpris").value = p;
       document.getElementById("totalpris").value = tot;
-      s.innerHTML = "<b>" + n + " stk × " + kr(p) + " = " + kr(tot) + "</b>" +
+      s.innerHTML = "<b>" + n + " stk = " + kr(tot) + "</b>" + (n > 1 ? " <span style='color:var(--muted)'>(" + kr(p) + " per stk)</span>" : "") +
         (spar > 0 ? " <span style='color:var(--green)'>– du sparer " + kr(spar) + "</span>" : "") +
         "<br><span style='font-size:14px;color:var(--muted)'>" + (n < 3 ? "Kjøp 3 eller flere for 225 kr/stk, eller 10+ for 199 kr/stk." : n < 10 ? "Kjøp 10 eller flere for 199 kr/stk." : "Du har fått beste pris.") + "</span>" + fraktLinje(tot);
     }
