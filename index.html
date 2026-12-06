@@ -687,7 +687,7 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
     if(typeof t.bestillinger!=='number') return; t.grense=t.grense||100; window.__teller=t;
     const el=document.getElementById('teller'); const igjen=Math.max(0,t.grense-t.bestillinger);
     if(el){ el.hidden=false;
-      el.querySelector('.teller-tekst').innerHTML = igjen>0 ? '<b>'+t.bestillinger+' av '+t.grense+'</b> bestillinger med gratis frakt er tatt – '+igjen+' igjen.' : 'Alle '+t.grense+' bestillingene med gratis frakt er tatt.';
+      el.querySelector('.teller-tekst').innerHTML = igjen>0 ? '<b>'+t.bestillinger+' av '+t.grense+'</b> bestillinger med gratis frakt' : 'Alle '+t.grense+' bestillingene med gratis frakt er tatt.';
       el.querySelector('.teller-fyll').style.width = Math.min(100, t.bestillinger/t.grense*100)+'%'; }
     if(window.__oppdaterSum) window.__oppdaterSum();
   }).catch(function(){});
