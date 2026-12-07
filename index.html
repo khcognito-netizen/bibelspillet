@@ -420,12 +420,7 @@ document.addEventListener('DOMContentLoaded', function () {
           <div><label for="fakturaref">Fakturareferanse <span class="opt">(valgfritt)</span></label><input id="fakturaref" name="fakturareferanse" placeholder="F.eks. navn eller prosjekt"></div>
           <div><label for="fakturaepost">E-post for faktura <span class="opt">(valgfritt)</span></label><input id="fakturaepost" name="faktura_epost" type="email"></div>
         </div>
-        <label>Hvordan vil dere ha fakturaen?</label>
-        <div class="kundetype">
-          <label><input type="radio" name="fakturavalg" value="I esken" checked> I esken</label>
-          <label><input type="radio" name="fakturavalg" value="EHF"> EHF</label>
-          <label><input type="radio" name="fakturavalg" value="E-post"> På e-post</label>
-        </div>
+        
       </div>
       <div class="row">
         <div><label for="navn">Navn</label><input id="navn" name="navn" autocomplete="name" required></div>
@@ -436,6 +431,12 @@ document.addEventListener('DOMContentLoaded', function () {
       <div class="row three">
         <div><label for="postnr">Postnr.</label><input id="postnr" name="postnr" inputmode="numeric" maxlength="4" autocomplete="postal-code" required></div>
         <div><label for="sted">Sted</label><input id="sted" name="sted" autocomplete="address-level2" required></div>
+      </div>
+      <label id="faktura-label">Hvordan vil du ha fakturaen?</label>
+      <div class="kundetype" id="fakturavalg">
+        <label id="esken-valg"><input type="radio" name="fakturavalg" value="I esken" checked> I esken</label>
+        <label><input type="radio" name="fakturavalg" value="E-post"> På e-post</label>
+        <label id="ehf-valg" hidden><input type="radio" name="fakturavalg" value="EHF" disabled> EHF</label>
       </div>
       <label for="melding">Melding <span class="opt">(valgfritt)</span></label>
       <textarea id="melding" name="melding" placeholder="F.eks. ønsker om levering"></textarea>
@@ -520,7 +521,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <details><summary>Passer det for barn?</summary><p>Bibelquiz er i utgangspunktet merket 14+. Barn kan likevel fint være med når de spiller sammen med familien, eller i andre sammenhenger der en voksen er til stede og har ansvaret. Det første spørsmålet på hvert kort er alltid det enkleste, og appen har egne moduser for familie og nybegynnere, der barn kan få ekstra tid eller bare det letteste spørsmålet.</p></details>
     <details><summary>Hvordan spiller man?</summary><p>Den som har tur, svarer på så mange av kortets fire spørsmål som mulig før tiden er ute. Spilleren til venstre leser opp spørsmålene, og svarene står på baksiden av kortet. Fullstendige regler ligger i esken og i appen.</p></details>
     <details><summary>Hva er appen i lokket?</summary><p>En gratis nettapp med digital poengtavle som holder styr på tid og poeng, så dere slipper penn og papir. Den har ulike spillmoduser og kan vises på storskjerm. <a href="/spill/">Se appen</a>.</p></details>
-    <details><summary>Hvordan betaler jeg?</summary><p>Du betaler ingenting når du forhåndsbestiller. Fakturaen ligger i esken når du får spillet.</p></details>
+    <details><summary>Hvordan betaler jeg?</summary><p>Du betaler ingenting når du forhåndsbestiller. Fakturaen ligger i esken når du får spillet, eller du kan velge å få den på e-post.</p></details>
     <details><summary>Hva koster frakten?</summary><p>Frakt koster 79 kr per forsendelse, uansett hvor mange spill du bestiller. De 100 første bestillingene får gratis frakt.</p></details>
     <details><summary>Kan jeg avbestille?</summary><p>Ja. Du kan avbestille kostnadsfritt ved å sende oss en e-post før spillet er sendt. Når du har mottatt varen, har du 14 dagers angrerett etter angrerettloven.</p></details>
     <details><summary>Får jeg rabatt hvis jeg kjøper flere?</summary><p>Ja. Kjøper du 3–9 spill, koster de 225 kr per stk. Kjøper du 10 eller flere, koster de 199 kr per stk. Rabatten regnes ut automatisk i bestillingsskjemaet.</p></details>
@@ -1193,6 +1194,35 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
       if (d.navn && d.epost && d.adresse) localStorage.setItem(NOKKEL, JSON.stringify(d));
     } catch (x) {}
   });
+})();
+</script>
+<!-- Fakturavalg for alle (des. 2026) -->
+<style>
+  #fakturavalg label[hidden] { display: none; }
+</style>
+<script>
+(function () {
+  var form = document.getElementById('order');
+  var boks = document.getElementById('fakturavalg');
+  if (!form || !boks) return;
+  var ehf = document.getElementById('ehf-valg'), esken = document.getElementById('esken-valg'), tittel = document.getElementById('faktura-label');
+  function velg(verdi) { var r = boks.querySelector('input[value="' + verdi + '"]'); if (r) r.checked = true; }
+  function valgt() { var r = boks.querySelector('input:checked'); return r ? r.value : ''; }
+  function oppdater() {
+    var kt = (form.querySelector('input[name=kundetype]:checked') || {}).value || 'Privatperson';
+    var org = kt !== 'Privatperson';
+    var direkte = window.__gaveDirekte ? window.__gaveDirekte() : false;
+    ehf.hidden = !org; ehf.querySelector('input').disabled = !org;
+    esken.hidden = direkte; esken.querySelector('input').disabled = direkte;
+    if (!org && valgt() === 'EHF') velg('I esken');
+    if (direkte && valgt() === 'I esken') velg('E-post');
+    if (!valgt()) velg(direkte ? 'E-post' : 'I esken');
+    tittel.textContent = org ? 'Hvordan vil dere ha fakturaen?' : 'Hvordan vil du ha fakturaen?';
+  }
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'kundetype' || e.target.name === 'gave' || e.target.name === 'gave_levering') oppdater();
+  });
+  oppdater();
 })();
 </script>
 </body>
