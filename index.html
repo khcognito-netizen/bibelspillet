@@ -767,7 +767,10 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
 
   /* 2. Adresseforslag (Kartverket) */
   if (adr && pnr && sted) {
-    adr.parentNode.style.position = 'relative';
+    var adrBoks = document.createElement('div');
+    adrBoks.style.position = 'relative';
+    adr.parentNode.insertBefore(adrBoks, adr);
+    adrBoks.appendChild(adr);
     adr.setAttribute('role', 'combobox');
     adr.setAttribute('aria-autocomplete', 'list');
     adr.setAttribute('aria-expanded', 'false');
