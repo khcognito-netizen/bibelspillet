@@ -432,7 +432,7 @@ document.addEventListener('DOMContentLoaded', function () {
         <div><label for="epost">E-post</label><input id="epost" name="email" type="email" autocomplete="email" required></div>
       </div>
       <label for="adresse">Leveringsadresse</label>
-      <input id="adresse" name="adresse" autocomplete="street-address" required>
+      <input id="adresse" name="adresse" autocomplete="street-address" placeholder="F.eks. Storgata 1 Oslo – velg fra listen" required>
       <div class="row three">
         <div><label for="postnr">Postnr.</label><input id="postnr" name="postnr" inputmode="numeric" maxlength="4" autocomplete="postal-code" required></div>
         <div><label for="sted">Sted</label><input id="sted" name="sted" autocomplete="address-level2" required></div>
@@ -820,7 +820,7 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
       if (q.length < 3) { treff = []; lukk(); return; }
       tid = setTimeout(function () {
         var mitt = ++nr;
-        hent('https://ws.geonorge.no/adresser/v1/sok?sok=' + encodeURIComponent(q + '*') + '&treffPerSide=6')
+        hent('https://ws.geonorge.no/adresser/v1/sok?sok=' + encodeURIComponent(q + '*') + '&treffPerSide=8')
           .then(function (d) {
             if (mitt !== nr) return;
             treff = (d.adresser || []).filter(function (a) { return a.adressetekst && a.postnummer; });
