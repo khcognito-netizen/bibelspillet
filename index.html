@@ -1139,6 +1139,7 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
     pnr.addEventListener('change', window.__sjekkSted);
     sted.addEventListener('input', window.__sjekkSted);
     window.__sjekkSted();
+    window.addEventListener('load', window.__sjekkSted);
   }
 
   /* Enter og «Neste» hopper til neste felt */
