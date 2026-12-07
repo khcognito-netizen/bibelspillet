@@ -400,16 +400,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     <form id="order" novalidate>
       <input type="hidden" name="_subject" value="Ny forhåndsbestilling – Bibelquiz">
-      <div class="row">
-        <div><label for="navn">Navn</label><input id="navn" name="navn" autocomplete="name" required></div>
-        <div><label for="epost">E-post</label><input id="epost" name="email" type="email" autocomplete="email" required></div>
-      </div>
-      <div class="row">
-        <div><label for="telefon">Telefon <span class="opt">(valgfritt)</span></label><input id="telefon" name="telefon" type="tel" autocomplete="tel"></div>
-        <div><label for="antall">Antall</label>
-          <input id="antall" name="antall" type="number" min="1" max="999" step="1" value="1" inputmode="numeric" required>
-        </div>
-      </div>
+      <label for="antall">Hvor mange spill?</label>
+      <input id="antall" name="antall" type="number" min="1" max="999" step="1" value="1" inputmode="numeric" required>
       <div id="sum" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:16px"></div>
       <input type="hidden" name="stykkpris" id="stykkpris">
       <input type="hidden" name="totalpris" id="totalpris">
@@ -434,6 +426,10 @@ document.addEventListener('DOMContentLoaded', function () {
           <label><input type="radio" name="fakturavalg" value="EHF"> EHF</label>
           <label><input type="radio" name="fakturavalg" value="E-post"> På e-post</label>
         </div>
+      </div>
+      <div class="row">
+        <div><label for="navn">Navn</label><input id="navn" name="navn" autocomplete="name" required></div>
+        <div><label for="epost">E-post</label><input id="epost" name="email" type="email" autocomplete="email" required></div>
       </div>
       <label for="adresse">Leveringsadresse</label>
       <input id="adresse" name="adresse" autocomplete="street-address" required>
@@ -533,7 +529,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <details><summary>Hvordan kontakter jeg dere?</summary><p>Send en e-post til <a href="mailto:post@bibelspillet.no" data-email>post@bibelspillet.no</a>.</p></details>
 <details id="salgsbetingelser"><summary>Salgsbetingelser</summary><p>Selger er Kunnskapshuset Cognito AS (org.nr. 937 493 096), Simonstad 102, 4868 Selåsvatn, post@bibelspillet.no. Bibelquiz koster 249 kr per stk, 225 kr ved 3–9 stk og 199 kr ved 10 stk eller flere. Frakt er 79 kr per forsendelse, gratis for de 100 første. Du får faktura i esken med 14 dagers betalingsfrist. Sendes spillet som gave rett til mottakeren, får du fakturaen separat. Vi regner med å sende i starten av februar 2027. Blir det forsinket, gir vi beskjed, og du kan avbestille gratis når som helst før spillet er sendt.</p></details>
 <details id="angrerett"><summary>Angrerett og reklamasjon</summary><p>Du har 14 dagers angrerett fra du mottar spillet. Gi beskjed på post@bibelspillet.no, gjerne med angreskjemaet under, og send spillet tilbake innen 14 dager. Returfrakten betaler du selv. Er det feil på spillet, kan du reklamere i inntil to år.</p><p><b>Angreskjema:</b> Til Kunnskapshuset Cognito AS, Simonstad 102, 4868 Selåsvatn, post@bibelspillet.no. Jeg ønsker å gå fra avtalen om kjøp av: ____. Bestilt/mottatt dato: ____. Navn og adresse: ____. Dato og underskrift (hvis på papir): ____.</p></details>
-<details id="personvern"><summary>Personvern</summary><p>Vi bruker navn, e-post og adresse bare til å behandle bestillingen eller gi deg beskjed om Bibelquiz. Skjemaene sendes via en ekstern skjematjeneste som behandler opplysningene på våre vegne. Adressen deles med fraktselskapet (PostNord eller Posten/Bring), og vi selger aldri opplysningene dine. Du kan når som helst be om innsyn eller sletting på post@bibelspillet.no, og du kan klage til Datatilsynet.</p></details>
+<details id="personvern"><summary>Personvern</summary><p>Vi bruker navn, e-post og adresse bare til å behandle bestillingen eller gi deg beskjed om Bibelquiz. Skjemaene sendes via en ekstern skjematjeneste som behandler opplysningene på våre vegne. Adressen deles med fraktselskapet (PostNord eller Posten/Bring), og vi selger aldri opplysningene dine. Etter en bestilling husker nettleseren navn, e-post og adresse på denne enheten, slik at du slipper å skrive dem på nytt. Det lagres bare hos deg, og du kan tømme det i skjemaet. Du kan når som helst be om innsyn eller sletting på post@bibelspillet.no, og du kan klage til Datatilsynet.</p></details>
 
   </div>
 </section>
@@ -1034,7 +1030,7 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
     var forste = null;
     Object.keys(regler).forEach(function (id) {
       var el = document.getElementById(id);
-      if (el && !valider(el) && !forste) forste = el;
+      if (el && !valider(el) && (!forste || (forste.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING))) forste = el;
     });
     if (forste) { ev.preventDefault(); ev.stopImmediatePropagation(); forste.focus({ preventScroll: true }); forste.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   }, true);
@@ -1099,5 +1095,101 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
   footer a { color: #E8D8B0; }
   @media (max-width: 820px) { body { padding-bottom: 0; } footer { padding-bottom: 110px; } }
 </style>
+<!-- Raskere utfylling (des. 2026) -->
+<style>
+  #order .antall-styr { max-width: 260px; }
+  .sted-vis { display: none; align-items: center; gap: 12px; min-height: 48px; margin: 0 0 16px; font-weight: 600; color: var(--green); }
+  .sted-vis button { background: none; border: 0; padding: 0; font: inherit; font-weight: 400; font-size: 14px; color: var(--muted); text-decoration: underline; cursor: pointer; }
+  .sted-auto .sted-vis { display: flex; }
+  .sted-auto #sted { display: none; }
+  .row.three:has(.sted-auto) .pn-hint.ok { display: none; }
+  .husket { background: #EEF4EE; border: 1px solid #CFE0CF; border-radius: 10px; padding: 10px 14px; font-size: 14px; margin: 0 0 16px; }
+  .husket button { background: none; border: 0; padding: 0; font: inherit; color: var(--green); text-decoration: underline; cursor: pointer; }
+</style>
+<script>
+(function () {
+  var form = document.getElementById('order');
+  if (!form) return;
+  var pnr = document.getElementById('postnr'), sted = document.getElementById('sted');
+
+  /* Poststed vises som tekst når det er fylt inn automatisk */
+  if (pnr && sted) {
+    var wrap = sted.parentNode, manuell = false;
+    var vis = document.createElement('div');
+    vis.className = 'sted-vis';
+    var stedNavn = document.createElement('span');
+    var endre = document.createElement('button');
+    endre.type = 'button';
+    endre.textContent = 'endre';
+    vis.appendChild(stedNavn);
+    vis.appendChild(endre);
+    sted.insertAdjacentElement('afterend', vis);
+    var sjekkSted = function () {
+      var n = /^\d{4}$/.test(pnr.value) && window.poststed ? window.poststed(pnr.value) : null;
+      var auto = !!n && !manuell && sted.value.trim().toLowerCase() === n.toLowerCase();
+      stedNavn.textContent = n || '';
+      wrap.classList.toggle('sted-auto', auto);
+    };
+    window.__sjekkSted = function () { setTimeout(sjekkSted, 0); };
+    endre.addEventListener('click', function () { manuell = true; sjekkSted(); sted.focus(); sted.select(); });
+    pnr.addEventListener('input', function () { manuell = false; window.__sjekkSted(); });
+    pnr.addEventListener('change', window.__sjekkSted);
+    sted.addEventListener('input', window.__sjekkSted);
+    window.__sjekkSted();
+  }
+
+  /* Enter og «Neste» hopper til neste felt */
+  var TYPER = ['text', 'email', 'tel', 'number'];
+  [].forEach.call(form.querySelectorAll('input'), function (el) {
+    if (TYPER.indexOf(el.type) >= 0) el.setAttribute('enterkeyhint', 'next');
+  });
+  function felter() {
+    return [].filter.call(form.querySelectorAll('input, textarea'), function (el) {
+      return (el.tagName === 'TEXTAREA' || TYPER.indexOf(el.type) >= 0) && !el.disabled && el.offsetParent !== null;
+    });
+  }
+  form.addEventListener('keydown', function (e) {
+    var el = e.target;
+    if (e.key !== 'Enter' || e.defaultPrevented || el.tagName !== 'INPUT' || TYPER.indexOf(el.type) < 0) return;
+    e.preventDefault();
+    var liste = felter(), i = liste.indexOf(el);
+    if (i >= 0 && liste[i + 1]) liste[i + 1].focus();
+  });
+
+  /* Husk kunden på denne enheten */
+  var NOKKEL = 'bibelquiz_kunde', HUSK = ['navn', 'epost', 'adresse', 'postnr', 'sted'];
+  try {
+    var lagret = JSON.parse(localStorage.getItem(NOKKEL) || 'null');
+    var tomme = HUSK.every(function (id) { var el = document.getElementById(id); return el && !el.value; });
+    if (lagret && tomme) {
+      HUSK.forEach(function (id) { if (lagret[id]) document.getElementById(id).value = lagret[id]; });
+      if (window.__sjekkSted) window.__sjekkSted();
+      var note = document.createElement('p');
+      note.className = 'husket';
+      note.appendChild(document.createTextNode('Vi har fylt inn opplysningene fra forrige bestilling på denne enheten. '));
+      var tom = document.createElement('button');
+      tom.type = 'button';
+      tom.textContent = 'Ikke deg? Tøm feltene';
+      tom.addEventListener('click', function () {
+        HUSK.forEach(function (id) { document.getElementById(id).value = ''; });
+        try { localStorage.removeItem(NOKKEL); } catch (x) {}
+        if (window.__sjekkSted) window.__sjekkSted();
+        note.remove();
+      });
+      note.appendChild(tom);
+      var navnFelt = document.getElementById('navn');
+      (navnFelt.closest('.row') || navnFelt).insertAdjacentElement('beforebegin', note);
+    }
+  } catch (x) {}
+  form.addEventListener('submit', function () {
+    if (!document.getElementById('vilkar').checked) return;
+    try {
+      var d = {};
+      HUSK.forEach(function (id) { d[id] = document.getElementById(id).value.trim(); });
+      if (d.navn && d.epost && d.adresse) localStorage.setItem(NOKKEL, JSON.stringify(d));
+    } catch (x) {}
+  });
+})();
+</script>
 </body>
 </html>
