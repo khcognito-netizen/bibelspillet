@@ -1156,11 +1156,11 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
   body > div.wrap:first-of-type { background: transparent !important; box-shadow: none !important; clip-path: none !important; position: relative; isolation: isolate; }
   body > div.wrap:first-of-type::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); z-index: -2;
     background:
-      radial-gradient(55% 75% at 76% 48%, rgba(240,196,110,.55) 0%, rgba(240,196,110,.18) 38%, rgba(240,196,110,0) 70%),
+      radial-gradient(55% 75% at 76% 48%, rgba(226,200,150,.30) 0%, rgba(226,200,150,.10) 38%, rgba(226,200,150,0) 70%),
       radial-gradient(45% 60% at 8% 0%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 70%),
-      linear-gradient(160deg, #FFFBF4 0%, #FBF1DE 55%, #F3E2C2 100%); }
+      linear-gradient(160deg, #FFFFFF 0%, #FBF9F5 55%, #F4F0E8 100%); }
   body > div.wrap:first-of-type::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); z-index: -1; pointer-events: none;
-    background-image: radial-gradient(rgba(140,100,30,.16) 1px, transparent 1.2px); background-size: 22px 22px;
+    background-image: radial-gradient(rgba(120,100,60,.12) 1px, transparent 1.2px); background-size: 22px 22px;
     -webkit-mask-image: radial-gradient(70% 80% at 76% 50%, #000 0%, transparent 75%); mask-image: radial-gradient(70% 80% at 76% 50%, #000 0%, transparent 75%); }
 
   .hero { padding-top: 36px; padding-bottom: 84px; }
@@ -1173,7 +1173,7 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
   .halo { z-index: 1; }
   .scene .kort-deco { z-index: 3; }
   .halo { position: absolute; left: 50%; top: 48%; width: 520px; height: 520px; transform: translate(-50%,-50%); border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,240,205,.95) 0%, rgba(245,212,140,.45) 45%, rgba(245,212,140,0) 70%); }
+    background: radial-gradient(circle, rgba(255,250,238,.95) 0%, rgba(232,214,178,.30) 45%, rgba(232,214,178,0) 70%); }
   .halo::before, .halo::after { content: ""; position: absolute; inset: 40px; border-radius: 50%; border: 1px solid rgba(196,154,58,.35); }
   .halo::after { inset: -20px; border-color: rgba(196,154,58,.18); }
   .kort-deco { position: absolute; width: 190px; padding: 16px 16px 14px; background: #FFFDF8; border: 1px solid rgba(196,154,58,.55); border-radius: 14px;
@@ -1190,8 +1190,8 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
 
   @media (max-width: 820px) {
     body > div.wrap:first-of-type::before { background:
-      radial-gradient(90% 45% at 50% 22%, rgba(240,196,110,.55) 0%, rgba(240,196,110,0) 70%),
-      linear-gradient(180deg, #FFFBF4 0%, #FBF1DE 60%, #F3E2C2 100%); }
+      radial-gradient(90% 45% at 50% 22%, rgba(226,200,150,.30) 0%, rgba(226,200,150,0) 70%),
+      linear-gradient(180deg, #FFFFFF 0%, #FBF9F5 60%, #F4F0E8 100%); }
     body > div.wrap:first-of-type::after { -webkit-mask-image: radial-gradient(80% 40% at 50% 22%, #000 0%, transparent 75%); mask-image: radial-gradient(80% 40% at 50% 22%, #000 0%, transparent 75%); }
     .hero { display: flex !important; flex-direction: column; align-items: stretch; gap: 8px; text-align: center !important; padding-top: 0; padding-bottom: 56px; }
     .hero > div:first-child { display: block !important; order: 2; }
