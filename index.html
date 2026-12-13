@@ -262,7 +262,7 @@ footer .company{margin:10px 0}
       <h1>Bibelquiz</h1>
       <p class="sub">Små kort. Store spørsmål.</p>
       <div class="price"><strong data-price>249 kr</strong><span>per stk + frakt</span></div>
-      <div class="cta-rad"><a class="btn btn-stor" href="#bestill">Forhåndsbestill nå</a><a class="cta-2" href="#test">Prøv 4 spørsmål først →</a></div>
+      <div class="cta-rad"><a class="btn btn-stor" href="#bestill">Forhåndsbestill nå<span class="kun-mob"> · <span data-price>249 kr</span></span></a><a class="cta-2" href="#test">Prøv 4 spørsmål først →</a></div>
       <p class="lead lead-etter">Et spørrespill om tro, kunnskap og undring – i en eske som passer i lomma. 70 kort og 280 spørsmål fra hele Bibelen, med bibelreferanse på hvert svar.</p>
       <ul class="trygg">
         <li>Du betaler ingenting nå – fakturaen ligger i esken</li>
@@ -1208,7 +1208,19 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
     .kort-deco { display: none; }
     .hero h1, .hero p.sub { text-align: center !important; display: block; width: 100%; justify-self: auto !important; }
     .hero .price { justify-content: center; }
+    /* Knappen høyt opp på mobil */
+    header.top { padding: 12px 0 0; }
+    .hero { gap: 0; }
+    .hero-img { min-height: 0; padding: 6px 0 4px; }
+    .hero-img > img { max-width: 150px !important; }
+    .halo { width: 230px; height: 230px; }
+    .hero h1 { font-size: 44px !important; margin: 0 !important; }
+    .hero p.sub { font-size: 18px !important; margin: 4px 0 0 !important; }
+    .hero .price { display: none; }
+    .cta-rad { margin-top: 16px; }
   }
+  .kun-mob { display: none; }
+  @media (max-width: 820px) { .kun-mob { display: inline; } }
 </style>
 <!-- Raskere utfylling (des. 2026) -->
 <style>
