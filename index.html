@@ -262,15 +262,17 @@ footer .company{margin:10px 0}
       <span class="badge">Forhåndssalg</span>
       <h1>Bibelquiz</h1>
       <p class="sub">Små kort. Store spørsmål.</p>
-      <p class="lead">Et spørrespill om tro, kunnskap og undring – i en eske som passer i lomma.</p>
-      <p class="lead">Med bibelreferanser på alle svar vekker denne quizen nysgjerrighet og refleksjon som inviterer til å slå opp, lese mer i Bibelen og bygge kunnskap.</p>
-      <p class="specs">70 kort · 280 spørsmål · fra hele Bibelen</p>
+      <p class="lead">Et spørrespill om tro, kunnskap og undring – i en eske som passer i lomma. 70 kort og 280 spørsmål fra hele Bibelen, med bibelreferanse på hvert svar.</p>
       <div class="price"><strong data-price>249 kr</strong><span>per stk + frakt</span></div>
+      <div class="cta-rad"><a class="btn btn-stor" href="#bestill">Forhåndsbestill nå</a><a class="cta-2" href="#test">Prøv 4 spørsmål først →</a></div>
+      <ul class="trygg">
+        <li>Du betaler ingenting nå – fakturaen ligger i esken</li>
+        <li>Gratis frakt for de 100 første bestillingene</li>
+        <li>Levering i starten av februar 2027</li>
+      </ul>
+      <div class="teller" id="teller" hidden><div class="teller-bar"><div class="teller-fyll"></div></div><span class="teller-tekst"></span></div>
       <p class="menighetspris">Menigheter og leirer: <b>199 kr per stk</b> ved 10 eller flere</p>
-<p class="ship">📦 Levering i starten av februar 2027</p>
-      <a class="btn" href="#bestill">Forhåndsbestill nå</a>
-      <div class="offer"><b>De 100 første bestillingene får gratis frakt.</b> Du betaler ingenting nå – fakturaen ligger i esken.<div class="teller" id="teller" hidden><div class="teller-bar"><div class="teller-fyll"></div></div><span class="teller-tekst"></span></div></div>
-      <p style="margin-top:14px;font-size:15px"><a href="#interesse" style="color:var(--green);font-weight:600">Ikke klar til å bestille? Meld interesse helt uforpliktende →</a></p>
+      <p class="interesse-lenke"><a href="#interesse">Ikke klar til å bestille? Meld interesse helt uforpliktende →</a></p>
     </div>
     <div class="hero-img">
       <img src="eske.webp" alt="Bibelquiz – esken, 10 × 7,5 × 3 cm" width="440" height="608"><span class="dim">10 × 7,5 × 3 cm</span>
@@ -299,6 +301,7 @@ footer .company{margin:10px 0}
         <p>Bibelquiz er første utgivelse i KHC Nordic Pocketserie – en ny serie med små spill med stort innhold.</p>
       </div>
     </div>
+    <p class="sek-cta"><a class="btn" href="#bestill">Forhåndsbestill – <span data-price>249 kr</span></a></p>
   </div>
 </section>
 
@@ -306,7 +309,7 @@ footer .company{margin:10px 0}
 <h2 class="section-title">Gratis app i lokket</h2>
 <p>Inne i lokket finner du en gratis nettapp med digital poengtavle, så dere slipper penn og papir. Velg spillmodus, og vis spillet på storskjerm når dere er mange.</p>
 <ul class="modes"><li>Familie</li><li>Nybegynner</li><li>Klassisk</li><li>Samarbeid</li><li>Lag og konfirmanter</li><li>Grillen</li><li>Maraton</li><li>Ekspert</li></ul>
-<a class="btn small btn-outline" href="/spill/">Se appen</a>
+<div class="sek-knapper"><a class="btn small" href="#bestill">Forhåndsbestill</a><a class="btn small btn-outline" href="/spill/">Se appen</a></div>
 </div></div></section>
 
 <section class="quiz" id="test"><div class="wrap"><h2 class="section-title">Test deg selv</h2><p class="section-intro">Prøv deg på fire spørsmål fra spillet. På hvert kort er det første spørsmålet det enkleste – de tre andre er godt blandet. Her får du svaralternativer, men i spillet må du svare selv.</p>
@@ -1099,6 +1102,48 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
   footer .brand { color: #E8D8B0; }
   footer a { color: #E8D8B0; }
   @media (max-width: 820px) { body { padding-bottom: 0; } footer { padding-bottom: 110px; } }
+</style>
+<!-- Lysere farger og tydeligere bestilling (13. des. 2026) -->
+<style>
+  /* Rødt brukes bare på knapper – ingen røde eller grønne bakgrunner */
+  section.quiz { background: var(--paper) !important; color: var(--ink); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  section.quiz .section-title { color: var(--green) !important; }
+  section.quiz .section-intro { color: var(--muted) !important; }
+  .qz-paper { border: 1px solid var(--gold) !important; box-shadow: 0 14px 40px rgba(60,40,10,.10) !important; }
+  #gave { background: #FBF5EA; color: var(--ink); }
+  #gave .section-title { color: var(--green); }
+  #gave .appbox p { color: var(--muted); }
+  #gave .gavesteg li { background: #fff; border-color: var(--line); color: var(--ink); }
+  #gave .gavesteg li::before { background: var(--red); color: #fff; }
+  #gave .btn { background: var(--red); color: #fff; }
+  #gave .btn:hover { background: #951A23; }
+  .pris .tier.featured { background: #fff; color: var(--ink); border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold); }
+  .pris .tier.featured .price { color: var(--green); }
+  .pris .tier.featured .price small, .pris .tier.featured .save { color: var(--muted); }
+  .pris .tier.featured .save b { color: var(--red); }
+  .pris .btn-outline { background: var(--red) !important; color: #fff !important; border: 0 !important; }
+  .pris .btn-outline:hover { background: #951A23 !important; }
+
+  /* Toppen: pris og knapp rett under overskriften */
+  .hero .price { margin: 18px 0 16px; }
+  .cta-rad { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+  .btn-stor { font-size: 19px; padding: 16px 34px; box-shadow: 0 8px 20px rgba(179,32,42,.25); }
+  .cta-2 { color: var(--green); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: 1px; }
+  .cta-2:hover { color: var(--red); }
+  .trygg { list-style: none; padding: 0; margin: 18px 0 6px; display: grid; gap: 6px; font-size: 16px; }
+  .trygg li { position: relative; padding-left: 28px; text-align: left; }
+  .trygg li::before { content: ""; position: absolute; left: 0; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #E9F1EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E6B42' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat; }
+  .hero .teller { max-width: 26em; }
+  .hero .menighetspris { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
+  .interesse-lenke { margin: 6px 0 0; font-size: 15px; }
+  .interesse-lenke a { color: var(--green); }
+  .sek-cta { text-align: center; margin: 36px 0 0; }
+  .sek-knapper { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  @media (max-width: 820px) {
+    .cta-rad { flex-direction: column; gap: 12px; }
+    .cta-rad .btn-stor { width: 100%; text-align: center; }
+    .trygg { justify-items: start; text-align: left; max-width: 340px; margin-left: auto; margin-right: auto; }
+  }
 </style>
 <!-- Raskere utfylling (des. 2026) -->
 <style>
