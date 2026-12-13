@@ -316,12 +316,12 @@ footer .company{margin:10px 0}
 <div class="sek-knapper"><a class="btn small" href="#bestill">Forhåndsbestill</a><a class="btn small btn-outline" href="/spill/">Se appen</a></div>
 </div></div></section>
 
-<section class="quiz" id="test"><div class="wrap"><h2 class="section-title">Test deg selv</h2><p class="section-intro">Prøv deg på fire spørsmål fra spillet. På hvert kort er det første spørsmålet det enkleste – de tre andre er godt blandet. Her får du svaralternativer, men i spillet må du svare selv.</p>
+<section class="quiz" id="test"><div class="wrap"><h2 class="section-title">Test deg selv</h2><p class="section-intro">Prøv fire spørsmål fra spillet. Her får du svaralternativer – i spillet svarer du på egen hånd.</p>
 <div class="qz"><div class="qz-paper" id="qzBox"></div></div></div></section>
 
 <section class="app-sec" id="gave"><div class="wrap"><div class="appbox">
 <h2 class="section-title">Gi Bibelquiz i julegave</h2>
-<p>Spillet kommer i februar, men gaven kan du gi allerede til jul. Når bestillingen er sendt, får du et gavekort med plass til navn og hilsen som du kan skrive ut og legge under treet. Vil du heller at vi pakker inn spillet og sender det rett til mottakeren, kan du velge det i bestillingsskjemaet.</p>
+<p>Spillet kommer i februar, men gaven kan du gi til jul. Du får et gavekort å skrive ut og legge under treet – eller vi pakker inn og sender spillet rett til mottakeren.</p>
 <ol class="gavesteg"><li><b>Bestill</b> spillet som vanlig</li><li><b>Skriv ut</b> gavekortet du får etter bestillingen</li><li><b>Spillet kommer</b> i posten i starten av februar</li></ol>
 <a class="btn small" href="#bestill" onclick="var g=document.querySelector('input[name=gave]'); if(g){ g.checked=true; g.dispatchEvent(new Event('change')); }">Bestill som gave</a>
 </div></div></section>
@@ -1247,6 +1247,22 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
     .hero .teller-tekst { display: block; text-align: left; }
     .hero .menighetspris { font-size: 14px; margin-top: 10px; }
     .interesse-lenke { font-size: 14px; }
+  }
+</style>
+<!-- Resten av siden: finpuss (13. des. 2026) -->
+<style>
+  button, input, select, textarea { font-family: inherit; }
+  @media (max-width: 820px) {
+    .features { gap: 12px; }
+    .features .card { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-items: center; padding: 18px; }
+    .features .card .ico { width: 40px; height: 40px; margin: 0; }
+    .features .card h3 { margin: 0; }
+    .features .card p { grid-column: 1 / -1; margin: 10px 0 0; font-size: 16px; }
+    .modes { gap: 6px; }
+    .modes li { background: var(--parchment); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+    .modes li + li::before { content: none; }
+    .section-intro { font-size: 16px; margin-bottom: 28px; }
+    .gavesteg li { font-size: 15px; }
   }
 </style>
 <!-- Raskere utfylling (des. 2026) -->
