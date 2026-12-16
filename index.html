@@ -1601,6 +1601,15 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
   if (t && window.MutationObserver) new MutationObserver(kjor).observe(t, { attributes: true, attributeFilter: ['hidden'] });
 })();
 </script>
+<style>
+/* PC: esken tilpasset skjermhøyden, så hele toppen får plass i første bilde (16. des. 2026) */
+@media (min-width: 821px) {
+  .hero { padding-top: 24px; }
+  .hero-img { min-height: 0 !important; }
+  .hero-img > img { width: auto !important; max-width: none !important; height: clamp(300px, calc(100vh - 260px), 440px) !important; }
+  .halo { width: clamp(400px, calc(100vh - 140px), 540px) !important; height: clamp(400px, calc(100vh - 140px), 540px) !important; }
+}
+</style>
 <!-- Chat med Håkon (Crisp) -->
 <script>window.$crisp=[];window.CRISP_WEBSITE_ID="4d437789-d440-43e9-80e6-8e2917e47623";(function(){var d=document,s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
 </body>
