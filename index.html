@@ -253,7 +253,8 @@ footer .company{margin:10px 0}
 
 <header class="topbar"><div class="wrap topbar-inner">
   <a class="brand" href="#" aria-label="Til toppen">KHC Nordic<small>Pocketserie</small></a>
-  <nav class="meny" aria-label="Hovedmeny">
+  <button class="meny-knapp" type="button" aria-expanded="false" aria-controls="hovedmeny" aria-label="Åpne meny"><span></span><span></span><span></span></button>
+  <nav class="meny" id="hovedmeny" aria-label="Hovedmeny">
     <a href="#om">Om spillet</a><a href="#test">Prøv quizen</a><a href="#gave">Gave</a><a href="#priser">Priser</a><a href="#vilkar-tekst">Spørsmål</a><a href="#om-oss">Om oss</a>
   </nav>
   <a class="btn small" href="#bestill">Forhåndsbestill</a>
@@ -1524,6 +1525,82 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
 .omoss-lenker i { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-style: normal; color: #A9801F; font-size: 20px; }
 @media (max-width: 820px) { #om-oss { padding: 48px 0; } .omoss { grid-template-columns: 1fr; gap: 24px; } .omoss h2 { font-size: 26px; } }
 </style>
+<style>
+/* Mobilmeny (16. des. 2026) */
+.meny-knapp { display: none; }
+@media (max-width: 820px) {
+  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.95); }
+  .topbar-inner { height: 60px; padding-top: 0; position: relative; }
+  section[id], #bestill { scroll-margin-top: 68px; }
+  .meny-knapp { display: flex; flex-direction: column; justify-content: center; gap: 5px; margin-left: auto; width: 44px; height: 44px; padding: 0 10px; background: none; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+  .meny-knapp span { display: block; height: 2px; background: var(--green); border-radius: 2px; transition: transform .2s, opacity .2s; }
+  .meny-knapp[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .meny-knapp[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .meny-knapp[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .topbar .meny { display: none; position: absolute; top: 60px; left: 0; right: 0; flex-direction: column; gap: 0; margin: 0; padding: 6px 20px 14px !important; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 14px 28px rgba(60,40,10,.10); }
+  .topbar .meny.apen { display: flex; }
+  .topbar .meny a { font-size: 17px; padding: 14px 4px; border-bottom: 1px solid var(--line); }
+  .topbar .meny a:last-child { border-bottom: 0; }
+  .topbar .meny a.aktiv { color: var(--green); border-bottom-color: var(--line); box-shadow: inset 3px 0 0 var(--gold); padding-left: 12px; }
+}
+</style>
+<script>
+(function () {
+  var knapp = document.querySelector('.meny-knapp'), meny = document.getElementById('hovedmeny');
+  if (!knapp || !meny) return;
+  function sett(apen) { meny.classList.toggle('apen', apen); knapp.setAttribute('aria-expanded', apen ? 'true' : 'false'); knapp.setAttribute('aria-label', apen ? 'Lukk meny' : 'Åpne meny'); }
+  knapp.addEventListener('click', function (e) { e.stopPropagation(); sett(!meny.classList.contains('apen')); });
+  meny.addEventListener('click', function (e) { if (e.target.closest('a')) sett(false); });
+  document.addEventListener('click', function (e) { if (meny.classList.contains('apen') && !e.target.closest('.topbar')) sett(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sett(false); });
+})();
+</script>
+<style>
+/* Mobil: større merke og første skjermbilde som ender ved telleren (16. des. 2026) */
+@media (max-width: 820px) {
+  .topbar .brand { font-size: 25px !important; letter-spacing: -0.01em; }
+  .topbar .brand small { font-size: 13px; letter-spacing: .2em; margin-top: 2px; }
+}
+</style>
+<script>
+(function () {
+  var mq = window.matchMedia('(max-width: 820px)'), sistBredde = 0;
+  function tilpass() {
+    var bilde = document.querySelector('.hero-img'), img = bilde && bilde.querySelector('img'), halo = bilde && bilde.querySelector('.halo');
+    var teller = document.getElementById('teller'), cta = document.querySelector('.hero .cta-rad');
+    if (!img || !cta) return;
+    img.style.removeProperty('max-width'); bilde.style.removeProperty('padding-top'); bilde.style.removeProperty('padding-bottom');
+    if (halo) { halo.style.removeProperty('width'); halo.style.removeProperty('height'); }
+    if (!mq.matches) return;
+    var bunn = (teller && !teller.hidden ? teller.getBoundingClientRect().bottom : cta.getBoundingClientRect().bottom + 44) + window.scrollY;
+    var luft = window.innerHeight - 18 - bunn;
+    if (luft <= 0) return;
+    var b0 = img.getBoundingClientRect().width, h0 = img.getBoundingClientRect().height, forhold = h0 / b0 || 1.38;
+    var nyB = Math.min(b0 + luft * 0.7 / forhold, 290, window.innerWidth - 80);
+    var vekst = (nyB - b0) * forhold;
+    img.style.setProperty('max-width', nyB + 'px', 'important');
+    if (halo) { var hs = Math.round(nyB * 1.42); halo.style.width = hs + 'px'; halo.style.height = hs + 'px'; }
+    var rest = Math.max(0, luft - vekst);
+    var cs = getComputedStyle(bilde);
+    bilde.style.paddingTop = (parseFloat(cs.paddingTop) + rest * 0.55) + 'px';
+    bilde.style.paddingBottom = (parseFloat(cs.paddingBottom) + rest * 0.45) + 'px';
+    var ny = (teller && !teller.hidden ? teller.getBoundingClientRect().bottom : cta.getBoundingClientRect().bottom + 44) + window.scrollY;
+    var avvik = ny - (window.innerHeight - 18);
+    if (Math.abs(avvik) > 1) {
+      var pt = parseFloat(bilde.style.paddingTop), pb = parseFloat(bilde.style.paddingBottom);
+      var ta = Math.min(avvik * 0.55, pt), tb = Math.min(avvik - ta, pb);
+      bilde.style.paddingTop = (pt - ta) + 'px'; bilde.style.paddingBottom = (pb - tb) + 'px';
+      var igjen = avvik - ta - tb;
+      if (igjen > 1) { var b1 = img.getBoundingClientRect().width; img.style.setProperty('max-width', Math.max(120, b1 - igjen / forhold) + 'px', 'important'); }
+    }
+  }
+  function kjor() { sistBredde = window.innerWidth; tilpass(); }
+  window.addEventListener('load', function () { kjor(); setTimeout(kjor, 700); setTimeout(kjor, 1600); });
+  window.addEventListener('resize', function () { if (window.innerWidth !== sistBredde) kjor(); });
+  var t = document.getElementById('teller');
+  if (t && window.MutationObserver) new MutationObserver(kjor).observe(t, { attributes: true, attributeFilter: ['hidden'] });
+})();
+</script>
 <!-- Chat med Håkon (Crisp) -->
 <script>window.$crisp=[];window.CRISP_WEBSITE_ID="4d437789-d440-43e9-80e6-8e2917e47623";(function(){var d=document,s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
 </body>
