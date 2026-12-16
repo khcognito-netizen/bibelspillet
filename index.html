@@ -1610,6 +1610,22 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
   .halo { width: clamp(400px, calc(100vh - 140px), 540px) !important; height: clamp(400px, calc(100vh - 140px), 540px) !important; }
 }
 </style>
+<style>
+/* PC: ingressen rett under tittelen, knappen fortsatt i første bilde (16. des. 2026) */
+@media (min-width: 821px) {
+  .hero > div:first-child { display: flex; flex-direction: column; }
+  .hero > div:first-child > * { order: 10; }
+  .hero > div:first-child > h1 { order: 1; margin-bottom: 6px; }
+  .hero > div:first-child > p.sub { order: 2; margin: 0 0 14px; }
+  .hero > div:first-child > p.lead-etter { order: 3; margin: 0 0 22px !important; font-size: 18px; line-height: 1.6; max-width: 32em; }
+  .hero > div:first-child > .price { order: 4; margin-top: 0 !important; margin-bottom: 18px !important; }
+  .hero > div:first-child > .cta-rad { order: 5; }
+  .hero > div:first-child > .teller { order: 6; }
+  .hero > div:first-child > ul.trygg { order: 7; margin-top: 22px; }
+  .hero > div:first-child > .menighetspris { order: 8; }
+  .hero > div:first-child > .interesse-lenke { order: 9; }
+}
+</style>
 <!-- Chat med Håkon (Crisp) -->
 <script>window.$crisp=[];window.CRISP_WEBSITE_ID="4d437789-d440-43e9-80e6-8e2917e47623";(function(){var d=document,s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
 </body>
