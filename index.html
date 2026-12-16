@@ -254,7 +254,7 @@ footer .company{margin:10px 0}
 <header class="topbar"><div class="wrap topbar-inner">
   <a class="brand" href="#" aria-label="Til toppen">KHC Nordic<small>Pocketserie</small></a>
   <nav class="meny" aria-label="Hovedmeny">
-    <a href="#om">Om spillet</a><a href="#test">Prøv quizen</a><a href="#gave">Gave</a><a href="#priser">Priser</a><a href="#vilkar-tekst">Spørsmål</a>
+    <a href="#om">Om spillet</a><a href="#test">Prøv quizen</a><a href="#gave">Gave</a><a href="#priser">Priser</a><a href="#vilkar-tekst">Spørsmål</a><a href="#om-oss">Om oss</a>
   </nav>
   <a class="btn small" href="#bestill">Forhåndsbestill</a>
 </div></header>
@@ -548,6 +548,18 @@ document.addEventListener('DOMContentLoaded', function () {
 
   </div>
 </section>
+
+<section id="om-oss"><div class="wrap omoss">
+  <div class="omoss-tekst">
+    <p class="omoss-kicker">Om oss</p>
+    <h2>En liten familiebedrift i Åmli</h2>
+    <p>Bak Bibelquiz står Kunnskapshuset Cognito AS på Selåsvatn i Agder, en familiebedrift ledet av Håkon Mjønes. Vi lager kunnskapsspill som er sosiale og lærerike, med faglig tyngde og åpne kilder. Under merkenavnet KHC Nordic gir vi ut Pocketserie – små spill med stort innhold – og Bibelquiz er det første.</p>
+  </div>
+  <div class="omoss-lenker">
+    <a href="https://www.kunnskapshuset-cognito.no/" target="_blank" rel="noopener"><b>Kunnskapshuset Cognito</b><span>Selskapet bak spillet</span><i aria-hidden="true">→</i></a>
+    <a href="https://khcnordic.no/" target="_blank" rel="noopener"><b>KHC Nordic</b><span>Pocketserie – flere spill på vei</span><i aria-hidden="true">→</i></a>
+  </div>
+</div></section>
 
 <footer><div class="wrap fot">
   <div class="fot-merke">
@@ -1491,11 +1503,27 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
     if (bar) bar.classList.toggle('skygge', window.scrollY > 8);
     var aktiv = null;
     lenker.forEach(function (a) { var el = document.querySelector(a.getAttribute('href')); if (el && el.getBoundingClientRect().top < 140) aktiv = a; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 300) { var siste = document.querySelector('.meny a[href="#om-oss"]'); var om = document.getElementById('om-oss'); if (siste && om && om.getBoundingClientRect().top < window.innerHeight * 0.6) aktiv = siste; }
     lenker.forEach(function (a) { a.classList.toggle('aktiv', a === aktiv); });
   }
   window.addEventListener('scroll', rull, { passive: true }); rull();
 })();
 </script>
+<style>
+/* Om oss (16. des. 2026) */
+#om-oss { background: #FBF5EA; border-top: 1px solid var(--line); padding: 64px 0; }
+.omoss { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 48px; align-items: center; max-width: 1000px; }
+.omoss-kicker { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #A9801F; font-weight: 700; margin: 0 0 8px; }
+.omoss h2 { font-family: "Fraunces", Georgia, serif; color: var(--green); font-size: 30px; line-height: 1.2; margin: 0 0 14px; text-align: left; }
+.omoss-tekst p:last-child { margin: 0; font-size: 17px; line-height: 1.65; }
+.omoss-lenker { display: grid; gap: 12px; }
+.omoss-lenker a { position: relative; display: block; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 48px 16px 20px; text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
+.omoss-lenker a:hover { border-color: #A9801F; transform: translateY(-2px); }
+.omoss-lenker b { display: block; color: var(--green); font-size: 17px; }
+.omoss-lenker span { display: block; font-size: 14px; opacity: .75; margin-top: 2px; }
+.omoss-lenker i { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-style: normal; color: #A9801F; font-size: 20px; }
+@media (max-width: 820px) { #om-oss { padding: 48px 0; } .omoss { grid-template-columns: 1fr; gap: 24px; } .omoss h2 { font-size: 26px; } }
+</style>
 <!-- Chat med Håkon (Crisp) -->
 <script>window.$crisp=[];window.CRISP_WEBSITE_ID="4d437789-d440-43e9-80e6-8e2917e47623";(function(){var d=document,s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
 </body>
