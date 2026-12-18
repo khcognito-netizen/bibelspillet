@@ -313,25 +313,26 @@ footer .company{margin:10px 0}
         <p>Bibelquiz er første utgivelse i KHC Nordic Pocketserie – en ny serie med små spill med stort innhold.</p>
       </div>
     </div>
-    <p class="sek-cta"><a class="btn" href="#bestill">Forhåndsbestill – <span data-price>249 kr</span></a></p>
+    <p class="sek-cta"><a class="cta-2" href="#bestill">Forhåndsbestill – <span data-price>249 kr</span> →</a></p>
   </div>
 </section>
+
+<section class="quiz" id="test"><div class="wrap"><h2 class="section-title">Test deg selv</h2><p class="section-intro">Prøv fire spørsmål fra spillet. Her får du svaralternativer – i spillet svarer du på egen hånd.</p>
+<div class="qz"><div class="qz-paper" id="qzBox"></div></div></div></section>
 
 <section class="app-sec" id="app"><div class="wrap"><div class="appbox">
 <h2 class="section-title">Gratis app i lokket</h2>
 <p>Inne i lokket finner du en gratis nettapp med digital poengtavle, så dere slipper penn og papir. Velg spillmodus, og vis spillet på storskjerm når dere er mange.</p>
 <ul class="modes"><li>Familie</li><li>Nybegynner</li><li>Klassisk</li><li>Samarbeid</li><li>Lag og konfirmanter</li><li>Grillen</li><li>Maraton</li><li>Ekspert</li></ul>
-<div class="sek-knapper"><a class="btn small" href="#bestill">Forhåndsbestill</a><a class="btn small btn-outline" href="/spill/">Se appen</a></div>
+<div class="sek-knapper"><a class="btn small btn-outline" href="/spill/">Se appen</a></div>
 </div></div></section>
 
-<section class="quiz" id="test"><div class="wrap"><h2 class="section-title">Test deg selv</h2><p class="section-intro">Prøv fire spørsmål fra spillet. Her får du svaralternativer – i spillet svarer du på egen hånd.</p>
-<div class="qz"><div class="qz-paper" id="qzBox"></div></div></div></section>
 
 <section class="app-sec" id="gave"><div class="wrap"><div class="appbox">
-<h2 class="section-title">Gi Bibelquiz i julegave</h2>
-<p>Spillet kommer i februar, men gaven kan du gi til jul. Du får et gavekort å skrive ut og legge under treet – eller vi pakker inn og sender spillet rett til mottakeren.</p>
+<h2 class="section-title" data-etter-jul="Gi Bibelquiz i gave">Gi Bibelquiz i julegave</h2>
+<p data-etter-jul="Til dåp, konfirmasjon, bursdag – eller bare fordi. Du får et gavekort å skrive ut og gi bort med en gang, eller vi pakker inn og sender spillet rett til mottakeren når det kommer i februar.">Spillet kommer i februar, men gaven kan du gi til jul. Du får et gavekort å skrive ut og legge under treet – eller vi pakker inn og sender spillet rett til mottakeren.</p>
 <ol class="gavesteg"><li><b>Bestill</b> spillet som vanlig</li><li><b>Skriv ut</b> gavekortet du får etter bestillingen</li><li><b>Spillet kommer</b> i posten i starten av februar</li></ol>
-<a class="btn small" href="#bestill" onclick="var g=document.querySelector('input[name=gave]'); if(g){ g.checked=true; g.dispatchEvent(new Event('change')); }">Bestill som gave</a>
+<a class="btn small btn-outline" href="#bestill" onclick="var g=document.querySelector('input[name=gave]'); if(g){ g.checked=true; g.dispatchEvent(new Event('change')); }">Bestill som gave</a>
 </div></div></section>
 
 <!-- Prisvalg -->
@@ -536,6 +537,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <div class="wrap">
     <h2 class="section-title">Spørsmål og svar</h2>
     <p class="section-intro">&nbsp;</p>
+    <div class="faq-grid">
     <details open><summary>Når kommer spillet?</summary><p>Bibelquiz kommer i salg i starten av februar 2027. Vi sender ut bestillingene i den rekkefølgen de kom inn, og gir beskjed på e-post når pakken er på vei.</p></details>
     <details><summary>Hvor mange kan spille?</summary><p>Så mange dere vil. Spill alene eller alle sammen mot esken i samarbeidsmodus, mot hverandre i klassisk spill, eller i 2–6 lag på leir, i menigheten eller i konfirmantgruppa.</p></details>
     <details><summary>Passer det for barn?</summary><p>Bibelquiz er i utgangspunktet merket 14+. Barn kan likevel fint være med når de spiller sammen med familien, eller i andre sammenhenger der en voksen er til stede og har ansvaret. Det første spørsmålet på hvert kort er alltid det enkleste, og appen har egne moduser for familie og nybegynnere, der barn kan få ekstra tid eller bare det letteste spørsmålet.</p></details>
@@ -546,8 +548,9 @@ document.addEventListener('DOMContentLoaded', function () {
     <details><summary>Kan jeg avbestille?</summary><p>Ja. Du kan avbestille kostnadsfritt ved å sende oss en e-post før spillet er sendt. Når du har mottatt varen, har du 14 dagers angrerett etter angrerettloven.</p></details>
     <details><summary>Får jeg rabatt hvis jeg kjøper flere?</summary><p>Ja. Kjøper du 3–9 spill, koster de 225 kr per stk. Kjøper du 10 eller flere, koster de 199 kr per stk. Rabatten regnes ut automatisk i bestillingsskjemaet.</p></details>
     <details><summary>Kan menigheter og firmaer få faktura med org.nr.?</summary><p>Ja. Velg «Menighet» eller «Firma/organisasjon» i bestillingsskjemaet, og fyll inn organisasjonsnummer og eventuell fakturareferanse. Dere velger selv om fakturaen skal ligge i esken, sendes som EHF eller på e-post.</p></details>
-    <details><summary>Kan jeg gi Bibelquiz i julegave?</summary><p>Ja. Bestill spillet som vanlig og kryss av for «Dette er en gave» i skjemaet. Du kan velge om spillet skal sendes til deg, eller om vi skal pakke det inn og sende det rett til mottakeren. Når bestillingen er sendt, får du en lenke til et gavekort du kan skrive ut og gi bort til jul. Spillet kommer i posten i starten av februar.</p></details>
+    <details><summary data-etter-jul="Kan jeg gi Bibelquiz i gave?">Kan jeg gi Bibelquiz i julegave?</summary><p>Ja. Bestill spillet som vanlig og kryss av for «Dette er en gave» i skjemaet. Du kan velge om spillet skal sendes til deg, eller om vi skal pakke det inn og sende det rett til mottakeren. Når bestillingen er sendt, får du en lenke til et gavekort du kan skrive ut og gi bort til jul. Spillet kommer i posten i starten av februar.</p></details>
     <details><summary>Hvordan kontakter jeg dere?</summary><p>Send en e-post til <a href="mailto:post@bibelspillet.no" data-email>post@bibelspillet.no</a>.</p></details>
+    </div>
 <details id="salgsbetingelser"><summary>Salgsbetingelser</summary><p>Selger er Kunnskapshuset Cognito AS (org.nr. 937 493 096), Simonstad 102, 4868 Selåsvatn, post@bibelspillet.no. Bibelquiz koster 249 kr per stk, 225 kr ved 3–9 stk og 199 kr ved 10 stk eller flere. Frakt er 79 kr per forsendelse, gratis for de 100 første. Du får faktura i esken med 14 dagers betalingsfrist. Sendes spillet som gave rett til mottakeren, får du fakturaen separat. Vi regner med å sende i starten av februar 2027. Blir det forsinket, gir vi beskjed, og du kan avbestille gratis når som helst før spillet er sendt.</p></details>
 <details id="angrerett"><summary>Angrerett og reklamasjon</summary><p>Du har 14 dagers angrerett fra du mottar spillet. Gi beskjed på post@bibelspillet.no, gjerne med angreskjemaet under, og send spillet tilbake innen 14 dager. Returfrakten betaler du selv. Er det feil på spillet, kan du reklamere i inntil to år.</p><p><b>Angreskjema:</b> Til Kunnskapshuset Cognito AS, Simonstad 102, 4868 Selåsvatn, post@bibelspillet.no. Jeg ønsker å gå fra avtalen om kjøp av: ____. Bestilt/mottatt dato: ____. Navn og adresse: ____. Dato og underskrift (hvis på papir): ____.</p></details>
 <details id="personvern"><summary>Personvern</summary><p>Vi bruker navn, e-post og adresse bare til å behandle bestillingen eller gi deg beskjed om Bibelquiz. Skjemaene sendes via en ekstern skjematjeneste som behandler opplysningene på våre vegne. Adressen deles med fraktselskapet (PostNord eller Posten/Bring), og vi selger aldri opplysningene dine. Etter en bestilling husker nettleseren navn, e-post og adresse på denne enheten, slik at du slipper å skrive dem på nytt. Det lagres bare hos deg, og du kan tømme det i skjemaet. Du kan når som helst be om innsyn eller sletting på post@bibelspillet.no, og du kan klage til Datatilsynet.</p></details>
@@ -1654,6 +1657,44 @@ function gyldigOrgnr(nr){ if(!/^\d{9}$/.test(nr)) return false; const w=[3,2,7,6
   window.__plasserChat = plasser;
   new MutationObserver(plasser).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   setInterval(plasser, 1000);
+})();
+</script>
+<style>
+/* UX-runde 18. des. 2026: mobilknapp, færre røde knapper, FAQ i to kolonner */
+.faq-grid > details { margin: 0 0 12px; max-width: none; }
+@media (min-width: 821px) {
+  .faq-grid { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  .faq-grid > details { margin: 0; }
+}
+@media (max-width: 820px) {
+  body { padding-bottom: 84px; }
+  .faq-grid { max-width: 760px; margin: 0 auto; }
+}
+#gave .btn.btn-outline { background: transparent; color: var(--green); border: 2px solid var(--green); }
+#gave .btn.btn-outline:hover { background: var(--green); color: #fff; }
+.sek-cta .cta-2 { font-size: 18px; }
+</style>
+<script>
+(function () {
+  var etterJul = new Date() >= new Date(2026, 11, 25);
+  if (etterJul) document.querySelectorAll('[data-etter-jul]').forEach(function (e) { e.textContent = e.getAttribute('data-etter-jul'); });
+  var knapp = document.querySelector('.mobil-cta');
+  if (!knapp || !('IntersectionObserver' in window)) return;
+  var synlige = new Set();
+  var mob = window.matchMedia('(max-width: 820px)');
+  var obs = new IntersectionObserver(function (es) {
+    es.forEach(function (x) { x.isIntersecting ? synlige.add(x.target) : synlige.delete(x.target); });
+    if (synlige.size > 0) { knapp.classList.add('skjul'); document.documentElement.classList.remove('cta-oppe'); return; }
+    var vis = ['#bestill', '#interesse', '.hero .btn'].some(function (sel) { var e = document.querySelector(sel); if (!e) return false; var r = e.getBoundingClientRect(); return r.height > 0 && r.bottom > 0 && r.top < window.innerHeight; });
+    knapp.classList.toggle('skjul', vis); document.documentElement.classList.toggle('cta-oppe', !vis && mob.matches);
+  });
+  ['#test', '#app .sek-knapper', '#gave .btn', '#priser .tier', '#om .sek-cta'].forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) { obs.observe(el); });
+  });
+  var hoved = new MutationObserver(function () {
+    if (synlige.size > 0 && !knapp.classList.contains('skjul')) { knapp.classList.add('skjul'); document.documentElement.classList.remove('cta-oppe'); }
+  });
+  hoved.observe(knapp, { attributes: true, attributeFilter: ['class'] });
 })();
 </script>
 <!-- Chat med Håkon (Crisp) -->
