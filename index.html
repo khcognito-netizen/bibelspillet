@@ -91,6 +91,21 @@
      "shippingDestination": {
       "@type": "DefinedRegion",
       "addressCountry": "NO"
+     },
+     "deliveryTime": {
+      "@type": "ShippingDeliveryTime",
+      "handlingTime": {
+       "@type": "QuantitativeValue",
+       "minValue": 1,
+       "maxValue": 3,
+       "unitCode": "DAY"
+      },
+      "transitTime": {
+       "@type": "QuantitativeValue",
+       "minValue": 1,
+       "maxValue": 5,
+       "unitCode": "DAY"
+      }
      }
     },
     "hasMerchantReturnPolicy": {
@@ -99,7 +114,7 @@
      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
      "merchantReturnDays": 14,
      "returnMethod": "https://schema.org/ReturnByMail",
-     "returnFees": "https://schema.org/ReturnShippingFees"
+     "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
     }
    }
   },
