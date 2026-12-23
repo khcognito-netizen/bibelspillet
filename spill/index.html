@@ -9,6 +9,8 @@
 <title>Bibelquiz – gratis poengtavle og spillmoduser</title>
 <meta name="description" content="Gratis nettapp til bibelspillet Bibelquiz: digital poengtavle med tidtaker og åtte spillmoduser – fra familie og nybegynner til lag, konfirmanter og ekspert.">
 <link rel="canonical" href="https://bibelspillet.no/spill/">
+<link rel="alternate" hreflang="nb" href="https://bibelspillet.no/spill/">
+<link rel="alternate" hreflang="en" href="https://bibelspillet.no/en/play/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -260,6 +262,7 @@ body.watch .tvoff{font-size:.8rem;top:8px;padding:6px 12px}
  <header>
   <div class="brand" id="home"><small>KHC Nordic · Pocketserie</small>Bibelquiz</div>
   <div class="hbtns">
+   <a class="iconbtn" id="btnLang" data-sprak href="/en/play/" lang="en" hreflang="en" style="text-decoration:none">English</a>
    <button class="iconbtn" id="btnRules" type="button">Regler</button>
    <button class="iconbtn hidden" id="btnTv" type="button">Storskjerm</button>
    <button class="iconbtn hidden" id="btnMenu" type="button">Avslutt</button>
@@ -400,7 +403,7 @@ function sum(a){return a.reduce(function(t,x){return t+x},0)}
 function P(k){return S.cfg.rule==="lik"?1:(k===0?1:2)}
 var curView="modes";
 function show(id){["modes","setup","game","winner"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)});
- $("btnMenu").classList.toggle("hidden",id!=="game");$("btnTv").classList.toggle("hidden",id!=="game");$("setupTv").classList.toggle("hidden",id!=="setup");curView=id;sendTv();
+ $("btnMenu").classList.toggle("hidden",id!=="game");$("btnLang").classList.toggle("hidden",id==="game");$("btnTv").classList.toggle("hidden",id!=="game");$("setupTv").classList.toggle("hidden",id!=="setup");curView=id;sendTv();
  if(id!=="game")document.body.classList.remove("tv");if(id==="winner")setTimeout(renderAwards,0);window.scrollTo(0,0)}
 function unit(){return S.cfg.teams?"lag":"spillere"}
 

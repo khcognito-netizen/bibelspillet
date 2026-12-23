@@ -15,7 +15,7 @@ function init(){
  function run(){var v=p.value.replace(/\D/g,"").slice(0,4);if(v!==p.value)p.value=v;hint.textContent="";hint.className="pn-hint";
   if(v.length<4)return;var n=lookup(v);
   if(n){if(!s.value||auto){s.value=n;auto=true;}hint.textContent="✓ "+n;hint.className="pn-hint ok";}
-  else{hint.textContent="Fant ikke postnummeret. Sjekk nummeret, eller skriv sted selv.";hint.className="pn-hint warn";}}
+  else{hint.textContent=document.documentElement.lang==="en"?"Postcode not found. Check the number, or type the town yourself.":"Fant ikke postnummeret. Sjekk nummeret, eller skriv sted selv.";hint.className="pn-hint warn";}}
  p.addEventListener("input",run);p.addEventListener("blur",run);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();

@@ -1,0 +1,20 @@
+<html lang="no"> ==> <html lang="en">
+<title>Gavekort – Bibelquiz</title> ==> <title>Gift card – Bible Quiz</title>
+<h1>Takk for bestillingen!</h1> ==> <h1>Thank you for your order!</h1>
+Her er gavekortet ditt. Fyll inn navn og en hilsen rett på kortet, og trykk «Skriv ut». Velg «Lagre som PDF» hvis du heller vil sende det på e-post. ==> Here is your gift card. Fill in the names and a greeting directly on the card, and press “Print”. Choose “Save as PDF” if you would rather send it by email.
+Skriv ut gavekortet</button> ==> Print the gift card</button>
+<a class="btn ghost" href="/">Tilbake til forsiden</a> ==> <a class="btn ghost" href="/en/">Back to the front page</a>
+Gavekortet gjelder bare for spill som er bestilt. Har du ikke bestilt ennå? <a href="/#bestill" style="color:var(--green);font-weight:600">Bestill her først</a>. ==> The gift card is only valid for games that have been ordered. Haven't ordered yet? <a href="/en/#bestill" style="color:var(--green);font-weight:600">Order here first</a>.
+<div class="kicker">Gavekort</div> ==> <div class="kicker">Gift card</div>
+<div class="title">Bibelquiz</div> ==> <div class="title">Bible Quiz</div>
+Små kort. Store spørsmål. ==> Small cards. Big questions.
+<span>Til</span><input type="text" aria-label="Til"> ==> <span>To</span><input type="text" aria-label="To">
+<span>Fra</span><input type="text" aria-label="Fra"> ==> <span>From</span><input type="text" aria-label="From">
+<span>Hilsen</span><textarea aria-label="Hilsen"> ==> <span>Note</span><textarea aria-label="Note">
+Du har fått <b>Bibelquiz</b> – 70 kort med 280 spørsmål fra hele Bibelen, i en eske som passer i lomma. I lokket finner du en gratis app med digital poengtavle og ulike spillmoduser. ==> You have been given <b>Bible Quiz</b> – 70 cards with 280 questions from the whole Bible, in a box that fits in your pocket. The cards are in Norwegian. In the lid you will find a free app with a digital scoreboard and several game modes.
+alt="Bibelquiz-esken" ==> alt="The Bible Quiz box"
+src="../eske.webp" ==> src="/eske.webp"
+Spillet er bestilt og kommer i posten i starten av februar 2027 ==> The game has been ordered and arrives by post in early February 2027
+<div class="url">bibelspillet.no</div> ==> <div class="url">bibelspillet.no/en</div>
+input[aria-label="Fra"] ==> input[aria-label="From"]
+input[aria-label="Til"] ==> input[aria-label="To"]

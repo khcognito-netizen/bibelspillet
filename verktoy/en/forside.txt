@@ -1,0 +1,264 @@
+<html lang="nb"> ==> <html lang="en">
+Bibelquiz – bibelspill med 280 spørsmål | Forhåndsbestill ==> Bible Quiz – a Bible trivia game with 280 questions | Pre-order
+<meta property="og:url" content="https://bibelspillet.no/"> ==> <meta property="og:url" content="https://bibelspillet.no/en/">
+<link rel="canonical" href="https://bibelspillet.no/"> ==> <link rel="canonical" href="https://bibelspillet.no/en/">
+Bibelquiz – Små kort. Store spørsmål. ==> Bible Quiz – Small cards. Big questions.
+280 bibelspørsmål i lommeformat. Forhåndsbestill nå – levering i starten av februar 2027. ==> 280 Bible questions in a pocket-sized box. Pre-order now – delivery in early February 2027.
+Bibelquiz – esken og kortene i KHC Nordic Pocketserie ==> Bible Quiz – the box and cards from the KHC Nordic Pocket Series
+content="nb_NO" ==> content="en_GB"
+og:site_name" content="Bibelquiz" ==> og:site_name" content="Bible Quiz"
+Bibelquiz er et bibelspill i lommeformat: 280 spørsmål fra hele Bibelen, med bibelreferanse på hvert svar. For familie, menighet og leir. Forhåndsbestill nå. ==> Bible Quiz is a pocket-sized Bible trivia game: 280 questions from the whole Bible, with a Bible reference for every answer. For families, churches and camps. Pre-order now.
+"@id": "https://bibelspillet.no/#site" ==> "@id": "https://bibelspillet.no/en/#site"
+"url": "https://bibelspillet.no/",\n   "name": "Bibelquiz",\n   "alternateName": "Bibelspillet",\n   "inLanguage": "nb" ==> "url": "https://bibelspillet.no/en/",\n   "name": "Bible Quiz",\n   "alternateName": "Bibelquiz",\n   "inLanguage": "en"
+"name": "Bibelquiz",\n   "alternateName": "Bibelspill – KHC Nordic Pocketserie" ==> "name": "Bible Quiz",\n   "alternateName": "Bibelquiz – KHC Nordic Pocket Series"
+Bibelspill i lommeformat med 70 kort og 280 spørsmål fra hele Bibelen. Hvert svar har bibelreferanse. For familie, venner, menighet og leir. ==> Pocket-sized Bible trivia game with 70 cards and 280 questions from the whole Bible. Every answer has a Bible reference. The cards are in Norwegian. For families, friends, churches and camps.
+Kortspill / spørrespill ==> Card game / trivia game
+https://bibelspillet.no/#bestill ==> https://bibelspillet.no/en/#bestill
+https://bibelspillet.no/#faq ==> https://bibelspillet.no/en/#faq
+>Forhåndsbestill</a> ==> >Pre-order</a>
+aria-label="Til toppen" ==> aria-label="Back to top"
+<small>Pocketserie</small> ==> <small>Pocket Series</small>
+<small>KHC Nordic Pocketserie</small> ==> <small>KHC Nordic Pocket Series</small>
+Åpne meny ==> Open menu
+Lukk meny ==> Close menu
+aria-label="Hovedmeny" ==> aria-label="Main menu"
+>Om spillet</a> ==> >About the game</a>
+>Prøv quizen</a> ==> >Try the quiz</a>
+>Gave</a> ==> >Gift</a>
+>Priser</a> ==> >Prices</a>
+>Spørsmål</a> ==> >FAQ</a>
+>Om oss</a> ==> >About us</a>
+<h1>Bibelquiz</h1> ==> <h1>Bible Quiz</h1>
+>Små kort. Store spørsmål.< ==> >Small cards. Big questions.<
+249 kr</strong><span>per stk · <b class="frakt-gratis">gratis frakt</b> for de 100 første ==> NOK 249</strong><span>each · <b class="frakt-gratis">free shipping</b> for the first 100 orders
+Forhåndsbestill nå<span class="kun-mob"> · <span data-price>249 kr</span></span> ==> Pre-order now<span class="kun-mob"> · <span data-price>NOK 249</span></span>
+Prøv 4 spørsmål først → ==> Try 4 questions first →
+Et bibelspill om tro, kunnskap og undring – i en eske som passer i lomma. 70 kort og 280 spørsmål fra hele Bibelen, med bibelreferanse på hvert svar. ==> A Bible game about faith, knowledge and wonder – in a box that fits in your pocket. 70 cards and 280 questions from the whole Bible, with a Bible reference for every answer.
+Du betaler ingenting nå – fakturaen ligger i esken</li> ==> You pay nothing now – the invoice comes in the box</li>
+14 dagers angrerett etter levering ==> 14-day right to cancel after delivery
+<li>Levering i starten av februar 2027</li> ==> <li>Delivery in early February 2027</li>\n        <li>The cards are in Norwegian, and we deliver to addresses in Norway</li>
+Menighet, leir eller storfamilie? Ned til <b>199 kr</b> per stk → ==> Church, camp or big family? From <b>NOK 199</b> each →
+Ikke klar til å bestille? Meld interesse helt uforpliktende → ==> Not ready to order? Register your interest, no strings attached →
+Bibelquiz – esken, 10 × 7,5 × 3 cm ==> Bible Quiz – the box, 10 × 7.5 × 3 cm
+10 × 7,5 × 3 cm ==> 10 × 7.5 × 3 cm
+Et allsidig spill</h2> ==> A game for every occasion</h2>
+Et kortspill med spørsmål fra Bibelen – til familiekvelden, vennegjengen, leiren, bibelgruppen eller bilturen. ==> A card game with questions from the Bible – for family nights, friends, camps, Bible study groups or the car ride.
+Spørsmålssiden av et Bibelquiz-kort med fire nummererte spørsmål ==> The question side of a Bible Quiz card with four numbered questions
+Fire spørsmål på hvert kort – det første er det enkleste ==> Four questions on every card – the first is the easiest
+Svarsiden av samme kort, med bibelhenvisning på hvert svar ==> The answer side of the same card, with a Bible reference for every answer
+Svarene står på baksiden, med bibelhenvisning ==> The answers are on the back, with Bible references
+Bibelquiz-esken stikkes ned i en bukselomme ==> The Bible Quiz box being slipped into a trouser pocket
+Esken passer i lomma – ta den med overalt ==> The box fits in your pocket – take it anywhere
+<h3>Bibelreferanser</h3> ==> <h3>Bible references</h3>
+280 spørsmål på 70 kort, og hvert svar viser til hvor i Bibelen det står. Spillet blir en vei inn i teksten. ==> 280 questions on 70 cards, and every answer shows where to find it in the Bible. The game becomes a way into the text.
+<h3>For små og store</h3> ==> <h3>For young and old</h3>
+Det første spørsmålet på hvert kort er alltid det enkleste, så barn og voksne kan spille sammen. ==> The first question on every card is always the easiest, so children and adults can play together.
+<h3>Først i serien</h3> ==> <h3>First in the series</h3>
+Bibelquiz er første utgivelse i KHC Nordic Pocketserie – en ny serie med små spill med stort innhold. ==> Bible Quiz is the first release in the KHC Nordic Pocket Series – a new series of small games with big content.
+Forhåndsbestill – <span data-price>249 kr</span> → ==> Pre-order – <span data-price>NOK 249</span> →
+<h2 class="section-title">Test deg selv</h2> ==> <h2 class="section-title">Test yourself</h2>
+Prøv fire spørsmål fra spillet. Her får du svaralternativer – i spillet svarer du på egen hånd. ==> Try four questions from the game. Here you get options to choose from – in the game you answer on your own.
+Gratis app i lokket ==> Free app in the lid
+Inne i lokket finner du en gratis nettapp med digital poengtavle, så dere slipper penn og papir. Velg spillmodus, og vis spillet på storskjerm når dere er mange. ==> Inside the lid you will find a free web app with a digital scoreboard, so you don't need pen and paper. Choose a game mode, and show the game on a big screen when there are many of you.
+<li>Familie</li><li>Nybegynner</li><li>Klassisk</li><li>Samarbeid</li><li>Lag og konfirmanter</li><li>Grillen</li><li>Maraton</li><li>Ekspert</li> ==> <li>Family</li><li>Beginner</li><li>Classic</li><li>Co-op</li><li>Teams and youth groups</li><li>Hot Seat</li><li>Marathon</li><li>Expert</li>
+<a class="btn small btn-outline" href="/spill/">Se appen</a> ==> <a class="btn small btn-outline" href="/en/play/">See the app</a>
+Gi Bibelquiz i gave ==> Give Bible Quiz as a gift
+Gi Bibelquiz i julegave ==> Give Bible Quiz for Christmas
+Til dåp, konfirmasjon, bursdag – eller bare fordi. Du får et gavekort å skrive ut og gi bort med en gang, eller vi pakker inn og sender spillet rett til mottakeren når det kommer i februar. ==> For a baptism, a confirmation, a birthday – or just because. You get a gift card to print and give right away, or we wrap the game and send it straight to the recipient when it arrives in February.
+Spillet kommer i februar, men gaven kan du gi til jul. Du får et gavekort å skrive ut og legge under treet – eller vi pakker inn og sender spillet rett til mottakeren. ==> The game arrives in February, but you can still give it for Christmas. You get a gift card to print and put under the tree – or we wrap the game and send it straight to the recipient.
+<b>Bestill</b> spillet som vanlig ==> <b>Order</b> the game as usual
+<b>Skriv ut</b> gavekortet du får etter bestillingen ==> <b>Print</b> the gift card you get after ordering
+<b>Spillet kommer</b> i posten i starten av februar ==> <b>The game arrives</b> by post in early February
+>Bestill som gave</a> ==> >Order as a gift</a>
+Til deg, familien eller menigheten ==> For you, your family or your church
+Rabatten gjelder hele bestillingen. Frakt 79 kr per ordre – gratis for de 100 første bestillingene. ==> The discount applies to the whole order. Shipping is NOK 79 per order – free for the first 100 orders.
+<h3>Til deg selv</h3> ==> <h3>For yourself</h3>
+<small>kr / stk</small> ==> <small>NOK each</small>
+1–2 esker ==> 1–2 boxes
+Til egen bruk eller som gave ==> For yourself or as a gift
+>Velg</button> ==> >Choose</button>
+Anbefalt for familier ==> Recommended for families
+<h3>Familie &amp; venner</h3> ==> <h3>Family &amp; friends</h3>
+3–9 esker ==> 3–9 boxes
+Én til hver familie eller vennegjeng · <b>24 kr</b> billigere per eske ==> One for each family or group of friends · save <b>NOK 24</b> per box
+<h3>Menighet &amp; leir</h3> ==> <h3>Church &amp; camp</h3>
+10 esker eller flere ==> 10 boxes or more
+Til trosopplæring, smågrupper og leir · <b>50 kr</b> billigere per eske ==> For Christian education, small groups and camps · save <b>NOK 50</b> per box
+<b>Slik fungerer det:</b> Bestill nå → vi sender i starten av februar 2027 → fakturaen ligger i esken, med 14 dagers betalingsfrist. ==> <b>How it works:</b> Order now → we ship in early February 2027 → the invoice comes in the box, payable within 14 days.
+Forhåndsbestill Bibelquiz</h2> ==> Pre-order Bible Quiz</h2>
+Fyll ut skjemaet, så bekrefter vi bestillingen på e-post så snart vi har sett den. ==> Fill in the form, and we will confirm your order by email as soon as we have seen it. The cards are in Norwegian, and we deliver to addresses in Norway.
+value="Ny forhåndsbestilling – Bibelquiz"> ==> value="Ny forhåndsbestilling – Bibelquiz (engelsk side)">\n      <input type="hidden" name="sprak" value="Engelsk">
+Hvor mange spill?</label> ==> How many games?</label>
+<label>Hvem bestiller?</label> ==> <label>Who is ordering?</label>
+checked> Privatperson</label> ==> checked> Private individual</label>
+value="Menighet"> Menighet</label> ==> value="Menighet"> Church</label>
+value="Firma/organisasjon"> Firma/organisasjon</label> ==> value="Firma/organisasjon"> Company/organisation</label>
+Navn på menighet</label> ==> Name of church</label>
+Organisasjonsnummer</label> ==> Norwegian organisation number</label>
+placeholder="9 siffer" ==> placeholder="9 digits"
+Fakturareferanse <span class="opt">(valgfritt)</span> ==> Invoice reference <span class="opt">(optional)</span>
+F.eks. navn eller prosjekt ==> E.g. name or project
+E-post for faktura <span class="opt">(valgfritt)</span> ==> Email for invoice <span class="opt">(optional)</span>
+<label for="navn">Navn</label> ==> <label for="navn">Name</label>
+<label for="epost">E-post</label> ==> <label for="epost">Email</label>
+<label for="adresse">Leveringsadresse</label> ==> <label for="adresse">Delivery address (Norway)</label>
+F.eks. Storgata 1 Oslo – velg fra listen ==> E.g. Storgata 1 Oslo – choose from the list
+>Postnr.</label> ==> >Postcode</label>
+>Sted</label> ==> >Town</label>
+Faktura på e-post eller melding til oss? <span class="opt">(valgfritt)</span> ==> Invoice by email, or a message to us? <span class="opt">(optional)</span>
+Hvordan vil du ha fakturaen? ==> How would you like to receive the invoice?
+Hvordan vil dere ha fakturaen? ==> How would you like to receive the invoice?
+value="I esken" checked> I esken</label> ==> value="I esken" checked> In the box</label>
+value="E-post"> På e-post</label> ==> value="E-post"> By email</label>
+value="EHF" disabled> EHF</label> ==> value="EHF" disabled> EHF (Norwegian e-invoice)</label>
+Melding <span class="opt">(valgfritt)</span> ==> Message <span class="opt">(optional)</span>
+F.eks. ønsker om levering ==> E.g. delivery requests
+Dette er en gave – jeg vil skrive ut et gavekort etter bestillingen ==> This is a gift – I want to print a gift card after ordering
+Hvem er gaven til? <span class="opt">(valgfritt – navnet kommer på gavekortet)</span> ==> Who is the gift for? <span class="opt">(optional – the name appears on the gift card)</span>
+F.eks. Mormor eller familien Hansen ==> E.g. Grandma or the Hansen family
+Hvor skal spillet sendes? ==> Where should we send the game?
+checked> Til meg – jeg gir det bort selv ==> checked> To me – I will give it away myself
+"> Rett til mottakeren, pakket inn som gave ==> "> Straight to the recipient, gift-wrapped
+Vi pakker spillet inn i gavepapir og sender det til mottakeren i starten av februar. Fakturaen sendes til deg, ikke med pakken. ==> We wrap the game in gift paper and send it to the recipient in early February. The invoice is sent to you, not with the parcel.
+Mottakerens adresse</label> ==> Recipient's address (Norway)</label>
+<div><b>Bibelquiz</b> ==> <div><b>Bible Quiz</b>
+Jeg har lest og godtar <a href="#salgsbetingelser">salgsbetingelsene</a>, inkludert <a href="#angrerett">angrerett</a>, og <a href="#personvern">personvernerklæringen</a>. ==> I have read and accept the <a href="#salgsbetingelser">terms of sale</a>, including the <a href="#angrerett">right to cancel</a>, and the <a href="#personvern">privacy policy</a>.
+style="width:100%">Forhåndsbestill</button> ==> style="width:100%">Pre-order</button>
+Du betaler ingenting nå. Fakturaen kommer i esken.<br>Spørsmål? Skriv til ==> You pay nothing now. The invoice comes in the box.<br>Questions? Write to
+Ikke klar ennå? Få beskjed når spillet kommer ==> Not ready yet? Get notified when the game arrives
+Takk for bestillingen!</h3> ==> Thank you for your order!</h3>
+Vi har mottatt forhåndsbestillingen din og bekrefter den på e-post så snart vi har sett den. Spillet sendes i starten av februar 2027, og fakturaen ligger i esken. Skal det gis i gave? <a href="/gavekort/" target="_blank" rel="noopener">Skriv ut gavekortet ditt her</a>. ==> We have received your pre-order and will confirm it by email as soon as we have seen it. The game ships in early February 2027, and the invoice comes in the box. Is it a gift? <a href="/en/gift-card/" target="_blank" rel="noopener">Print your gift card here</a>.
+Meld interesse – helt uforpliktende ==> Register your interest – no strings attached
+Ikke klar til å bestille ennå? Legg igjen navn og e-post, så får du beskjed først når Bibelquiz er klar. Passer også for menigheter, leirer og grupper som vil reservere flere spill. ==> Not ready to order yet? Leave your name and email, and you will be the first to know when Bible Quiz is ready. Also suitable for churches, camps and groups that want to reserve several games.
+value="Ny interessemelding – Bibelquiz"> ==> value="Ny interessemelding – Bibelquiz (engelsk side)">\n      <input type="hidden" name="sprak" value="Engelsk">
+<label for="i-navn">Navn</label> ==> <label for="i-navn">Name</label>
+<label for="i-epost">E-post</label> ==> <label for="i-epost">Email</label>
+Menighet / organisasjon <span class="opt">(valgfritt)</span> ==> Church / organisation <span class="opt">(optional)</span>
+F.eks. menighet, leir eller skole ==> E.g. church, camp or school
+Omtrent hvor mange?</label> ==> Roughly how many?</label>
+<option>Mer enn 25</option> ==> <option value="Mer enn 25">More than 25</option>
+F.eks. hva spillet skal brukes til ==> E.g. what you will use the game for
+style="width:100%">Meld interesse</button> ==> style="width:100%">Register interest</button>
+Helt uforpliktende – du bestiller ingenting nå. Vi bruker opplysningene bare til å kontakte deg om Bibelquiz. Les <a href="#personvern">personvernerklæringen</a>. ==> No strings attached – you are not ordering anything now. We only use your details to contact you about Bible Quiz. Read the <a href="#personvern">privacy policy</a>.
+Takk for interessen! ==> Thank you for your interest!
+Vi gir deg beskjed så snart Bibelquiz er klar i starten av februar 2027. ==> We will let you know as soon as Bible Quiz is ready in early February 2027.
+Spørsmål og svar ==> Questions and answers
+Når kommer spillet? ==> When will the game arrive?
+Bibelquiz kommer i salg i starten av februar 2027. Vi sender ut bestillingene i den rekkefølgen de kom inn, og gir beskjed på e-post når pakken er på vei. ==> Bible Quiz goes on sale in early February 2027. We ship orders in the order they came in, and email you when your parcel is on its way.
+Hvor mange kan spille? ==> How many can play?
+Så mange dere vil. Spill alene eller alle sammen mot esken i samarbeidsmodus, mot hverandre i klassisk spill, eller i 2–6 lag på leir, i menigheten eller i konfirmantgruppa. ==> As many as you like. Play alone or all together against the box in co-op mode, against each other in a classic game, or in 2–6 teams at camp, in church or in your confirmation group.
+Passer det for barn? ==> Is it suitable for children?
+Bibelquiz er i utgangspunktet merket 14+. Barn kan likevel fint være med når de spiller sammen med familien, eller i andre sammenhenger der en voksen er til stede og har ansvaret. Det første spørsmålet på hvert kort er alltid det enkleste, og appen har egne moduser for familie og nybegynnere, der barn kan få ekstra tid eller bare det letteste spørsmålet. ==> Bible Quiz is labelled 14+. Children are still welcome to join in when they play with their family, or in other settings where an adult is present and responsible. The first question on every card is always the easiest, and the app has separate modes for families and beginners, where children can get extra time or just the easiest question.
+Hvordan spiller man? ==> How do you play?
+Den som har tur, svarer på så mange av kortets fire spørsmål som mulig før tiden er ute. Spilleren til venstre leser opp spørsmålene, og svarene står på baksiden av kortet. Fullstendige regler ligger i esken og i appen. ==> On your turn, answer as many of the card's four questions as you can before time runs out. The player on your left reads the questions aloud, and the answers are on the back of the card. Full rules are in the box and in the app.
+Hva er appen i lokket? ==> What is the app in the lid?
+En gratis nettapp med digital poengtavle som holder styr på tid og poeng, så dere slipper penn og papir. Den har ulike spillmoduser og kan vises på storskjerm. <a href="/spill/">Se appen</a>. ==> A free web app with a digital scoreboard that keeps track of time and points, so you don't need pen and paper. It has several game modes and can be shown on a big screen. <a href="/en/play/">See the app</a>.
+En gratis nettapp med digital poengtavle som holder styr på tid og poeng, så dere slipper penn og papir. Den har ulike spillmoduser og kan vises på storskjerm. Se appen. ==> A free web app with a digital scoreboard that keeps track of time and points, so you don't need pen and paper. It has several game modes and can be shown on a big screen.
+Hvordan betaler jeg? ==> How do I pay?
+Du betaler ingenting når du forhåndsbestiller. Fakturaen ligger i esken når du får spillet, eller du kan velge å få den på e-post. ==> You pay nothing when you pre-order. The invoice comes in the box with the game, or you can choose to receive it by email.
+Hva koster frakten? ==> How much is shipping?
+Frakt koster 79 kr per forsendelse, uansett hvor mange spill du bestiller. De 100 første bestillingene får gratis frakt. ==> Shipping costs NOK 79 per shipment, no matter how many games you order. The first 100 orders get free shipping.
+Kan jeg avbestille? ==> Can I cancel my order?
+Ja. Du kan avbestille kostnadsfritt ved å sende oss en e-post før spillet er sendt. Når du har mottatt varen, har du 14 dagers angrerett etter angrerettloven. ==> Yes. You can cancel free of charge by emailing us before the game has been shipped. Once you have received it, you have a 14-day right to cancel under the Norwegian Right of Withdrawal Act (angrerettloven).
+Får jeg rabatt hvis jeg kjøper flere? ==> Do I get a discount if I buy more than one?
+Ja. Kjøper du 3–9 spill, koster de 225 kr per stk. Kjøper du 10 eller flere, koster de 199 kr per stk. Rabatten regnes ut automatisk i bestillingsskjemaet. ==> Yes. If you buy 3–9 games, they cost NOK 225 each. If you buy 10 or more, they cost NOK 199 each. The discount is calculated automatically in the order form.
+Kan menigheter og firmaer få faktura med org.nr.? ==> Can churches and companies be invoiced with an organisation number?
+Ja. Velg «Menighet» eller «Firma/organisasjon» i bestillingsskjemaet, og fyll inn organisasjonsnummer og eventuell fakturareferanse. Dere velger selv om fakturaen skal ligge i esken, sendes som EHF eller på e-post. ==> Yes. Choose “Church” or “Company/organisation” in the order form, and enter your Norwegian organisation number and an invoice reference if you have one. You can choose to have the invoice in the box, as EHF (Norwegian e-invoice) or by email.
+Kan jeg gi Bibelquiz i gave? ==> Can I give Bible Quiz as a gift?
+Kan jeg gi Bibelquiz i julegave? ==> Can I give Bible Quiz as a Christmas present?
+Ja. Bestill spillet som vanlig og kryss av for «Dette er en gave» i skjemaet. Du kan velge om spillet skal sendes til deg, eller om vi skal pakke det inn og sende det rett til mottakeren. Når bestillingen er sendt, får du en lenke til et gavekort du kan skrive ut og gi bort til jul. Spillet kommer i posten i starten av februar. ==> Yes. Order the game as usual and tick “This is a gift” in the form. You can choose to have the game sent to you, or have us wrap it and send it straight to the recipient. Once you have sent the order, you get a gift card to print and give away. The game arrives by post in early February.
+Hvordan kontakter jeg dere? ==> How do I contact you?
+Send en e-post til post@bibelspillet.no. ==> Send an email to post@bibelspillet.no.
+Send en e-post til <a ==> Send an email to <a
+<summary>Salgsbetingelser</summary> ==> <summary>Terms of sale</summary>
+Selger er Kunnskapshuset Cognito AS (org.nr. 937 493 096), Simonstad 102, 4868 Selåsvatn, post@bibelspillet.no. Bibelquiz koster 249 kr per stk, 225 kr ved 3–9 stk og 199 kr ved 10 stk eller flere. Frakt er 79 kr per forsendelse, gratis for de 100 første. Du får faktura i esken med 14 dagers betalingsfrist. Sendes spillet som gave rett til mottakeren, får du fakturaen separat. Vi regner med å sende i starten av februar 2027. Blir det forsinket, gir vi beskjed, og du kan avbestille gratis når som helst før spillet er sendt. ==> The seller is Kunnskapshuset Cognito AS (org. no. 937 493 096), Simonstad 102, 4868 Selåsvatn, Norway, post@bibelspillet.no. Bible Quiz costs NOK 249 each, NOK 225 each for 3–9 games and NOK 199 each for 10 games or more. Shipping is NOK 79 per shipment, free for the first 100 orders. You receive an invoice in the box, payable within 14 days. If the game is sent as a gift straight to the recipient, you receive the invoice separately. We expect to ship in early February 2027. If there is a delay, we will let you know, and you can cancel free of charge at any time before the game has been shipped.
+<summary>Angrerett og reklamasjon</summary> ==> <summary>Right to cancel and complaints</summary>
+Du har 14 dagers angrerett fra du mottar spillet. Gi beskjed på post@bibelspillet.no, gjerne med angreskjemaet under, og send spillet tilbake innen 14 dager. Returfrakten betaler du selv. Er det feil på spillet, kan du reklamere i inntil to år. ==> You have the right to cancel within 14 days of receiving the game. Let us know at post@bibelspillet.no, preferably using the cancellation form below, and return the game within 14 days. You pay the return shipping yourself. If there is something wrong with the game, you can make a complaint for up to two years.
+<b>Angreskjema:</b> Til Kunnskapshuset Cognito AS, Simonstad 102, 4868 Selåsvatn, post@bibelspillet.no. Jeg ønsker å gå fra avtalen om kjøp av: ____. Bestilt/mottatt dato: ____. Navn og adresse: ____. Dato og underskrift (hvis på papir): ____. ==> <b>Cancellation form:</b> To Kunnskapshuset Cognito AS, Simonstad 102, 4868 Selåsvatn, Norway, post@bibelspillet.no. I wish to withdraw from the contract for the purchase of: ____. Date ordered/received: ____. Name and address: ____. Date and signature (if on paper): ____.
+<summary>Personvern</summary> ==> <summary>Privacy</summary>
+Vi bruker navn, e-post og adresse bare til å behandle bestillingen eller gi deg beskjed om Bibelquiz. Skjemaene sendes via en ekstern skjematjeneste som behandler opplysningene på våre vegne. Adressen deles med fraktselskapet (PostNord eller Posten/Bring), og vi selger aldri opplysningene dine. Etter en bestilling husker nettleseren navn, e-post og adresse på denne enheten, slik at du slipper å skrive dem på nytt. Det lagres bare hos deg, og du kan tømme det i skjemaet. Du kan når som helst be om innsyn eller sletting på post@bibelspillet.no, og du kan klage til Datatilsynet. ==> We only use your name, email and address to process your order or to notify you about Bible Quiz. The forms are sent through an external form service that processes the information on our behalf. Your address is shared with the shipping company (PostNord or Posten/Bring), and we never sell your information. After an order, your browser remembers your name, email and address on this device, so that you don't have to type them again. This is only stored on your device, and you can clear it in the form. You can ask for access to or deletion of your data at any time at post@bibelspillet.no, and you can complain to the Norwegian Data Protection Authority (Datatilsynet).
+<p class="omoss-kicker">Om oss</p> ==> <p class="omoss-kicker">About us</p>
+En liten familiebedrift i Åmli ==> A small family business in Åmli, Norway
+Bak Bibelquiz står Kunnskapshuset Cognito AS på Selåsvatn i Agder, en familiebedrift ledet av Håkon Mjønes. Vi lager kunnskapsspill som er sosiale og lærerike, med faglig tyngde og åpne kilder. Under merkenavnet KHC Nordic gir vi ut Pocketserie – små spill med stort innhold – og Bibelquiz er det første. ==> Bible Quiz is made by Kunnskapshuset Cognito AS at Selåsvatn in southern Norway, a family business run by Håkon Mjønes. We make knowledge games that are social and educational, with solid research and open sources. Under the brand name KHC Nordic we publish the Pocket Series – small games with big content – and Bible Quiz is the first.
+Selskapet bak spillet ==> The company behind the game
+Pocketserie – flere spill på vei ==> Pocket Series – more games on the way
+Bibelquiz er første spill i KHC Nordic Pocketserie – små spill med stort innhold. ==> Bible Quiz is the first game in the KHC Nordic Pocket Series – small games with big content.
+<h4>Kontakt</h4> ==> <h4>Contact</h4>
+Chat med oss ==> Chat with us
+<h4>Betaling og levering</h4> ==> <h4>Payment and delivery</h4>
+Faktura i esken, på e-post eller EHF<br>Levering i starten av februar 2027<br>14 dagers angrerett ==> Invoice in the box, by email or EHF<br>Delivery in early February 2027<br>14-day right to cancel
+<h4>Vilkår</h4> ==> <h4>Terms</h4>
+<a href="#salgsbetingelser">Salgsbetingelser</a><br><a href="#angrerett">Angrerett</a><br><a href="#personvern">Personvern</a> ==> <a href="#salgsbetingelser">Terms of sale</a><br><a href="#angrerett">Right to cancel</a><br><a href="#personvern">Privacy</a>
+· Org.nr. 937 493 096 · Simonstad 102, 4868 Selåsvatn</div> ==> · Org. no. 937 493 096 · Simonstad 102, 4868 Selåsvatn, Norway</div>
+e.textContent = PRIS + " kr" ==> e.textContent = "NOK " + PRIS
+missing.push("navn") ==> missing.push("name")
+missing.push("gyldig e-post") ==> missing.push("a valid email address")
+missing.push("adresse") ==> missing.push("address")
+missing.push("postnummer (4 siffer)") ==> missing.push("postcode (4 digits)")
+missing.push("sted") ==> missing.push("town")
+"Fyll inn " + missing ==> "Please fill in: " + missing
+"Fyll inn " + m2.join(" og ") ==> "Please fill in: " + m2.join(" and ")
+"navn på menighet" : "navn på firma/organisasjon" ==> "name of church" : "name of company/organisation"
+"gyldig organisasjonsnummer (9 siffer)" ==> "a valid organisation number (9 digits)"
+"Kryss av for at du har lest vilkårene." ==> "Please tick the box to confirm that you have read the terms."
+"E-postprogrammet ditt åpnes med bestillingen ferdig utfylt – trykk Send for å fullføre. Fungerer det ikke, send bestillingen til " ==> "Your email program opens with the order filled in – press Send to complete it. If that doesn't work, send your order to "
+"Sender …" ==> "Sending …"
+window.location.href = "/gavekort/" ==> window.location.href = "/en/gift-card/"
+btn.textContent = "Forhåndsbestill" ==> btn.textContent = "Pre-order"
+"Noe gikk galt. Prøv igjen, eller send bestillingen til " ==> "Something went wrong. Please try again, or send your order to "
+n => n.toLocaleString("nb-NO") + " kr" ==> n => "NOK " + n.toLocaleString("en-GB")
+Frakt 79 kr – gratis for de 100 første bestillingene. ==> Shipping NOK 79 – free for the first 100 orders.
+"Frakten er <b>gratis</b>" : "Frakt 79 kr" ==> "Shipping is <b>free</b>" : "Shipping NOK 79"
+" – du betaler <b>" ==> " – you pay <b>"
+"</b> i alt.</span>" ==> "</b> in total.</span>"
+"<b>" + n + " spill – " ==> "<b>" + n + (n === 1 ? " game – " : " games – ")
+" til sammen" ==> " in total"
+" per spill" ==> " per game"
+du sparer  ==> you save 
+"Kjøper du 3 eller flere, koster hvert spill 225 kr – fra 10 spill bare 199 kr." ==> "Buy 3 or more and each game costs NOK 225 – from 10 games only NOK 199."
+"Fra 10 spill koster hvert bare 199 kr." ==> "From 10 games, each costs only NOK 199."
+"Du har fått beste pris." ==> "You are getting our best price."
+b.textContent = "Meld interesse" ==> b.textContent = "Register interest"
+"Noe gikk galt. Prøv igjen, eller send en e-post til " ==> "Something went wrong. Please try again, or email "
+{q:"Hvem ble kastet i løvehulen – men overlevde?",a:["Daniel","Josef","Jona","Elia"],f:"Gud sendte sin engel og lukket løvenes gap (Dan 6)."} ==> {q:"Who was thrown into the lions' den – but survived?",a:["Daniel","Joseph","Jonah","Elijah"],f:"God sent his angel and shut the lions' mouths (Dan 6)."}
+{q:"Hvilken elv ble Jesus døpt i?",a:["Jordan","Nilen","Eufrat","Tigris"],f:"Jesus kom fra Nasaret og ble døpt av Johannes i Jordan (Mark 1,9)."} ==> {q:"In which river was Jesus baptised?",a:["The Jordan","The Nile","The Euphrates","The Tigris"],f:"Jesus came from Nazareth and was baptised by John in the Jordan (Mark 1:9)."}
+{q:"Hvilket nytt navn fikk Jakob etter kampen ved Jabbok?",a:["Israel","Abraham","Benjamin","Juda"],f:"«Du skal ikke lenger hete Jakob, men Israel» (1 Mos 32,28)."} ==> {q:"What new name was Jacob given after wrestling at the Jabbok?",a:["Israel","Abraham","Benjamin","Judah"],f:"He would no longer be called Jacob, but Israel (Gen 32:28)."}
+{q:"Hva het Moses' svigerfar?",a:["Jetro","Laban","Boas","Eli"],f:"Moses gjette småfeet til Jetro, svigerfaren sin, presten i Midjan (2 Mos 3,1)."} ==> {q:"What was the name of Moses' father-in-law?",a:["Jethro","Laban","Boaz","Eli"],f:"Moses was tending the flock of his father-in-law Jethro, the priest of Midian (Ex 3:1)."}
+<span>Spørsmål '+(i+1)+' av '+Q.length ==> <span>Question '+(i+1)+' of '+Q.length
+'Neste spørsmål →':'Se resultatet →' ==> 'Next question →':'See your result →'
+'Riktig! ':'Riktig svar: ' ==> 'Correct! ':'Correct answer: '
+'Imponerende!':score===3?'Godt jobbet!':score===2?'Ikke verst!':'Her er det mye å oppdage!' ==> 'Impressive!':score===3?'Well done!':score===2?'Not bad!':'There is a lot to discover here!'
+Hele spillet har 280 spørsmål på 70 kort. Det første spørsmålet på hvert kort er det enkleste – de tre andre er godt blandet. ==> The full game has 280 questions on 70 cards. The first question on every card is the easiest – the other three are well mixed.
+Forhåndsbestill – 249 kr</a> ==> Pre-order – NOK 249</a>
+type="button">Prøv igjen</button> ==> type="button">Try again</button>
+'Navn på menighet' : 'Navn på firma/organisasjon' ==> 'Name of church' : 'Name of company/organisation'
+fetch('teller.json?' ==> fetch('/teller.json?'
+'<b>'+t.bestillinger+' av '+t.grense+'</b> bestillinger med gratis frakt' : 'Alle '+t.grense+' bestillingene med gratis frakt er tatt.' ==> '<b>'+t.bestillinger+' of '+t.grense+'</b> orders with free shipping taken' : 'All '+t.grense+' orders with free shipping have been taken.'
+src="postnr.js" ==> src="/postnr.js"
+src="eske.webp" ==> src="/eske.webp"
+src="foto-kort.webp" ==> src="/foto-kort.webp"
+src="foto-svar.webp" ==> src="/foto-svar.webp"
+src="foto-lomme.webp" ==> src="/foto-lomme.webp"
+'Fant ' + navn + ' i Enhetsregisteret.' ==> 'Found ' + navn + ' in the Norwegian business register.'
+'Bruk ' + fa ==> 'Use ' + fa
+' som leveringsadresse' ==> ' as the delivery address'
+'Fant ikke dette organisasjonsnummeret i Enhetsregisteret.' ==> 'We could not find this organisation number in the Norwegian business register.'
+'Mente du ' ==> 'Did you mean '
+'Færre' ==> 'Fewer'
+'Flere' ==> 'More'
+'Din adresse (fakturaadresse)' : 'Leveringsadresse' ==> 'Your address (for the invoice)' : 'Delivery address (Norway)'
+'Mottakerens navn' ==> 'Recipient\\'s name'
+'Skriv inn navnet ditt.' ==> 'Please enter your name.'
+'Skriv inn en gyldig e-postadresse.' ==> 'Please enter a valid email address.'
+'Skriv inn leveringsadressen.' ==> 'Please enter the delivery address.'
+'Postnummeret må ha 4 siffer.' ==> 'The postcode must have 4 digits (Norwegian address).'
+'Skriv inn sted.' ==> 'Please enter the town.'
+'Skriv inn navnet på menigheten eller organisasjonen.' ==> 'Please enter the name of the church or organisation.'
+'Sjekk organisasjonsnummeret (9 siffer).' ==> 'Please check the organisation number (9 digits).'
+'Skriv inn navnet på mottakeren.' ==> 'Please enter the name of the recipient.'
+'Skriv inn mottakerens adresse.' ==> 'Please enter the recipient\\'s address.'
+'Kryss av for å godta vilkårene.' ==> 'Please tick the box to accept the terms.'
+endre.textContent = 'endre' ==> endre.textContent = 'change'
+Vi har fylt inn opplysningene fra forrige bestilling på denne enheten.  ==> We have filled in the details from your last order on this device. 
+Ikke deg? Tøm feltene ==> Not you? Clear the fields
+<details><summary>Hvor mange kan spille? ==> <details><summary>What language are the cards in?</summary><p>The cards are in Norwegian. The app and this website are available in English.</p></details>\n    <details><summary>How many can play?
