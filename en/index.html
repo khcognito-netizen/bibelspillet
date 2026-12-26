@@ -73,6 +73,10 @@
     "name": "KHC Nordic"
    },
    "category": "Card game / trivia game",
+   "gtin13": "7090074530001",
+   "size": "10 × 7.5 × 3 cm",
+   "audience": {"@type": "PeopleAudience", "suggestedMinAge": 14},
+   "additionalProperty": [{"@type": "PropertyValue", "name": "Number of players", "value": "2–10+"}, {"@type": "PropertyValue", "name": "Playing time", "value": "15–45 minutes"}, {"@type": "PropertyValue", "name": "Number of cards", "value": "70"}, {"@type": "PropertyValue", "name": "Number of questions", "value": "280"}, {"@type": "PropertyValue", "name": "Bible translation", "value": "Bibel 2011 (Norwegian)"}],
    "inLanguage": "nb",
    "offers": {
     "@type": "Offer",
@@ -528,6 +532,8 @@ footer .company{margin:10px 0}
         <p>Bible Quiz is the first release in the KHC Nordic Pocket Series – a new series of small games with big content.</p>
       </div>
     </div>
+    <h3 class="fakta-t">The game at a glance</h3>
+    <dl class="fakta"><div><dt>Type</dt><dd>Christian trivia game (card game)</dd></div><div><dt>Contents</dt><dd>70 cards with 280 questions and answers</dd></div><div><dt>Players</dt><dd>2–10 or more. You can also play alone with the app</dd></div><div><dt>Playing time</dt><dd>15–45 minutes</dd></div><div><dt>Age</dt><dd>From 14. Younger children can join in with adults</dd></div><div><dt>Language</dt><dd>Norwegian. Bible quotations are from Bibel 2011</dd></div><div><dt>Size</dt><dd>10 × 7.5 × 3 cm</dd></div><div><dt>Publisher</dt><dd>KHC Nordic / Kunnskapshuset Cognito AS, 2027</dd></div></dl>
     <p class="sek-cta"><a class="cta-2" href="#bestill">Pre-order – <span data-price>NOK 249</span> →</a></p>
   </div>
 </section>
@@ -799,6 +805,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <div class="fot-merke">
     <a class="brand" href="https://khcnordic.no/">KHC Nordic<small>Pocket Series</small></a>
     <p>Bible Quiz is the first game in the KHC Nordic Pocket Series – small games with big content.</p>
+    
   </div>
   <div>
     <h4>Contact</h4>
@@ -1987,6 +1994,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .thanks { max-width: 620px; margin: 0 auto; background: var(--parchment); border: 1px solid var(--line); border-radius: 16px; padding: 34px 26px; }
 .takk-sum { white-space: pre-line; margin: 0 0 8px; font-weight: 600; color: var(--green); }
 .takk-sum[hidden] { display: none; }
+.fakta-t { text-align: center; font-size: 24px; margin: 44px 0 14px; }
+.fakta { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+.fakta div { display: grid; grid-template-columns: 96px 1fr; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.45; }
+.fakta dt { font-weight: 700; color: var(--green); }
+.fakta dd { margin: 0; }
+@media (max-width: 820px) { .fakta { grid-template-columns: 1fr; } }
 @media (min-width: 821px) {
   .faq-grid { grid-template-columns: 1fr 1fr; }
   .faq-kol { display: grid; gap: 12px; align-content: start; }
