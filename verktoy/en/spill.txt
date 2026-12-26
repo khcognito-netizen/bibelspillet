@@ -3,7 +3,6 @@ content="Bibelquiz"> ==> content="Bible Quiz">
 <title>Bibelquiz – gratis poengtavle og spillmoduser</title> ==> <title>Bible Quiz – free scoreboard and game modes</title>
 Gratis nettapp til bibelspillet Bibelquiz: digital poengtavle med tidtaker og åtte spillmoduser – fra familie og nybegynner til lag, konfirmanter og ekspert. ==> Free web app for the Bible Quiz card game: a digital scoreboard with a timer and eight game modes – from family and beginner to teams, youth groups and expert.
 https://bibelspillet.no/spill/ ==> https://bibelspillet.no/en/play/
-content:" • tur" ==> content:" • turn"
 <small>KHC Nordic · Pocketserie</small>Bibelquiz</div> ==> <small>KHC Nordic · Pocket Series</small>Bible Quiz</div>
 type="button">Regler</button> ==> type="button">Rules</button>
 type="button">Storskjerm</button> ==> type="button">Big screen</button>
@@ -37,7 +36,7 @@ Kveldens kåringer ==> Tonight's awards
 Omgrilling for de som står likt ==> Tie-break for those with equal scores
 Omkamp med samme oppsett ==> Rematch with the same setup
 >Velg ny modus</button> ==> >Choose a new mode</button>
-Kortene finner du i esken · <a href="https://bibelspillet.no">bibelspillet.no</a> · <a href="https://bibelspillet.no/#bestill">Bestill flere spill</a> ==> The cards are in the box · <a href="/en/">bibelspillet.no/en</a> · <a href="/en/#bestill">Order more games</a>
+<a href="https://bibelspillet.no">bibelspillet.no</a> · <a href="https://bibelspillet.no/#bestill">Bestill flere spill</a> ==> <a href="/en/">bibelspillet.no/en</a> · <a href="/en/#bestill">Order more games</a>
 ["Lett","Medium","Litt vanskelig","Vanskelig"] ==> ["Easy","Medium","Fairly hard","Hard"]
 name:"Familie",who:"For alle aldre rundt kjøkkenbordet. Alle riktige svar gir 1 poeng, og barn kan få ekstra tid." ==> name:"Family",who:"For all ages around the kitchen table. Every correct answer gives 1 point, and children can get extra time."
 name:"Nybegynner",who:"Bare det første – og letteste – spørsmålet på hvert kort. Perfekt for barn og dem som er nye i Bibelen." ==> name:"Beginner",who:"Only the first – and easiest – question on each card. Perfect for children and anyone new to the Bible."
@@ -114,7 +113,7 @@ Trykk ✓ når svaret er riktig, og «Feil/pass» når det er feil eller spiller
 <b>👑 Titler:</b> Poengene gir titler underveis: Gjeter, Fisker, Skriftlærd, Profet og Apostel. ==> <b>👑 Titles:</b> Your points earn you titles along the way: Shepherd, Fisherman, Scribe, Prophet and Apostle.
 <h3>Stjel poenget</h3><p>Når stjeling er på, kan neste spiller eller lag stjele ett poeng etter hver tur: velg ett av spørsmålene den forrige ikke fikk til, og svar på det. Riktig svar gir 1 poeng.</p><h3>Kortene</h3><p>Ta alltid det øverste kortet i bunken. Brukte kort legges i en egen bunke. Appen teller hvor mange kort dere har spilt.</p> ==> <h3>Steal the point</h3><p>When stealing is on, the next player or team can steal one point after each turn: choose one of the questions the previous player got wrong, and answer it. A correct answer gives 1 point.</p><h3>The cards</h3><p>Always take the top card from the pile. Put used cards in a separate pile. The app counts how many cards you have played.</p>
 >Lukk</button> ==> >Close</button>
-Ta neste kort fra bunken · kort '+(S.cards+1)+(totalCards()?' av '+ ==> Take the next card from the pile · card '+(S.cards+1)+(totalCards()?' of '+
+Ta neste kort fra bunken · kort '+(S.cards+1)+(totalCards()?' av '+ ==> Take the next card · card '+(S.cards+1)+(totalCards()?' of '+
 effCards()+" kort – flest poeng vinner" ==> effCards()+" cards – most points wins"
 "Sammen mot esken: "+coopTarget()+" poeng på "+S.cfg.cards+" kort":"Flest riktige vinner" ==> "Together against the box: "+coopTarget()+" points in "+S.cfg.cards+" cards":"Most correct answers wins"
 {t:"🎲 Dobbel poeng!",d:"Alt som klares på dette kortet, teller dobbelt."} ==> {t:"🎲 Double points!",d:"Everything you get right on this card counts double."}
@@ -128,7 +127,7 @@ effCards()+" kort – flest poeng vinner" ==> effCards()+" cards – most points
 "Målet er nådd!":"Mangler "+(tg-ts)+" poeng · "+cl+" kort igjen" ==> "Target reached!":(tg-ts)+" points to go · "+cl+" cards left"
 "Målet er nådd!":"Mangler "+(tg-ts)+" · "+(totalCards()-S.cards)+" kort igjen" ==> "Target reached!":(tg-ts)+" to go · "+(totalCards()-S.cards)+" cards left"
 S.cfg.type==="goal"?"Første til "+S.cfg.goal+" poeng":"Bibelquiz" ==> S.cfg.type==="goal"?"First to "+S.cfg.goal+" points":"Bible Quiz"
-h.ok+" riktige av "+h.ask+" – "+h.pts+" poeng</li>" ==> h.ok+" correct out of "+h.ask+" – "+h.pts+(h.pts===1?" point</li>":" points</li>")
+h.ok+(h.ok===1?" riktig av ":" riktige av ")+h.ask+" – "+h.pts+" poeng</li>" ==> h.ok+" correct out of "+h.ask+" – "+h.pts+(h.pts===1?" point</li>":" points</li>")
 " stjal "+h.steal.n ==> " stole "+h.steal.n
 h.pts+" poeng (" ==> h.pts+(h.pts===1?" point (":" points (")
 "Neste lag":"Neste spiller" ==> "Next team":"Next player"
@@ -156,7 +155,7 @@ S.cfg.cards>=70?"Maraton":"Halvmaraton" ==> S.cfg.cards>=70?"Marathon":"Half mar
 "Omgrilling":"Neste i grillen" ==> "Tie-break":"Next in the hot seat"
 "I grillen nå!":"Ferdig grillet" ==> "In the hot seat now!":"Finished"
 textContent="av "+gmax() ==> textContent="of "+gmax()
-p.name+" fikk "+G.ok+" riktige av "+G.ask+" – "+G.pts+" poeng" ==> p.name+" got "+G.ok+" correct out of "+G.ask+" – "+G.pts+(G.pts===1?" point":" points")
+p.name+" fikk "+G.ok+(G.ok===1?" riktig av ":" riktige av ")+G.ask+" – "+G.pts+" poeng" ==> p.name+" got "+G.ok+" correct out of "+G.ask+" – "+G.pts+(G.pts===1?" point":" points")
 "Se resultatet":"Neste i grillen: " ==> "See the result":"Next in the hot seat: "
 "Vant omgrillingen med "+best+" poeng" ==> "Won the tie-break with "+best+" points"
 "Tiden er ute!" ==> "Time's up!"
@@ -170,7 +169,7 @@ distName()+" fullført · "+S.cards+" kort spilt":"Grillen · "+S.players.length
 "Du tangerte rekorden din på "+old+" poeng" ==> "You equalled your record of "+old+" points"
 "Rekorden din er "+old+" poeng – "+(old-w.score)+" poeng unna" ==> "Your record is "+old+" points – you were "+(old-w.score)+" short"
 w.name+" fullførte "+distName().toLowerCase()+"!":w.name+" er ferdig grillet!" ==> w.name+" finished the "+distName().toLowerCase()+"!":w.name+" survived the hot seat!"
-w.score+" av "+max+" mulige poeng ("+Math.round(w.score/max*100)+" %)":w.score+" poeng")+" · "+S.cards+" kort":S.grill.ok+" riktige av "+S.grill.ask+" spørsmål · "+w.score+" poeng" ==> w.score+" of "+max+" possible points ("+Math.round(w.score/max*100)+"%)":w.score+" points")+" · "+S.cards+" cards":S.grill.ok+" correct out of "+S.grill.ask+" questions · "+w.score+" points"
+w.score+" av "+max+" mulige poeng ("+Math.round(w.score/max*100)+" %)":w.score+" poeng")+" · "+S.cards+" kort":S.grill.ok+(S.grill.ok===1?" riktig av ":" riktige av ")+S.grill.ask+" spørsmål · "+w.score+" poeng" ==> w.score+" of "+max+" possible points ("+Math.round(w.score/max*100)+"%)":w.score+" points")+" · "+S.cards+" cards":S.grill.ok+" correct out of "+S.grill.ask+" questions · "+w.score+" points"
 "Prøv igjen og slå rekorden" ==> "Try again and beat the record"
 ⏱ Mellomtid etter '+S.cards+' kort: '+me+' poeng</b> ==> ⏱ Split after '+S.cards+' cards: '+me+' points</b>
 Rekordløpet ditt hadde '+g[S.cards-1]+' poeng her ==> Your record run had '+g[S.cards-1]+' points here
@@ -228,10 +227,8 @@ Koden har fire siffer. ==> The code has four digits.
 "Trykk og hold på lenken for å kopiere den." ==> "Press and hold the link to copy it."
 title:"Bibelquiz",text:"Følg Bibelquiz-spillet vårt (kode "+con+"):" ==> title:"Bible Quiz",text:"Follow our Bible Quiz game (code "+con+"):"
 textContent="Tilbake" ==> textContent="Back"
-"📺 Tilkoblet":"📲 Delt"):"📺 Vis og del" ==> "📺 Connected":"📲 Shared"):"📺 Show and share"
 "📺 Storskjerm tilkoblet ✓":"📲 Spillet er delt ✓" ==> "📺 Big screen connected ✓":"📲 The game is shared ✓"
 textContent="Avslutt" ==> textContent="Quit"
-"Trykk igjen for å avslutte" ==> "Tap again to quit"
 "Fikk ikke kontakt med tjenesten. Sjekk internett." ==> "Could not reach the service. Check your internet connection."
 "Fant ingen ledig kode. Last inn siden på nytt." ==> "Could not find a free code. Please reload the page."
 "Nettleseren støtter ikke testmodus." ==> "Your browser does not support test mode."
@@ -256,7 +253,7 @@ Noe gikk galt</div> ==> Something went wrong</div>
 Lager kode …</div> ==> Creating a code …</div>
 <div class="big">Tilkoblet</div><p>Velg modus og legg inn lag på mobilen. Storskjermen følger med automatisk. ==> <div class="big">Connected</div><p>Choose a mode and add teams on the phone. The big screen follows automatically.
 Koble til med koden ==> Connect with the code
-Åpne Bibelquiz på mobilen og trykk <b>📺 Storskjerm</b></li><li>Skriv inn koden – så styrer du alt fra mobilen ==> Open Bible Quiz (bibelspillet.no/en/play) on your phone and tap <b>📺 Show and share</b></li><li>Enter the code – then you control everything from your phone
+Åpne Bibelquiz på mobilen og trykk <b>📺 Storskjerm og deling</b></li><li>Skriv inn koden – så styrer du alt fra mobilen ==> Open Bible Quiz (bibelspillet.no/en/play) on your phone and tap <b>📺 Big screen and sharing</b></li><li>Enter the code – then you control everything from your phone
 Dobbeltklikk for fullskjerm ==> Double-click for full screen
 bibelspillet.no/tv · kode ' ==> bibelspillet.no/en/tv · code '
 Mistet kontakt med nettet – prøver igjen … ==> Lost the internet connection – trying again …
@@ -270,3 +267,11 @@ Venter på spillmesteren</div><p>Du følger spillet med kode '+esc(TV.code)+'. S
 "Bibelquiz – storskjerm" ==> "Bible Quiz – big screen"
 "Nå er det lagets tur":"Nå er det din tur" ==> "Now it's the team's turn":"Now it's your turn"
 aria-label="Lukk" ==> aria-label="Close"
+"📺 Vis ✓":"📲 Delt ✓"):"📺 Vis" ==> "📺 Show ✓":"📲 Shared ✓"):"📺 Show"
+"Avslutte?" ==> "Quit?"
+"Trykk på klokka for pause":"Trykk på klokka for å fortsette" ==> "Tap the clock to pause":"Tap the clock to continue"
+"Storskjerm og deling") ==> "Big screen and sharing")
+Svarte spilleren akkurat idet tiden gikk ut? Trykk «Angre», så får dere 10 sekunder til. ==> Did the player answer just as time ran out? Tap “Undo” to get 10 more seconds.
+type="button">Fjern alle</button> ==> type="button">Remove all</button>
+"Legg til en spiller først":S.cfg.teams?"Legg til minst to lag først":"Legg til minst to spillere først"):g?"Skriv poengsummen først":"Start spillet" ==> "Add a player first":S.cfg.teams?"Add at least two teams first":"Add at least two players first"):g?"Enter the score first":"Start the game"
+aria-label="Riktig svar" ==> aria-label="Correct answer"
