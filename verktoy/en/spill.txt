@@ -269,3 +269,4 @@ Venter på spillmesteren</div><p>Du følger spillet med kode '+esc(TV.code)+'. S
 "Bibelquiz – følg spillet" ==> "Bible Quiz – follow the game"
 "Bibelquiz – storskjerm" ==> "Bible Quiz – big screen"
 "Nå er det lagets tur":"Nå er det din tur" ==> "Now it's the team's turn":"Now it's your turn"
+aria-label="Lukk" ==> aria-label="Close"

@@ -63,9 +63,7 @@ Inne i lokket finner du en gratis nettapp med digital poengtavle, så dere slipp
 <li>Familie</li><li>Nybegynner</li><li>Klassisk</li><li>Samarbeid</li><li>Lag og konfirmanter</li><li>Grillen</li><li>Maraton</li><li>Ekspert</li> ==> <li>Family</li><li>Beginner</li><li>Classic</li><li>Co-op</li><li>Teams and youth groups</li><li>Hot Seat</li><li>Marathon</li><li>Expert</li>
 <a class="btn small btn-outline" href="/spill/">Se appen</a> ==> <a class="btn small btn-outline" href="/en/play/">See the app</a>
 Gi Bibelquiz i gave ==> Give Bible Quiz as a gift
-Gi Bibelquiz i julegave ==> Give Bible Quiz for Christmas
 Til dåp, konfirmasjon, bursdag – eller bare fordi. Du får et gavekort å skrive ut og gi bort med en gang, eller vi pakker inn og sender spillet rett til mottakeren når det kommer i februar. ==> For a baptism, a confirmation, a birthday – or just because. You get a gift card to print and give right away, or we wrap the game and send it straight to the recipient when it arrives in February.
-Spillet kommer i februar, men gaven kan du gi til jul. Du får et gavekort å skrive ut og legge under treet – eller vi pakker inn og sender spillet rett til mottakeren. ==> The game arrives in February, but you can still give it for Christmas. You get a gift card to print and put under the tree – or we wrap the game and send it straight to the recipient.
 <b>Bestill</b> spillet som vanlig ==> <b>Order</b> the game as usual
 <b>Skriv ut</b> gavekortet du får etter bestillingen ==> <b>Print</b> the gift card you get after ordering
 <b>Spillet kommer</b> i posten i starten av februar ==> <b>The game arrives</b> by post in early February
@@ -89,7 +87,7 @@ Forhåndsbestill Bibelquiz</h2> ==> Pre-order Bible Quiz</h2>
 Fyll ut skjemaet, så bekrefter vi bestillingen på e-post så snart vi har sett den. ==> Fill in the form, and we will confirm your order by email as soon as we have seen it. The cards are in Norwegian, and we deliver to addresses in Norway.
 value="Ny forhåndsbestilling – Bibelquiz"> ==> value="Ny forhåndsbestilling – Bibelquiz (engelsk side)">\n      <input type="hidden" name="sprak" value="Engelsk">
 Hvor mange spill?</label> ==> How many games?</label>
-<label>Hvem bestiller?</label> ==> <label>Who is ordering?</label>
+<label id="kundetype-label">Hvem bestiller?</label> ==> <label id="kundetype-label">Who is ordering?</label>
 checked> Privatperson</label> ==> checked> Private individual</label>
 value="Menighet"> Menighet</label> ==> value="Menighet"> Church</label>
 value="Firma/organisasjon"> Firma/organisasjon</label> ==> value="Firma/organisasjon"> Company/organisation</label>
@@ -124,10 +122,10 @@ Mottakerens adresse</label> ==> Recipient's address (Norway)</label>
 <div><b>Bibelquiz</b> ==> <div><b>Bible Quiz</b>
 Jeg har lest og godtar <a href="#salgsbetingelser">salgsbetingelsene</a>, inkludert <a href="#angrerett">angrerett</a>, og <a href="#personvern">personvernerklæringen</a>. ==> I have read and accept the <a href="#salgsbetingelser">terms of sale</a>, including the <a href="#angrerett">right to cancel</a>, and the <a href="#personvern">privacy policy</a>.
 style="width:100%">Forhåndsbestill</button> ==> style="width:100%">Pre-order</button>
-Du betaler ingenting nå. Fakturaen kommer i esken.<br>Spørsmål? Skriv til ==> You pay nothing now. The invoice comes in the box.<br>Questions? Write to
+Du betaler ingenting nå. <span id="faktura-note">Fakturaen kommer i esken.</span><br>Spørsmål? Skriv til ==> You pay nothing now. <span id="faktura-note">The invoice comes in the box.</span><br>Questions? Write to
 Ikke klar ennå? Få beskjed når spillet kommer ==> Not ready yet? Get notified when the game arrives
 Takk for bestillingen!</h3> ==> Thank you for your order!</h3>
-Vi har mottatt forhåndsbestillingen din og bekrefter den på e-post så snart vi har sett den. Spillet sendes i starten av februar 2027, og fakturaen ligger i esken. Skal det gis i gave? <a href="/gavekort/" target="_blank" rel="noopener">Skriv ut gavekortet ditt her</a>. ==> We have received your pre-order and will confirm it by email as soon as we have seen it. The game ships in early February 2027, and the invoice comes in the box. Is it a gift? <a href="/en/gift-card/" target="_blank" rel="noopener">Print your gift card here</a>.
+Vi har mottatt forhåndsbestillingen din og bekrefter den på e-post så snart vi har sett den. Spillet sendes i starten av februar 2027. <span id="takk-faktura">Fakturaen kommer i esken.</span> Skal det gis i gave? <a href="/gavekort/" target="_blank" rel="noopener">Skriv ut gavekortet ditt her</a>. ==> We have received your pre-order and will confirm it by email as soon as we have seen it. The game ships in early February 2027. <span id="takk-faktura">The invoice comes in the box.</span> Is it a gift? <a href="/en/gift-card/" target="_blank" rel="noopener">Print your gift card here</a>.
 Meld interesse – helt uforpliktende ==> Register your interest – no strings attached
 Ikke klar til å bestille ennå? Legg igjen navn og e-post, så får du beskjed først når Bibelquiz er klar. Passer også for menigheter, leirer og grupper som vil reservere flere spill. ==> Not ready to order yet? Leave your name and email, and you will be the first to know when Bible Quiz is ready. Also suitable for churches, camps and groups that want to reserve several games.
 value="Ny interessemelding – Bibelquiz"> ==> value="Ny interessemelding – Bibelquiz (engelsk side)">\n      <input type="hidden" name="sprak" value="Engelsk">
@@ -165,8 +163,7 @@ Ja. Kjøper du 3–9 spill, koster de 225 kr per stk. Kjøper du 10 eller flere,
 Kan menigheter og firmaer få faktura med org.nr.? ==> Can churches and companies be invoiced with an organisation number?
 Ja. Velg «Menighet» eller «Firma/organisasjon» i bestillingsskjemaet, og fyll inn organisasjonsnummer og eventuell fakturareferanse. Dere velger selv om fakturaen skal ligge i esken, sendes som EHF eller på e-post. ==> Yes. Choose “Church” or “Company/organisation” in the order form, and enter your Norwegian organisation number and an invoice reference if you have one. You can choose to have the invoice in the box, as EHF (Norwegian e-invoice) or by email.
 Kan jeg gi Bibelquiz i gave? ==> Can I give Bible Quiz as a gift?
-Kan jeg gi Bibelquiz i julegave? ==> Can I give Bible Quiz as a Christmas present?
-Ja. Bestill spillet som vanlig og kryss av for «Dette er en gave» i skjemaet. Du kan velge om spillet skal sendes til deg, eller om vi skal pakke det inn og sende det rett til mottakeren. Når bestillingen er sendt, får du en lenke til et gavekort du kan skrive ut og gi bort til jul. Spillet kommer i posten i starten av februar. ==> Yes. Order the game as usual and tick “This is a gift” in the form. You can choose to have the game sent to you, or have us wrap it and send it straight to the recipient. Once you have sent the order, you get a gift card to print and give away. The game arrives by post in early February.
+Ja. Bestill spillet som vanlig og kryss av for «Dette er en gave» i skjemaet. Du kan velge om spillet skal sendes til deg, eller om vi skal pakke det inn og sende det rett til mottakeren. Når bestillingen er sendt, får du en lenke til et gavekort du kan skrive ut og gi bort med en gang. Spillet kommer i posten i starten av februar. ==> Yes. Order the game as usual and tick “This is a gift” in the form. You can choose to have the game sent to you, or have us wrap it and send it straight to the recipient. Once you have sent the order, you get a gift card to print and give away. The game arrives by post in early February.
 Hvordan kontakter jeg dere? ==> How do I contact you?
 Send en e-post til post@bibelspillet.no. ==> Send an email to post@bibelspillet.no.
 Send en e-post til <a ==> Send an email to <a
@@ -233,7 +230,7 @@ Forhåndsbestill – 249 kr</a> ==> Pre-order – NOK 249</a>
 type="button">Prøv igjen</button> ==> type="button">Try again</button>
 'Navn på menighet' : 'Navn på firma/organisasjon' ==> 'Name of church' : 'Name of company/organisation'
 fetch('teller.json?' ==> fetch('/teller.json?'
-'<b>'+t.bestillinger+' av '+t.grense+'</b> bestillinger med gratis frakt' : 'Alle '+t.grense+' bestillingene med gratis frakt er tatt.' ==> '<b>'+t.bestillinger+' of '+t.grense+'</b> orders with free shipping taken' : 'All '+t.grense+' orders with free shipping have been taken.'
+'<b>'+t.bestillinger+' av '+t.grense+'</b> plasser med gratis frakt er tatt' : 'Alle '+t.grense+' bestillingene med gratis frakt er tatt.' ==> '<b>'+t.bestillinger+' of '+t.grense+'</b> free shipping spots taken' : 'All '+t.grense+' orders with free shipping have been taken.'
 src="postnr.js" ==> src="/postnr.js"
 src="eske.webp" ==> src="/eske.webp"
 src="foto-kort.webp" ==> src="/foto-kort.webp"
@@ -262,3 +259,8 @@ endre.textContent = 'endre' ==> endre.textContent = 'change'
 Vi har fylt inn opplysningene fra forrige bestilling på denne enheten.  ==> We have filled in the details from your last order on this device. 
 Ikke deg? Tøm feltene ==> Not you? Clear the fields
 <details><summary>Hvor mange kan spille? ==> <details><summary>What language are the cards in?</summary><p>The cards are in Norwegian. The app and this website are available in English.</p></details>\n    <details><summary>How many can play?
+aria-label="Velg 1–2 esker" ==> aria-label="Choose 1–2 boxes"
+aria-label="Velg 3–9 esker" ==> aria-label="Choose 3–9 boxes"
+aria-label="Velg 10 esker eller flere" ==> aria-label="Choose 10 boxes or more"
+'Fakturaen sendes som EHF.' : v === 'E-post' ? 'Fakturaen kommer på e-post.' : 'Fakturaen kommer i esken.' ==> 'The invoice is sent as EHF.' : v === 'E-post' ? 'The invoice comes by email.' : 'The invoice comes in the box.'
+Tilbake til skjemaet ==> Back to the form

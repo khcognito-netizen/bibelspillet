@@ -18,3 +18,4 @@ Spillet er bestilt og kommer i posten i starten av februar 2027 ==> The game has
 <div class="url">bibelspillet.no</div> ==> <div class="url">bibelspillet.no/en</div>
 input[aria-label="Fra"] ==> input[aria-label="From"]
 input[aria-label="Til"] ==> input[aria-label="To"]
+Vi bekrefter bestillingen på e-post så snart vi har sett den. ==> We will confirm your order by email as soon as we have seen it.

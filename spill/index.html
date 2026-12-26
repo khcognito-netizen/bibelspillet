@@ -25,6 +25,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
 .brand small{display:block;font-family:system-ui,sans-serif;font-size:.62rem;letter-spacing:.16em;color:var(--mut);font-weight:700;text-transform:uppercase;margin-bottom:3px}
 .hbtns{display:flex;gap:6px}
 .iconbtn{border:0;background:transparent;color:var(--g);font-size:.88rem;font-weight:700;padding:8px 10px;cursor:pointer;border-radius:10px}
+.iconbtn{min-height:42px;display:inline-flex;align-items:center}
 .iconbtn.arm{background:#f4dcdc;color:var(--red)}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(60,40,10,.05);margin-bottom:14px}
 h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.35rem;margin:0 0 10px;color:var(--g)}
@@ -48,8 +49,8 @@ input:focus{outline:2px solid var(--g);outline-offset:1px}
 .plist li:last-child{border-bottom:0}
 .dot{width:14px;height:14px;border-radius:50%;flex:0 0 14px}
 .plist .name{flex:1;font-weight:600}
-.x{border:0;background:#f4dcdc;color:var(--red);border-radius:8px;width:32px;height:32px;font-size:1.1rem;cursor:pointer}
-.kid{border:1px solid #d9cfb8;background:#fff;border-radius:999px;padding:5px 10px;font-size:.78rem;cursor:pointer;color:var(--mut)}
+.x{border:0;background:#f4dcdc;color:var(--red);border-radius:10px;width:40px;height:40px;font-size:1.1rem;cursor:pointer}
+.kid{border:1px solid #d9cfb8;background:#fff;border-radius:999px;padding:5px 12px;min-height:40px;font-size:.82rem;cursor:pointer;color:var(--mut)}
 .kid.on{background:var(--gold);border-color:var(--gold);color:#fff}
 .hint{font-size:.82rem;color:var(--mut);margin-top:8px;line-height:1.4}
 /* moduser */
@@ -149,6 +150,9 @@ input:focus{outline:2px solid var(--g);outline-offset:1px}
 /* regler */
 .modal{position:fixed;inset:0;background:rgba(30,40,30,.45);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .sheet{background:var(--paper);width:100%;max-width:540px;max-height:86vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+.sheetwrap{position:relative;width:100%;max-width:540px}
+.sheetx{position:absolute;top:10px;right:12px;z-index:1;width:42px;height:42px;border:0;border-radius:50%;background:var(--soft);color:var(--g);font-size:1.5rem;line-height:1;cursor:pointer}
+.sheet h2:first-child{padding-right:48px}
 .sheet h3{font-family:"Cormorant Garamond",Georgia,serif;color:var(--g);font-size:1.25rem;margin:16px 0 4px}
 .sheet p,.sheet li{font-size:.92rem;line-height:1.5}
 /* storskjerm */
@@ -374,7 +378,7 @@ body.watch .tvoff{font-size:.8rem;top:8px;padding:6px 12px}
 </div>
 <div class="confetti" id="confetti"></div>
 <div id="tv" class="hidden"></div>
-<div class="modal hidden" id="rules"><div class="sheet" id="rulesBody"></div></div>
+<div class="modal hidden" id="rules"><div class="sheetwrap"><button class="sheetx" id="rulesX" type="button" aria-label="Lukk">×</button><div class="sheet" id="rulesBody"></div></div></div>
 
 <script>
 (function(){
@@ -403,7 +407,7 @@ function sum(a){return a.reduce(function(t,x){return t+x},0)}
 function P(k){return S.cfg.rule==="lik"?1:(k===0?1:2)}
 var curView="modes";
 function show(id){["modes","setup","game","winner"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)});
- $("btnMenu").classList.toggle("hidden",id!=="game");$("btnLang").classList.toggle("hidden",id==="game");$("btnTv").classList.toggle("hidden",id!=="game");$("setupTv").classList.toggle("hidden",id!=="setup");curView=id;sendTv();
+ $("btnMenu").classList.toggle("hidden",id!=="game");$("btnLang").classList.toggle("hidden",id==="game");$("btnTv").classList.toggle("hidden",id!=="game");$("setupTv").classList.toggle("hidden",id!=="setup");curView=id;sendTv();if(id==="game")wake();
  if(id!=="game")document.body.classList.remove("tv");if(id==="winner")setTimeout(renderAwards,0);window.scrollTo(0,0)}
 function unit(){return S.cfg.teams?"lag":"spillere"}
 
@@ -426,6 +430,7 @@ function renderPlayers(){
  var n=S.players.length,m=minP();
  $("pHint").textContent=n<m?(m===1?"Legg til minst én spiller.":"Legg til minst to "+unit()+"."):n===1?(S.cfg.teams?"1 lag klart. ":"1 spiller klar – spill alene og sett en rekord, eller legg til flere. "):n+" "+unit()+" klare. Rekkefølgen her er turrekkefølgen. Trykk på prikken for å velge figur."+(S.cfg.kid?" Trykk «Barn» for å gi 15 sekunder ekstra.":"");
  $("start").disabled=n<m||(S.cfg.type==="goal"&&!(S.cfg.goal>0));if(S.cfg.rule)renderCfg();sendTv()}
+$("pName").addEventListener("input",function(){if(this.value.trim()&&S.players.length+1>=minP()&&!(S.cfg.type==="goal"&&!(S.cfg.goal>0)))$("start").disabled=false;else if(!this.value.trim())renderPlayers()});
 function addPlayer(){var n=$("pName").value.trim();if(!n)return;if(S.players.length>=8){$("pHint").textContent="Maks 8.";return}
  S.players.push({name:n,color:COLORS[S.players.length%COLORS.length],score:0,kid:false});$("pName").value="";$("pName").focus();renderPlayers()}
 $("pAdd").onclick=addPlayer;
@@ -488,6 +493,8 @@ var RULES='<h2 style="margin-top:0">Slik spiller dere Bibelquiz</h2><p>Hvert kor
  Object.keys(MODES).map(function(k){var m=MODES[k];return '<h3>'+m.ico+' '+m.name+'</h3><p>'+esc(m.who)+'</p>'}).join("")+
  '<h3>Satsing</h3><p>Når satsing er på, tipper spilleren før kortet leses hvor mange av de fire spørsmålene hen klarer. Klarer hen minst så mange, gir det like mange bonuspoeng. Klarer hen færre, trekkes 1 poeng fra turen. «Ingen» er alltid trygt.</p><h3>Ekstra moro</h3><p>Slås av og på på oppsettsiden.</p><p><b>🪨 Davids slynge:</b> Den som ligger sist, kan én gang per spill lade slyngen før turen. Klarer hen alle spørsmålene på kortet, stjeler hen 3 poeng fra lederen (2 i Nybegynner).</p><p><b>🎲 Overraskelser:</b> Omtrent hver tredje tur dukker det opp en overraskelse: dobbel poeng, halv tid, ekstra tid, manna fra himmelen (+2) eller barmhjertighet (den som ligger sist, får 1 poeng).</p><p><b>⚡ Lynbonus:</b> Riktig svar innen 7 sekunder etter forrige trykk gir +1.</p><p><b>👑 Titler:</b> Poengene gir titler underveis: Gjeter, Fisker, Skriftlærd, Profet og Apostel.</p><h3>Stjel poenget</h3><p>Når stjeling er på, kan neste spiller eller lag stjele ett poeng etter hver tur: velg ett av spørsmålene den forrige ikke fikk til, og svar på det. Riktig svar gir 1 poeng.</p><h3>Kortene</h3><p>Ta alltid det øverste kortet i bunken. Brukte kort legges i en egen bunke. Appen teller hvor mange kort dere har spilt.</p><button class="btn block" id="rulesClose" type="button" style="margin-top:16px">Lukk</button>';
 $("btnRules").onclick=function(){$("rulesBody").innerHTML=RULES;$("rules").classList.remove("hidden")};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("rules").classList.add("hidden")});
+$("rulesX").onclick=function(){$("rules").classList.add("hidden")};
 $("rules").addEventListener("click",function(e){if(e.target.id==="rules"||e.target.id==="rulesClose")$("rules").classList.add("hidden")});
 
 /* ---------- felles spill ---------- */
@@ -496,7 +503,7 @@ function renderCardNo(){$("cardNo").innerHTML='Ta neste kort fra bunken · kort 
 function start(){S.players.forEach(function(p){p.score=0});S.turn=0;S.cur=[];S.phase="ready";S.history=[];S.running=true;S.cards=0;S.used=[];S.stolen=[];S.tLeft=null;S.bet=0;S.split=[];S.ev=null;S.sling=false;S.lyn=[];S.players.forEach(function(p){p.sl=false});S.ghost=S.players.length===1&&S.cfg.type==="marathon"?getRun(S.players[0].name):null;
  if(S.cfg.type==="grill"){S.grill={i:0,ok:0,ask:0,pts:0,ans:[],res:S.players.map(function(){return null}),tie:null}}
  drawCard();enterGame()}
-$("start").onclick=start;
+$("start").onclick=function(){if($("pName").value.trim())addPlayer();if(S.players.length>=minP())start()};
 function enterGame(){show("game");var g=S.cfg.type==="grill";$("normal").classList.toggle("hidden",g);$("grill").classList.toggle("hidden",!g);
  $("goalTxt").textContent=S.cfg.type==="goal"?"Første til "+S.cfg.goal+" poeng vinner":S.cfg.type==="marathon"?distName()+" · "+effCards()+" kort – flest poeng vinner":S.cfg.type==="coop"?"Sammen mot esken: "+coopTarget()+" poeng på "+S.cfg.cards+" kort":"Flest riktige vinner";
  if(g){tTotal=S.cfg.gtime;tLeft=S.tLeft!=null?S.tLeft:tTotal;renderGrill()}else{tTotal=turnTime();tLeft=S.tLeft!=null?S.tLeft:tTotal;renderGame()}
@@ -738,7 +745,7 @@ function tvMenu(){if(document.body.classList.contains("tv")){document.body.class
   $("shShare").onclick=function(){var d={title:"Bibelquiz",text:"Følg Bibelquiz-spillet vårt (kode "+con+"):",url:link};try{if(navigator.share)navigator.share(d).catch(function(){});else $("shCopy").click()}catch(e){$("shCopy").click()}}}
  $("tvBig").onclick=function(){$("rules").classList.add("hidden");if(curView==="game"){document.body.classList.add("tv");$("btnTv").textContent="Tilbake"}}}
 function tvBtnTxt(){var on=!!Relay.code,tv=Relay.kind==="tv";$("btnTv").textContent=on?(tv?"📺 Tilkoblet":"📲 Delt"):"📺 Vis og del";$("btnTv").classList.toggle("on",on);$("setupTv").textContent=on?(tv?"📺 Storskjerm tilkoblet ✓":"📲 Spillet er delt ✓"):"📺 Storskjerm og deling"}
-var wl=null;function wake(){try{if(navigator.wakeLock&&Relay.code&&document.visibilityState==="visible")navigator.wakeLock.request("screen").then(function(l){wl=l}).catch(function(){})}catch(e){}}
+var wl=null;function wake(){try{if(navigator.wakeLock&&(Relay.code||curView==="game")&&!(wl&&!wl.released)&&document.visibilityState==="visible")navigator.wakeLock.request("screen").then(function(l){wl=l}).catch(function(){})}catch(e){}}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"){wake();sendTv(true)}});
 $("btnTv").onclick=tvMenu;$("followBtn").onclick=function(){location.hash="#se";location.reload()};$("setupTv").onclick=tvMenu;
 var armT=null;
