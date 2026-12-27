@@ -29,15 +29,11 @@ aria-label="Hovedmeny" ==> aria-label="Main menu"
 >Spørsmål</a> ==> >FAQ</a>
 >Om oss</a> ==> >About us</a>
 <h1>Bibelquiz</h1> ==> <h1>Bible Quiz</h1>
->Små kort. Store spørsmål.< ==> >Small cards. Big questions.<
 249 kr</strong><span>per stk · <b class="frakt-gratis">gratis frakt</b> for de 100 første ==> NOK 249</strong><span>each · <b class="frakt-gratis">free shipping</b> for the first 100 orders
 Forhåndsbestill nå<span class="kun-mob"> · <span data-price>249 kr</span></span> ==> Pre-order now<span class="kun-mob"> · <span data-price>NOK 249</span></span>
 Prøv 4 spørsmål først → ==> Try 4 questions first →
-Et bibelspill om tro, kunnskap og undring – i en eske som passer i lomma. 70 kort og 280 spørsmål fra hele Bibelen, med bibelreferanse på hvert svar. ==> A Bible game about faith, knowledge and wonder – in a box that fits in your pocket. 70 cards and 280 questions from the whole Bible, with a Bible reference for every answer.
-Du betaler ingenting nå – fakturaen ligger i esken</li> ==> You pay nothing now – the invoice comes in the box</li>
 14 dagers angrerett etter levering ==> 14-day right to cancel after delivery
 <li>Levering i starten av februar 2027</li> ==> <li>Delivery in early February 2027</li>\n        <li>The cards are in Norwegian, and we deliver to addresses in Norway</li>
-Menighet, leir eller storfamilie? Ned til <b>199 kr</b> per stk → ==> Church, camp or big family? From <b>NOK 199</b> each →
 Ikke klar til å bestille? Meld interesse helt uforpliktende → ==> Not ready to order? Register your interest, no strings attached →
 Bibelquiz – esken, 10 × 7,5 × 3 cm ==> Bible Quiz – the box, 10 × 7.5 × 3 cm
 10 × 7,5 × 3 cm ==> 10 × 7.5 × 3 cm
@@ -51,8 +47,6 @@ Bibelquiz-esken stikkes ned i en bukselomme ==> The Bible Quiz box being slipped
 Esken passer i lomma – ta den med overalt ==> The box fits in your pocket – take it anywhere
 <h3>Bibelreferanser</h3> ==> <h3>Bible references</h3>
 280 spørsmål på 70 kort, og hvert svar viser til hvor i Bibelen det står. Spillet blir en vei inn i teksten. ==> 280 questions on 70 cards, and every answer shows where to find it in the Bible. The game becomes a way into the text.
-<h3>For små og store</h3> ==> <h3>For young and old</h3>
-Det første spørsmålet på hvert kort er alltid det enkleste, så barn og voksne kan spille sammen. ==> The first question on every card is always the easiest, so children and adults can play together.
 <h3>Først i serien</h3> ==> <h3>First in the series</h3>
 Bibelquiz er første utgivelse i KHC Nordic Pocketserie – en ny serie med små spill med stort innhold. ==> Bible Quiz is the first release in the KHC Nordic Pocket Series – a new series of small games with big content.
 Forhåndsbestill – <span data-price>249 kr</span> → ==> Pre-order – <span data-price>NOK 249</span> →
@@ -96,7 +90,6 @@ Organisasjonsnummer</label> ==> Norwegian organisation number</label>
 placeholder="9 siffer" ==> placeholder="9 digits"
 Fakturareferanse <span class="opt">(valgfritt)</span> ==> Invoice reference <span class="opt">(optional)</span>
 F.eks. navn eller prosjekt ==> E.g. name or project
-E-post for faktura <span class="opt">(valgfritt)</span> ==> Email for invoice <span class="opt">(optional)</span>
 <label for="navn">Navn</label> ==> <label for="navn">Name</label>
 <label for="epost">E-post</label> ==> <label for="epost">Email</label>
 <label for="adresse">Leveringsadresse</label> ==> <label for="adresse">Delivery address (Norway)</label>
@@ -146,7 +139,6 @@ Bibelquiz kommer i salg i starten av februar 2027. Vi sender ut bestillingene i 
 Hvor mange kan spille? ==> How many can play?
 Så mange dere vil. Spill alene eller alle sammen mot esken i samarbeidsmodus, mot hverandre i klassisk spill, eller i 2–6 lag på leir, i menigheten eller i konfirmantgruppa. ==> As many as you like. Play alone or all together against the box in co-op mode, against each other in a classic game, or in 2–6 teams at camp, in church or in your confirmation group.
 Passer det for barn? ==> Is it suitable for children?
-Bibelquiz er i utgangspunktet merket 14+. Barn kan likevel fint være med når de spiller sammen med familien, eller i andre sammenhenger der en voksen er til stede og har ansvaret. Det første spørsmålet på hvert kort er alltid det enkleste, og appen har egne moduser for familie og nybegynnere, der barn kan få ekstra tid eller bare det letteste spørsmålet. ==> Bible Quiz is labelled 14+. Children are still welcome to join in when they play with their family, or in other settings where an adult is present and responsible. The first question on every card is always the easiest, and the app has separate modes for families and beginners, where children can get extra time or just the easiest question.
 Hvordan spiller man? ==> How do you play?
 Den som har tur, svarer på så mange av kortets fire spørsmål som mulig før tiden er ute. Spilleren til venstre leser opp spørsmålene, og svarene står på baksiden av kortet. Fullstendige regler ligger i esken og i appen. ==> On your turn, answer as many of the card's four questions as you can before time runs out. The player on your left reads the questions aloud, and the answers are on the back of the card. Full rules are in the box and in the app.
 Hva er appen i lokket? ==> What is the app in the lid?
@@ -264,6 +256,33 @@ aria-label="Velg 3–9 esker" ==> aria-label="Choose 3–9 boxes"
 aria-label="Velg 10 esker eller flere" ==> aria-label="Choose 10 boxes or more"
 'Fakturaen sendes som EHF.' : v === 'E-post' ? 'Fakturaen kommer på e-post.' : 'Fakturaen kommer i esken.' ==> 'The invoice is sent as EHF.' : v === 'E-post' ? 'The invoice comes by email.' : 'The invoice comes in the box.'
 Tilbake til skjemaet ==> Back to the form
-<h3 class="fakta-t">Kort om spillet</h3>\n    <dl class="fakta"><div><dt>Type</dt><dd>Kristent spørrespill (kortspill)</dd></div><div><dt>Innhold</dt><dd>70 kort med 280 spørsmål og svar</dd></div><div><dt>Spillere</dt><dd>2–10 eller flere. Du kan også spille alene med appen</dd></div><div><dt>Spilletid</dt><dd>15–45 minutter</dd></div><div><dt>Alder</dt><dd>Fra 14 år. Yngre kan være med sammen med voksne</dd></div><div><dt>Språk</dt><dd>Norsk bokmål. Bibelsitatene er fra Bibel 2011</dd></div><div><dt>Størrelse</dt><dd>10 × 7,5 × 3 cm</dd></div><div><dt>Utgiver</dt><dd>KHC Nordic / Kunnskapshuset Cognito AS, 2027</dd></div></dl> ==> <h3 class="fakta-t">The game at a glance</h3>\n    <dl class="fakta"><div><dt>Type</dt><dd>Christian trivia game (card game)</dd></div><div><dt>Contents</dt><dd>70 cards with 280 questions and answers</dd></div><div><dt>Players</dt><dd>2–10 or more. You can also play alone with the app</dd></div><div><dt>Playing time</dt><dd>15–45 minutes</dd></div><div><dt>Age</dt><dd>From 14. Younger children can join in with adults</dd></div><div><dt>Language</dt><dd>Norwegian. Bible quotations are from Bibel 2011</dd></div><div><dt>Size</dt><dd>10 × 7.5 × 3 cm</dd></div><div><dt>Publisher</dt><dd>KHC Nordic / Kunnskapshuset Cognito AS, 2027</dd></div></dl>
 "additionalProperty": [{"@type": "PropertyValue", "name": "Antall spillere", "value": "2–10+"}, {"@type": "PropertyValue", "name": "Spilletid", "value": "15–45 minutter"}, {"@type": "PropertyValue", "name": "Antall kort", "value": "70"}, {"@type": "PropertyValue", "name": "Antall spørsmål", "value": "280"}, {"@type": "PropertyValue", "name": "Bibeloversettelse", "value": "Bibel 2011"}] ==> "additionalProperty": [{"@type": "PropertyValue", "name": "Number of players", "value": "2–10+"}, {"@type": "PropertyValue", "name": "Playing time", "value": "15–45 minutes"}, {"@type": "PropertyValue", "name": "Number of cards", "value": "70"}, {"@type": "PropertyValue", "name": "Number of questions", "value": "280"}, {"@type": "PropertyValue", "name": "Bible translation", "value": "Bibel 2011 (Norwegian)"}]
 "size": "10 × 7,5 × 3 cm" ==> "size": "10 × 7.5 × 3 cm"
+Kortspill med 280 spørsmål fra hele Bibelen ==> A card game with 280 questions from the whole Bible
+Små kort. Store spørsmål. Fire spørsmål på hvert kort og bibelreferanse på hvert svar – i en eske som passer i lomma. ==> Small cards. Big questions. Four questions on every card and a Bible reference for every answer – in a box that fits in your pocket.
+Betal når spillet kommer i februar ==> Pay when the game arrives in February
+Fakturaen ligger i esken, med 14 dagers frist ==> The invoice comes in the box, payable within 14 days
+<a href="#menighet">Menighet eller leir? Se hvordan dere kan bruke spillet →</a> ==> <a href="#menighet">Church or camp? See how you can use the game →</a>
+<a href="#menighet">Menighet</a> ==> <a href="#menighet">Churches</a>
+For menigheter og leirer ==> For churches and camps
+Klart til bruk når dere trenger det. Ingen forberedelser, og ingenting å rigge. ==> Ready when you need it. No preparation and nothing to set up.
+10 spill for 1 990 kr ==> 10 games for NOK 1,990
+199 kr per stk når dere bestiller ti eller flere. Dere kan også starte med ett. ==> NOK 199 each when you order ten or more. You can also start with one.
+Bestill 10 spill ==> Order 10 games
+Bestill et annet antall ==> Order a different number
+Melding til oss? <span class="opt">(valgfritt)</span> ==> Message to us? <span class="opt">(optional)</span>
+<h3>Fra 14 år – og yngre med voksne</h3> ==> <h3>Ages 14+, younger with adults</h3>
+Det første spørsmålet på hvert kort er alltid det enkleste, så barn kan spille sammen med voksne. ==> The first question on every card is always the easiest, so children can play together with adults.
+'Kontaktperson' : 'Navn' ==> 'Contact person' : 'Name'
+Faktura med org.nr. – i esken, på e-post eller EHF ==> Invoice with organisation number – in the box, by email or EHF
+Dere betaler ikke noe før spillet kommer i februar ==> You pay nothing until the game arrives in February
+Gratis avbestilling før spillet er sendt ==> Free cancellation until the game is shipped
+<h3>Konfirmanter</h3> ==> <h3>Confirmation groups</h3>
+Del gruppa i 2–6 lag. Den gratis appen har en egen modus for lag og konfirmanter og holder poengene. ==> Split the group into 2–6 teams. The free app has its own mode for teams and confirmation groups, and keeps the score.
+<h3>Leir og tur</h3> ==> <h3>Camps and trips</h3>
+Esken går i lomma og tar 15–45 minutter å spille. Er dere mange, kan spillet vises på storskjerm. ==> The box fits in a pocket and a game takes 15–45 minutes. For larger groups, show it on a big screen.
+<h3>Kirkekaffe og smågrupper</h3> ==> <h3>Church coffee and small groups</h3>
+Legg en eske på hvert bord. Alle svar har bibelreferanse, så det er lett å slå opp og snakke videre. ==> Put a box on every table. Every answer has a Bible reference, so it is easy to look it up and keep talking.
+<h3 class="fakta-t">Kort om spillet</h3>\n    <dl class="fakta"><div><dt>Type</dt><dd>Kristent spørrespill (kortspill)</dd></div><div><dt>Innhold</dt><dd>70 kort med 280 spørsmål og svar</dd></div><div><dt>Spillere</dt><dd>2–10 eller flere. Du kan også spille alene med appen</dd></div><div><dt>Spilletid</dt><dd>15–45 minutter</dd></div><div><dt>Alder</dt><dd>Fra 14 år – og yngre med voksne</dd></div><div><dt>Språk</dt><dd>Norsk bokmål. Bibelsitatene er fra Bibel 2011</dd></div><div><dt>Størrelse</dt><dd>10 × 7,5 × 3 cm</dd></div><div><dt>Utgiver</dt><dd>KHC Nordic / Kunnskapshuset Cognito AS, 2027</dd></div></dl> ==> <h3 class="fakta-t">The game at a glance</h3>\n    <dl class="fakta"><div><dt>Type</dt><dd>Christian trivia game (card game)</dd></div><div><dt>Contents</dt><dd>70 cards with 280 questions and answers</dd></div><div><dt>Players</dt><dd>2–10 or more. You can also play alone with the app</dd></div><div><dt>Playing time</dt><dd>15–45 minutes</dd></div><div><dt>Age</dt><dd>Ages 14+, younger with adults</dd></div><div><dt>Language</dt><dd>Norwegian. Bible quotations are from Bibel 2011</dd></div><div><dt>Size</dt><dd>10 × 7.5 × 3 cm</dd></div><div><dt>Publisher</dt><dd>KHC Nordic / Kunnskapshuset Cognito AS, 2027</dd></div></dl>
+Bibelquiz er merket 14+, men yngre barn kan spille sammen med voksne – hjemme, på leir eller i menigheten. Det første spørsmålet på hvert kort er alltid det enkleste, og appen har egne moduser for familie og nybegynnere, der barn kan få ekstra tid eller bare det letteste spørsmålet. ==> Bible Quiz is labelled 14+, but younger children can play together with adults – at home, at camp or at church. The first question on every card is always the easiest, and the app has separate modes for families and beginners, where children can get extra time or just the easiest question.
+E-post for faktura <span class="opt">(valgfritt – ellers bruker vi e-posten over)</span> ==> Email for invoice <span class="opt">(optional – otherwise we use the email above)</span>
