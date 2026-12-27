@@ -2,6 +2,8 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io; script-src 'self' 'unsafe-inline' https://*.crisp.chat; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.crisp.chat; font-src 'self' data: https://fonts.gstatic.com https://*.crisp.chat; img-src 'self' data: blob: https://*.crisp.chat; media-src 'self' https://*.crisp.chat; connect-src 'self' https://formspree.io https://data.brreg.no https://ws.geonorge.no https://*.crisp.chat wss://*.crisp.chat; frame-src https://*.crisp.chat; worker-src 'self' blob:">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bibelquiz – bibelspill med 280 spørsmål | Forhåndsbestill</title>
   <meta property="og:type" content="website">
@@ -667,6 +669,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <p class="section-intro">Fyll ut skjemaet, så bekrefter vi bestillingen på e-post så snart vi har sett den.</p>
 
     <form id="order" novalidate>
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
       <input type="hidden" name="_subject" value="Ny forhåndsbestilling – Bibelquiz">
       <input type="hidden" name="stykkpris" id="stykkpris">
       <input type="hidden" name="totalpris" id="totalpris">
@@ -761,6 +764,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <p class="section-intro">Ikke klar til å bestille ennå? Legg igjen navn og e-post, så får du beskjed først når Bibelquiz er klar. Passer også for menigheter, leirer og grupper som vil reservere flere spill.</p>
 
     <form id="interest" novalidate>
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
       <input type="hidden" name="_subject" value="Ny interessemelding – Bibelquiz">
       <input type="hidden" name="type" value="Uforpliktende interesse">
       <div class="row">

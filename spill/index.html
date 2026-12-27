@@ -2,6 +2,8 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob: https://*.firebasedatabase.app wss://*.firebasedatabase.app; frame-src 'self' https://*.firebasedatabase.app">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1E4A2D">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -846,6 +848,14 @@ var Relay=(function(){
  R.hid=null;try{R.hid=sessionStorage.getItem("bq-tvhid")}catch(e){}if(!R.hid){R.hid=Math.random().toString(36).slice(2);try{sessionStorage.setItem("bq-tvhid",R.hid)}catch(e){}}
  return R})();
 function sendTv(now){if(DISP||!Relay.code)return;try{Relay.send(JSON.parse(JSON.stringify({S:S,tLeft:tLeft,tTotal:tTotal,view:curView,w:{ico:$("wIco").textContent,name:$("wName").textContent,txt:$("wTxt").textContent},sum:$("sumTxt").textContent,aw:$("awList").innerHTML})),now)}catch(e){}}
+/* Vask alt som kommer fra andre enheter, så ingen kan sende inn HTML via koden */
+function vask(v,n){n=n||0;if(n>8)return null;if(typeof v==="string")return v.slice(0,400).replace(/[<>"`]/g,"");if(Array.isArray(v))return v.slice(0,500).map(function(x){return vask(x,n+1)});
+ if(v&&typeof v==="object"){var o={};Object.keys(v).slice(0,80).forEach(function(k){if(k!=="__proto__")o[k]=vask(v[k],n+1)});return o}return typeof v==="number"||typeof v==="boolean"?v:null}
+function mottatt(d){if(!d||typeof d!=="object")return null;var aw="";
+ if(typeof d.aw==="string")aw=[].slice.call(new DOMParser().parseFromString(d.aw.slice(0,8000),"text/html").querySelectorAll("li")).slice(0,8).map(function(li){var t=function(s){var e=li.querySelector(s);return e?esc(e.textContent.slice(0,200)):""};return '<li><span class="ai">'+t(".ai")+'</span><div><b>'+t("b")+'</b><span>'+t("div span")+'</span></div></li>'}).join("");
+ delete d.aw;d=vask(d);if(d.w===null||typeof d.w!=="object")d.w={ico:"",name:"",txt:""};
+ if(d.S&&Array.isArray(d.S.players))d.S.players=d.S.players.filter(function(p){return p&&typeof p==="object"}).map(function(p){p.name=String(p.name||"").slice(0,20);if(AV.indexOf(p.av)<0)p.av="";if(!/^#[0-9a-f]{3,8}$/i.test(p.color||""))p.color=COLORS[0];p.score=Number(p.score)||0;return p});
+ d.aw=aw;return d}
 function tvMark(p){return p.av?p.av:'<i style="background:'+p.color+'"></i>'}
 function tvBoard(){var ph=S.phase,live=S.cfg.type!=="grill",n=S.players.length;
  var o=S.players.map(function(p,i){var add=0;if(live&&i===S.turn&&ph!=="ready")add=curPts();if(live&&ph==="sum"&&i===nextIdx())add+=S.stolen.length;return{p:p,i:i,sc:p.score+add}}).sort(function(a,b){return b.sc-a.sc||a.i-b.i});
@@ -893,13 +903,13 @@ function watchIdle(el){var top='<div class="tvtop"><div class="tvbrand"><small>K
   var go=function(){var c=$("wCode").value.replace(/\D/g,"");if(c.length===4)startWatch(c)};$("wGo").onclick=go;$("wCode").addEventListener("input",function(){if($("wCode").value.replace(/\D/g,"").length===4)go()});return}
  el.innerHTML=top+'<div class="tvcenter"><div class="ico">⏳</div><div class="big">Venter på spillmesteren</div><p>Du følger spillet med kode '+esc(TV.code)+'. Så snart spillmesteren velger modus og legger inn spillere, vises det her.</p></div>'}
 function startWatch(c){TV.code=c;TV.err=null;TV.last=null;try{history.replaceState(null,"","#se-"+c)}catch(e){}drawTv();
- Relay.watch(c,function(d){if(!d||TV.code!==c)return;TV.last=d;S=d.S;tLeft=d.tLeft;tTotal=d.tTotal;curView=d.view;drawTv()},function(msg){TV.err=msg;TV.code=null;drawTv()})}
+ Relay.watch(c,function(d){d=mottatt(d);if(!d||TV.code!==c)return;TV.last=d;S=d.S;tLeft=d.tLeft;tTotal=d.tTotal;curView=d.view;drawTv()},function(msg){TV.err=msg;TV.code=null;drawTv()})}
 if(WATCH){document.body.classList.add("disp","watch");$("tv").classList.remove("hidden");document.title="Bibelquiz – følg spillet";
  var offW=null;Relay.onNet=function(on){clearTimeout(offW);if(on){if(TV.off){TV.off=false;drawTv()}}else offW=setTimeout(function(){TV.off=true;drawTv()},4000)};
  if(WM[1])startWatch(WM[1]);else drawTv()}
 else if(DISP){document.body.classList.add("disp");$("tv").classList.remove("hidden");document.title="Bibelquiz – storskjerm";drawTv();
  var offT=null;Relay.onNet=function(on){clearTimeout(offT);if(on){if(TV.off){TV.off=false;drawTv()}}else offT=setTimeout(function(){TV.off=true;drawTv()},4000)};
- Relay.host(function(code,err){TV.code=code;TV.err=err||null;drawTv()},function(d){if(!d)return;TV.ctrl=true;TV.last=d;S=d.S;tLeft=d.tLeft;tTotal=d.tTotal;curView=d.view;drawTv()},function(on){TV.ctrl=on;if(!on)TV.last=null;drawTv()});
+ Relay.host(function(code,err){TV.code=code;TV.err=err||null;drawTv()},function(d){d=mottatt(d);if(!d)return;TV.ctrl=true;TV.last=d;S=d.S;tLeft=d.tLeft;tTotal=d.tTotal;curView=d.view;drawTv()},function(on){TV.ctrl=on;if(!on)TV.last=null;drawTv()});
  $("tv").addEventListener("dblclick",function(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}catch(e){}})}
 if(DISP)wake();
 /* ---------- oppstart ---------- */
