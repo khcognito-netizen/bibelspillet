@@ -37,7 +37,6 @@ Prøv 4 spørsmål først → ==> Try 4 questions first →
 Ikke klar til å bestille? Meld interesse helt uforpliktende → ==> Not ready to order? Register your interest, no strings attached →
 Bibelquiz – esken, 10 × 7,5 × 3 cm ==> Bible Quiz – the box, 10 × 7.5 × 3 cm
 10 × 7,5 × 3 cm ==> 10 × 7.5 × 3 cm
-Et allsidig spill</h2> ==> A game for every occasion</h2>
 Et kristent kortspill med spørsmål fra Bibelen – til familiekvelden, vennegjengen, leiren, bibelgruppen eller bilturen. ==> A card game with questions from the Bible – for family nights, friends, camps, Bible study groups or the car ride.
 Spørsmålssiden av et Bibelquiz-kort med fire nummererte spørsmål ==> The question side of a Bible Quiz card with four numbered questions
 Fire spørsmål på hvert kort – det første er det enkleste ==> Four questions on every card – the first is the easiest
@@ -47,8 +46,6 @@ Bibelquiz-esken stikkes ned i en bukselomme ==> The Bible Quiz box being slipped
 Esken passer i lomma – ta den med overalt ==> The box fits in your pocket – take it anywhere
 <h3>Bibelreferanser</h3> ==> <h3>Bible references</h3>
 280 spørsmål på 70 kort, og hvert svar viser til hvor i Bibelen det står. Spillet blir en vei inn i teksten. ==> 280 questions on 70 cards, and every answer shows where to find it in the Bible. The game becomes a way into the text.
-<h3>Først i serien</h3> ==> <h3>First in the series</h3>
-Bibelquiz er første utgivelse i KHC Nordic Pocketserie – en ny serie med små spill med stort innhold. ==> Bible Quiz is the first release in the KHC Nordic Pocket Series – a new series of small games with big content.
 Forhåndsbestill – <span data-price>249 kr</span> → ==> Pre-order – <span data-price>NOK 249</span> →
 <h2 class="section-title">Test deg selv</h2> ==> <h2 class="section-title">Test yourself</h2>
 Prøv fire spørsmål fra spillet. Her får du svaralternativer – i spillet svarer du på egen hånd. ==> Try four questions from the game. Here you get options to choose from – in the game you answer on your own.
@@ -62,23 +59,18 @@ Til dåp, konfirmasjon, bursdag – eller bare fordi. Du får et gavekort å skr
 <b>Skriv ut</b> gavekortet du får etter bestillingen ==> <b>Print</b> the gift card you get after ordering
 <b>Spillet kommer</b> i posten i starten av februar ==> <b>The game arrives</b> by post in early February
 >Bestill som gave</a> ==> >Order as a gift</a>
-Til deg, familien eller menigheten ==> For you, your family or your church
 Rabatten gjelder hele bestillingen. Frakt 79 kr per ordre – gratis for de 100 første bestillingene. ==> The discount applies to the whole order. Shipping is NOK 79 per order – free for the first 100 orders.
-<h3>Til deg selv</h3> ==> <h3>For yourself</h3>
 <small>kr / stk</small> ==> <small>NOK each</small>
 1–2 esker ==> 1–2 boxes
 Til egen bruk eller som gave ==> For yourself or as a gift
 >Velg</button> ==> >Choose</button>
-Anbefalt for familier ==> Recommended for families
-<h3>Familie &amp; venner</h3> ==> <h3>Family &amp; friends</h3>
 3–9 esker ==> 3–9 boxes
-Én til hver familie eller vennegjeng · <b>24 kr</b> billigere per eske ==> One for each family or group of friends · save <b>NOK 24</b> per box
 <h3>Menighet &amp; leir</h3> ==> <h3>Church &amp; camp</h3>
 10 esker eller flere ==> 10 boxes or more
 Til trosopplæring, smågrupper og leir · <b>50 kr</b> billigere per eske ==> For Christian education, small groups and camps · save <b>NOK 50</b> per box
 <b>Slik fungerer det:</b> Bestill nå → vi sender i starten av februar 2027 → fakturaen ligger i esken, med 14 dagers betalingsfrist. ==> <b>How it works:</b> Order now → we ship in early February 2027 → the invoice comes in the box, payable within 14 days.
 Forhåndsbestill Bibelquiz</h2> ==> Pre-order Bible Quiz</h2>
-Fyll ut skjemaet, så bekrefter vi bestillingen på e-post så snart vi har sett den. ==> Fill in the form, and we will confirm your order by email as soon as we have seen it. The cards are in Norwegian, and we deliver to addresses in Norway.
+Fyll ut skjemaet, så bekrefter vi bestillingen på e-post. ==> Fill in the form, and we will confirm your order by email. The cards are in Norwegian, and we deliver to addresses in Norway.
 value="Ny forhåndsbestilling – Bibelquiz"> ==> value="Ny forhåndsbestilling – Bibelquiz (engelsk side)">\n      <input type="hidden" name="sprak" value="Engelsk">
 Hvor mange spill?</label> ==> How many games?</label>
 <label id="kundetype-label">Hvem bestiller?</label> ==> <label id="kundetype-label">Who is ordering?</label>
@@ -114,11 +106,10 @@ Vi pakker spillet inn i gavepapir og sender det til mottakeren i starten av febr
 Mottakerens adresse</label> ==> Recipient's address (Norway)</label>
 <div><b>Bibelquiz</b> ==> <div><b>Bible Quiz</b>
 Jeg har lest og godtar <a href="#salgsbetingelser">salgsbetingelsene</a>, inkludert <a href="#angrerett">angrerett</a>, og <a href="#personvern">personvernerklæringen</a>. ==> I have read and accept the <a href="#salgsbetingelser">terms of sale</a>, including the <a href="#angrerett">right to cancel</a>, and the <a href="#personvern">privacy policy</a>.
-style="width:100%">Forhåndsbestill</button> ==> style="width:100%">Pre-order</button>
 Du betaler ingenting nå. <span id="faktura-note">Fakturaen kommer i esken.</span><br>Spørsmål? Skriv til ==> You pay nothing now. <span id="faktura-note">The invoice comes in the box.</span><br>Questions? Write to
 Ikke klar ennå? Få beskjed når spillet kommer ==> Not ready yet? Get notified when the game arrives
 Takk for bestillingen!</h3> ==> Thank you for your order!</h3>
-Vi har mottatt forhåndsbestillingen din og bekrefter den på e-post så snart vi har sett den. Spillet sendes i starten av februar 2027. <span id="takk-faktura">Fakturaen kommer i esken.</span> Skal det gis i gave? <a href="/gavekort/" target="_blank" rel="noopener">Skriv ut gavekortet ditt her</a>. ==> We have received your pre-order and will confirm it by email as soon as we have seen it. The game ships in early February 2027. <span id="takk-faktura">The invoice comes in the box.</span> Is it a gift? <a href="/en/gift-card/" target="_blank" rel="noopener">Print your gift card here</a>.
+Vi har mottatt forhåndsbestillingen din og bekrefter den på e-post. Spillet sendes i starten av februar 2027. <span id="takk-faktura">Fakturaen kommer i esken.</span> Skal det gis i gave? <a href="/gavekort/" target="_blank" rel="noopener">Skriv ut gavekortet ditt her</a>. ==> We have received your pre-order and will confirm it by email. The game ships in early February 2027. <span id="takk-faktura">The invoice comes in the box.</span> Is it a gift? <a href="/en/gift-card/" target="_blank" rel="noopener">Print your gift card here</a>.
 Meld interesse – helt uforpliktende ==> Register your interest – no strings attached
 Ikke klar til å bestille ennå? Legg igjen navn og e-post, så får du beskjed først når Bibelquiz er klar. Passer også for menigheter, leirer og grupper som vil reservere flere spill. ==> Not ready to order yet? Leave your name and email, and you will be the first to know when Bible Quiz is ready. Also suitable for churches, camps and groups that want to reserve several games.
 value="Ny interessemelding – Bibelquiz"> ==> value="Ny interessemelding – Bibelquiz (engelsk side)">\n      <input type="hidden" name="sprak" value="Engelsk">
@@ -283,6 +274,18 @@ Del gruppa i 2–6 lag. Den gratis appen har en egen modus for lag og konfirmant
 Esken går i lomma og tar 15–45 minutter å spille. Er dere mange, kan spillet vises på storskjerm. ==> The box fits in a pocket and a game takes 15–45 minutes. For larger groups, show it on a big screen.
 <h3>Kirkekaffe og smågrupper</h3> ==> <h3>Church coffee and small groups</h3>
 Legg en eske på hvert bord. Alle svar har bibelreferanse, så det er lett å slå opp og snakke videre. ==> Put a box on every table. Every answer has a Bible reference, so it is easy to look it up and keep talking.
-<h3 class="fakta-t">Kort om spillet</h3>\n    <dl class="fakta"><div><dt>Type</dt><dd>Kristent spørrespill (kortspill)</dd></div><div><dt>Innhold</dt><dd>70 kort med 280 spørsmål og svar</dd></div><div><dt>Spillere</dt><dd>2–10 eller flere. Du kan også spille alene med appen</dd></div><div><dt>Spilletid</dt><dd>15–45 minutter</dd></div><div><dt>Alder</dt><dd>Fra 14 år – og yngre med voksne</dd></div><div><dt>Språk</dt><dd>Norsk bokmål. Bibelsitatene er fra Bibel 2011</dd></div><div><dt>Størrelse</dt><dd>10 × 7,5 × 3 cm</dd></div><div><dt>Utgiver</dt><dd>KHC Nordic / Kunnskapshuset Cognito AS, 2027</dd></div></dl> ==> <h3 class="fakta-t">The game at a glance</h3>\n    <dl class="fakta"><div><dt>Type</dt><dd>Christian trivia game (card game)</dd></div><div><dt>Contents</dt><dd>70 cards with 280 questions and answers</dd></div><div><dt>Players</dt><dd>2–10 or more. You can also play alone with the app</dd></div><div><dt>Playing time</dt><dd>15–45 minutes</dd></div><div><dt>Age</dt><dd>Ages 14+, younger with adults</dd></div><div><dt>Language</dt><dd>Norwegian. Bible quotations are from Bibel 2011</dd></div><div><dt>Size</dt><dd>10 × 7.5 × 3 cm</dd></div><div><dt>Publisher</dt><dd>KHC Nordic / Kunnskapshuset Cognito AS, 2027</dd></div></dl>
+<summary>Fakta om spillet</summary>\n    <dl class="fakta"><div><dt>Type</dt><dd>Kristent spørrespill (kortspill)</dd></div><div><dt>Innhold</dt><dd>70 kort med 280 spørsmål og svar</dd></div><div><dt>Spillere</dt><dd>2–10 eller flere. Du kan også spille alene med appen</dd></div><div><dt>Spilletid</dt><dd>15–45 minutter</dd></div><div><dt>Alder</dt><dd>Fra 14 år – og yngre med voksne</dd></div><div><dt>Språk</dt><dd>Norsk bokmål. Bibelsitatene er fra Bibel 2011</dd></div><div><dt>Størrelse</dt><dd>10 × 7,5 × 3 cm</dd></div><div><dt>Utgiver</dt><dd>KHC Nordic / Kunnskapshuset Cognito AS, 2027</dd></div></dl> ==> <summary>Game facts</summary>\n    <dl class="fakta"><div><dt>Type</dt><dd>Christian trivia game (card game)</dd></div><div><dt>Contents</dt><dd>70 cards with 280 questions and answers</dd></div><div><dt>Players</dt><dd>2–10 or more. You can also play alone with the app</dd></div><div><dt>Playing time</dt><dd>15–45 minutes</dd></div><div><dt>Age</dt><dd>Ages 14+, younger with adults</dd></div><div><dt>Language</dt><dd>Norwegian. Bible quotations are from Bibel 2011</dd></div><div><dt>Size</dt><dd>10 × 7.5 × 3 cm</dd></div><div><dt>Publisher</dt><dd>KHC Nordic / Kunnskapshuset Cognito AS, 2027</dd></div></dl>
 Bibelquiz er merket 14+, men yngre barn kan spille sammen med voksne – hjemme, på leir eller i menigheten. Det første spørsmålet på hvert kort er alltid det enkleste, og appen har egne moduser for familie og nybegynnere, der barn kan få ekstra tid eller bare det letteste spørsmålet. ==> Bible Quiz is labelled 14+, but younger children can play together with adults – at home, at camp or at church. The first question on every card is always the easiest, and the app has separate modes for families and beginners, where children can get extra time or just the easiest question.
 E-post for faktura <span class="opt">(valgfritt – ellers bruker vi e-posten over)</span> ==> Email for invoice <span class="opt">(optional – otherwise we use the email above)</span>
+Slik er spillet</h2> ==> What the game is like</h2>
+Velg antall</h2> ==> Choose how many</h2>
+Én eske er nok for familien ==> One box is enough for the family
+<h3>Til deg og familien</h3> ==> <h3>For you and your family</h3>
+<h3>Gaver og venner</h3> ==> <h3>Gifts and friends</h3>
+Til flere familier eller som gaver · <b>24 kr</b> billigere per eske ==> For several families or as gifts · save <b>NOK 24</b> per box
+2–10 spillere eller flere · 15–45 minutter · fra 14 år ==> 2–10 players or more · 15–45 minutes · age 14 and up
+Eksempel på gavekortet du skriver ut ==> Example of the gift card you print
+<small>Gavekort</small><b>Bibelquiz</b><i><span>Til</span></i><i><span>Fra</span></i><i><span>Hilsen</span></i> ==> <small>Gift card</small><b>Bible Quiz</b><i><span>To</span></i><i><span>From</span></i><i><span>Greeting</span></i>
+Søk og velg fra listen ==> Search and choose from the list
+id="send-knapp" style="width:100%">Forhåndsbestill</button> ==> id="send-knapp" style="width:100%">Pre-order</button>
+knapp.textContent = "Forhåndsbestill" ==> knapp.textContent = "Pre-order"
